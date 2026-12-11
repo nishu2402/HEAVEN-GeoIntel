@@ -170,7 +170,7 @@ Those are different questions, and they have come apart twice here, for
 lowest version every declared range admits and checks that against the OSV
 advisory database.
 
-Four advisories were resolved and are documented here for the record:
+The dependency advisories resolved to date are documented here for the record:
 
 - **`postcss` `</style>` XSS** (GHSA-qx2v-qp2m-jg93): Next pins an older
   `postcss@8.4.31` as a nested dependency. We pin it forward to the patched
@@ -193,15 +193,39 @@ Four advisories were resolved and are documented here for the record:
   the `globparts` amplification: a crafted glob expands without bound; affects
   `<11.0.1`). Reached only through the ESLint toolchain's transitive `minimatch`.
   It is pinned forward to the patched 11.x line with an npm `overrides` entry
-  (`"minimatch": "^11.0.4"`), which resolves to `11.0.4`. That same bump also
-  clears an earlier `brace-expansion` advisory
+  (`"minimatch": "^11.0.12"`), which resolves to `11.0.12`. The floor was raised
+  from `^11.0.4` to `^11.0.12` to also clear three 2026 advisories in the 11.0.x
+  line: a quadratic compile time for long wildcard patterns
+  ([GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) /
+  CVE-2026-140008, the `mergeRows` regression affecting `>=11.0.0 <11.0.7`), an
+  `escape()` output mismatch
+  ([GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)), and a
+  global pattern cache that retained large expansions
+  ([GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75)). That
+  same bump also clears an earlier `brace-expansion` advisory
   ([GHSA-mh99-v99m-4gvg](https://github.com/advisories/GHSA-mh99-v99m-4gvg) /
   CVE-2026-14257, a crafted brace pattern that expands without bound and crashes
   the process out of memory; affects `<1.1.17`): forcing `minimatch` to 11.x
-  pulls `brace-expansion` up to its 5.x line (`5.0.12`), well past the vulnerable
+  pulls `brace-expansion` up to its 5.x line (`5.1.4`), well past the vulnerable
   range, so the old `minimatch@3` → `brace-expansion@1` chain is no longer in the
   tree at all. Dev tooling only; never bundled into the app, and reachable only
   via a glob pattern the repo owner writes.
+- **`cross-spawn` command and argument injection on Windows**
+  ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
+  [GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) and
+  [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f); affects
+  `7.0.0` through `7.1.0`). Reached only through ESLint's transitive `cross-spawn`,
+  and only on Windows when the spawned command name is attacker-controlled, which
+  it never is here. Pinned forward with an `overrides` entry
+  (`"cross-spawn": "^7.1.2"`), which resolves to `7.1.2`. Dev tooling only; never
+  bundled into the app.
+- **`ws` memory-exhaustion denial of service**
+  ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr),
+  unbounded automatic pong responses; affects `>=8.0.0 <8.22.3`). Reached only
+  through `puppeteer-core`, which the screenshot and demo scripts use to drive a
+  local headless browser. Pinned forward with an `overrides` entry
+  (`"ws": "^8.23.1"`), which resolves to `8.23.1`. Dev tooling only; never bundled
+  into the app, and never exposed to a remote WebSocket client.
 
 Run `npm audit` (or `npm audit --omit=dev` for the production-only picture) to
 confirm what is installed, and `npm run audit:floors` to confirm what the

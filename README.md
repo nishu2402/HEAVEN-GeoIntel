@@ -191,7 +191,7 @@ A full phone lookup, start to finish, on the fictional test number `+1 415 555 2
 | 📦 **Install** | One command: `bash scripts/start.sh` installs dependencies, seeds `.env.local`, builds and serves (or `npm install && npm run setup`). No database, no Python, no `requirements.txt`, no cloud account |
 | 📞 **Phone OSINT** | Carrier · type · NPA geo · separate abuse-risk and exposure scores · pivots · QR · report export |
 | 📧 **Email OSINT** | Breach (unified across XposedOrNot + LeakCheck, enriched offline from three vendored catalogs: HIBP, XposedOrNot and a Wikipedia notable-breaches tier) · password exposure (ProxyNova COMB, masked) · reputation · identity · validation · credential hashes |
-| 🧑‍💻 **Username OSINT** | 38 sites checked in parallel, plus an on-request deep sweep of 242 more; identities fused only on proof (a self-link or a server-side perceptual avatar match), everything else labelled a candidate |
+| 🧑‍💻 **Username OSINT** | 38 sites checked in parallel, plus an on-request deep sweep of 240 more; identities fused only on proof (a self-link or a server-side perceptual avatar match), everything else labelled a candidate |
 | 🌐 **IP / Domain OSINT** | IP geo + ASN + VPN/proxy flags · domain DNS + WHOIS + SPF/DMARC + subdomains from certificate transparency, reverse IP and passive DNS + port/CVE exposure on its own addresses + LEI + live security headers, TLS cert and tech fingerprint · internationalised names accepted in both spellings |
 | 🦠 **Infostealer Exposure** | **Hudson Rock Cavalier**: free, no key, always-on, on **phone, email and username** |
 | 💥 **Breach Intelligence** | **One unified, deduplicated view** merging XposedOrNot + LeakCheck (both free, no key) + BreachDirectory (RapidAPI). The headline count is the union across sources, not one source's share. Add an optional **Have I Been Pwned** API key and HIBP's own per-account breaches join the union, so the count can match HIBP directly (the free indexes only know a subset). Bare breach names are enriched offline from three vendored, keyless catalog snapshots (data classes, record counts, dates; no key, works offline): a rich credential tier of **HIBP + XposedOrNot** whose overlapping descriptions are unioned, plus a **Wikipedia notable-breaches tier** for large government and institutional incidents the credential indexes never carry, now browsable in-app as a searchable **Notable breaches** reference (the largest documented institutional breaches by size, keyless and offline). **ProxyNova COMB** adds masked password-exposure evidence with a reuse verdict. Plus 5 one-click free breach lookups |
@@ -232,7 +232,7 @@ Target  ─►  phone │ email │ username │ IP │ domain │ wallet │ ha
         ├─ Instant offline analysis    (libphonenumber-js · MCC/MNC · NPA · OFAC SDN · bundled datasets)
         ├─ Free no-key source fan-out   (Hudson Rock · XposedOrNot · Gravatar · ip-api · Cloudflare DoH ·
         │                                RDAP · Certspotter + crt.sh · passive DNS · reverse IP ·
-        │                                Shodan · GreyNoise · GLEIF · 38 + 242 username sites)
+        │                                Shodan · GreyNoise · GLEIF · 38 + 240 username sites)
         ├─ Optional API enrichment      (IPQualityScore · Twilio · Hunter.io · FullContact · BreachDirectory)
         ├─ OSINT pivot matrix           (37 phone links · 22 email links · tier-tagged · deduplicated)
         ├─ Link-analysis graph          (connect phone ⇄ email ⇄ username ⇄ IP ⇄ domain ⇄ wallet ⇄ hash)
@@ -260,7 +260,7 @@ One unified console with an **11-mode switcher**. Seven are live lookups (phone,
 |---|---|
 | 📡 **Phone** | Full phone OSINT: carrier, breach, infostealer, identity, pivots |
 | ✉ **Email** | Full email OSINT: breach, reputation, identity, validation, pivots |
-| @ **Username** | Check a handle across 38 sites in parallel (found / unverified), then a deep sweep of 242 more on request; proves which accounts belong to one person before it fuses them |
+| @ **Username** | Check a handle across 38 sites in parallel (found / unverified), then a deep sweep of 240 more on request; proves which accounts belong to one person before it fuses them |
 | ⦿ **IP** | Geo · ASN · ISP · reverse DNS · VPN/proxy/hosting flags · risk score |
 | 🌐 **Domain** | DNS · WHOIS · SPF/DMARC posture · subdomains from three sources · passive DNS history · reverse IP · port and CVE exposure on its own addresses · legal entity (LEI) · HTTP header grade · TLS certificate · internationalised names · email permutations |
 | 🪙 **Wallet** | Crypto address OSINT: OFAC sanctions screening against the bundled SDN list, BTC / ETH balance, transaction span and counterparties, ERC-20 holdings, forward-verified ENS name, explorer pivots |
@@ -596,13 +596,13 @@ How many handles you test a site with changes the answer. Testing one real handl
 - Pivot links (WhatsMyName · Sherlock · IntelligenceX · broad Google sweep) for deeper enumeration.
 - Free · no API key · validated input (`[A-Za-z0-9._-]`, 2-40 chars).
 
-### The deep sweep: 242 more sites, on request
+### The deep sweep: 240 more sites, on request
 
 The 38-site sweep is the fast answer. Behind a button sits the wide one: the bundled WhatsMyName catalog, read for its **detection contract**.
 
 A contract is four fields the catalog records for each site: the status and body string that mean *account exists*, and the status and body string that mean *account free*. A probe is only classified when the response matches one of those two pairs; anything else is reported `unknown` rather than folded into either answer. The catalog previously contributed nothing but links, because the contract was never read.
 
-- **242 sites** are swept by default: the ones that behaved exactly as their contract documents when the catalog was last validated against a known-real and a known-absent handle.
+- **240 sites** are swept by default: the ones that behaved exactly as their contract documents when the catalog was last validated against a known-real and a known-absent handle.
 - **391 more** are one checkbox away. They are offered rather than dropped, because a marker can rot and a site that failed from this machine may answer from yours.
 - Measured on `bagder`, one 60-site page classified **56 of 60** either way: 7 confirmed accounts, 49 confirmed free, 4 unknown.
 
@@ -1173,7 +1173,7 @@ POST /api/username-lookup { username } → 23 auto-verified + 15 manual → foun
                                        ‖ Mastodon · Chess.com · Lichess profiles · LeakCheck ·
                                        ‖ Hudson Rock (free) + offline HIBP catalog enrichment
                                        → avatar perceptual hashes + self-link proofs → resolved identity
-POST /api/username-sweep { username, page } → 242 WhatsMyName contracts, 60 per page (391 more on request)
+POST /api/username-sweep { username, page } → 240 WhatsMyName contracts, 60 per page (391 more on request)
 POST /api/ip-lookup     { ip }       → ip-api (→ ipwho.is when throttled): geo · ASN · ISP · reverse DNS + risk
 POST /api/domain-lookup { domain }   → Cloudflare DoH (A/AAAA/MX/NS/CNAME/TXT) ‖ RDAP whois
                                        (rdap.org, then the IANA-bootstrapped registry) ‖
@@ -1431,7 +1431,7 @@ HEAVEN-GeoIntel/
 | **UX** | `cmdk` ⌘K command palette · 3D tilt cards · holographic borders · glassmorphism |
 | **Animation / Viz** | Framer Motion · Canvas API (katakana rain · QR) · hand-rolled SVG link graph |
 | **Breach / Infostealer** | Hudson Rock Cavalier (free) · XposedOrNot (free) · LeakCheck public (free) · ProxyNova COMB (free, masked) · breach catalog (free, vendored offline snapshots: HIBP + XposedOrNot + Wikipedia notable breaches) · BreachDirectory via RapidAPI |
-| **Username OSINT** | 38-site parallel existence checks plus an on-request deep sweep of 242 more, from the bundled WhatsMyName detection contracts; server-side avatar perceptual hashing for identity linkage (all no key) |
+| **Username OSINT** | 38-site parallel existence checks plus an on-request deep sweep of 240 more, from the bundled WhatsMyName detection contracts; server-side avatar perceptual hashing for identity linkage (all no key) |
 | **IP / Domain OSINT** | ip-api · ipwho.is · Cloudflare DNS-over-HTTPS · RDAP · Certspotter · crt.sh · Mnemonic passive DNS · HackerTarget reverse IP · Shodan InternetDB · GreyNoise · GLEIF · direct HTTP/TLS probe · RIPEstat (all free · no key) |
 | **Crypto / Hash OSINT** | OFAC SDN sanctions screen (vendored offline snapshot) · mempool.space (BTC activity + counterparties) · public Ethereum JSON-RPC (ETH balance, ERC-20 holdings, on-chain ENS resolution) · CIRCL hashlookup (file-hash NSRL reputation); all free · no key |
 | **Identity / Reputation** | FullContact · Gravatar · EmailRep.io · Hunter.io |

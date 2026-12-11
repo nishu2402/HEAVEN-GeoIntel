@@ -5,7 +5,7 @@
 // Source: WhatsMyName by Micah Hoffman — https://github.com/WebBreacher/WhatsMyName
 // Licensed CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/).
 //
-// 686 sites across 20 categories; 670 carry a complete
+// 684 sites across 20 categories; 668 carry a complete
 // detection contract (e_code + e_string / m_code + m_string) and can therefore be
 // auto-classified by the deep sweep. The rest are offered as manual
 // "open to verify" links, exactly as the whole catalog used to be.
@@ -14,7 +14,7 @@
 // found when the status AND the presence marker both match, and only as notfound
 // when the status AND the absence marker both match. Anything else is unknown.
 //
-// 255 sites were live-validated against their own `known` accounts.
+// 253 sites were live-validated against their own `known` accounts.
 
 export interface ExtendedSite {
   /** Site name. */
@@ -301,7 +301,6 @@ export const EXTENDED_USERNAME_SITES: ExtendedSite[] = [
   { n: "Researchgate", c: "hobby", u: "https://www.researchgate.net/profile/{account}", ec: 200, es: " | ", mc: 301, ms: "20+ million researchers on ResearchGate", k: ["Tafara-Mwareya", "Jose-Roberto-Rasi"], v: false },
   { n: "risk.ru", c: "hobby", u: "https://risk.ru/people/{account}", ec: 200, es: "— Люди — Risk.ru", mc: 404, ms: "404 — Risk.ru", k: ["igor1", "olga"], v: false },
   { n: "ru_123rf", c: "hobby", u: "https://ru.123rf.com/profile_{account}", ec: 200, es: "userID", mc: 302, ms: "<title>Фотобанк 123RF - Стоковые Фото, Векторы, Видеоролики. Подписка на Фото. Royalty Free контент<", k: ["ruslan", "olga"], v: false },
-  { n: "RuneScape", c: "hobby", u: "https://apps.runescape.com/runemetrics/profile/profile?user={account}", p: "https://apps.runescape.com/runemetrics/app/overview/player/{account}", ec: 200, es: "\"name\":", mc: 200, ms: "\"error\":\"NO_PROFILE\"", k: ["Thomas", "Wahisietel"], v: true },
   { n: "Scribd (Document)", c: "hobby", u: "https://www.scribd.com/search/query?query={account}&verbatim=true", p: "https://www.scribd.com/search?query={account}&verbatim=true", ec: 200, es: "\"compilationId\":\"", mc: 200, ms: "\"compilationId\":null", k: ["WebBreacher", "WhatsMyName"], v: false },
   { n: "Searchengines", c: "hobby", u: "https://searchengines.guru/ru/search?keyword=&author={account}&sortByDate=true", ec: 200, es: "class=\"search-result__item\"", mc: 200, ms: "class=\"nothing-found\"", k: ["admin", "tom"], v: true },
   { n: "Tanuki.pl", c: "hobby", u: "https://tanuki.pl/profil/{account}", ec: 200, es: "Dołączył", mc: 404, ms: "Nie ma takiego użytkownika", k: ["ania", "avellana"], v: true },
@@ -448,7 +447,6 @@ export const EXTENDED_USERNAME_SITES: ExtendedSite[] = [
   { n: "Boosty", c: "social", u: "https://api.boosty.to/v1/blog/{account}", p: "https://boosty.to/{account}", ec: 200, es: "\"id\":", mc: 404, ms: "\"error\":\"blog_not_found\"", k: ["evdokia", "lana"], v: true },
   { n: "Bunpro", c: "social", u: "https://community.bunpro.jp/u/{account}.json", ec: 200, es: "username", mc: 404, ms: "The requested URL or resource could not be found.", k: ["blacktide", "honey"], v: true },
   { n: "BuzzFeed", c: "social", u: "https://www.buzzfeed.com/{account}", ec: 200, es: " on BuzzFeed</title><meta", mc: 404, ms: "We can't find the page you're looking for", k: ["janelytvynenko", "RobertK"], v: false },
-  { n: "Cent", c: "social", u: "https://beta.cent.co/data/user/profile?userHandles={account}", p: "https://beta.cent.co/{account}/", ec: 200, es: "\"id\":", mc: 200, ms: "\"results\":[]", k: ["alex", "ben"], v: true },
   { n: "chatango.com", c: "social", u: "https://{account}.chatango.com", ec: 200, es: "<title>Chatango!", mc: 200, ms: "<title>Unknown User!", k: ["7nights", "merbailey"], v: true },
   { n: "Choko.Link", c: "social", u: "https://choko.link/{account}", ec: 200, es: "--title-font-family: Roboto;", mc: 404, ms: "The link might be incorrect or the profile has been deleted.", k: ["ForgedSteelTools", "eugeniapsychology"], v: false },
   { n: "Clubhouse", c: "social", u: "https://www.clubhouse.com/@{account}", ec: 200, es: "\"user\":", mc: 404, ms: "404", k: ["kirbyplessas", "rohan"], v: true },

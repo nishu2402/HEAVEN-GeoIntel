@@ -3,7 +3,7 @@
 // `FANOUT_CONCURRENCY` was documented, defaulted and tested for three releases
 // while being imported by nothing: the username sweep fired every site at once
 // and the domain fanout had no cap at all. That is survivable at 40 sites and
-// is not at 670, where an unbounded sweep opens hundreds of sockets, trips
+// is not at 668, where an unbounded sweep opens hundreds of sockets, trips
 // per-IP throttles on the way through, and reads to the far end as a scan.
 //
 // This is the missing piece: a worker pool of exactly `limit` slots, plus an

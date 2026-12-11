@@ -42,6 +42,30 @@ motion gathered under the effects toggle, and an accent colour for each lookup m
   surfaces at 10, 8 and 6 pixels.
 - Grouped the header controls into three clusters, divided by thin rules that
   collapse on a phone, so the icons read by purpose.
+- Refreshed the dependency tree to current releases: Next.js 16.5.1, ESLint
+  10.16.0, framer-motion 15, lucide-react 1.89, jsdom 31.0.1, Vitest 5.1.2,
+  puppeteer-core 26 and the supporting type and tooling packages. TypeScript
+  stays on 6.0.3: the ESLint stack's typescript-eslint does not yet support the
+  TypeScript 7.0 compiler API (typescript-eslint issue 10940).
+
+### Fixed
+
+- Dropped two outbound username-sweep targets whose domains stopped resolving,
+  which the weekly link-health probe had been flagging (apps.runescape.com for
+  RuneScape and beta.cent.co for Cent). Both are recorded as `drop` overrides in
+  `scripts/refresh-username-sites.mjs`, so a future catalog refresh keeps them out
+  rather than silently restoring a dead link.
+
+### Security
+
+- Cleared three npm advisories in the development toolchain, returning
+  `npm audit` to zero. `cross-spawn` is pinned to `7.1.2` (Windows command and
+  argument injection, reached only through ESLint), `ws` to `8.23.1` (memory
+  exhaustion through unbounded pong replies, reached only through the screenshot
+  tooling's `puppeteer-core`), and the `minimatch` override floor is raised from
+  `11.0.4` to `11.0.12`, which clears the quadratic compile-time regression
+  (CVE-2026-140008) and two companion advisories. None of the three is bundled
+  into the published app.
 
 ## [3.5.0] — 2026-11-16
 

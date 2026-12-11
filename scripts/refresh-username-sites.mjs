@@ -93,6 +93,18 @@ const OVERRIDES = {
   // dropped rather than offered as a link that goes nowhere. Remove this
   // override once upstream WhatsMyName drops the entry too.
   "Vmst.io (Mastodon Instance)": { drop: true },
+
+  // 2026-12-08: apps.runescape.com no longer resolves (ENOTFOUND on both the
+  // check URL and the pretty URL, confirmed by the weekly probe's retry and by
+  // hand). RuneMetrics moved off this host, so there is no working link left to
+  // offer; the entry is dropped rather than left to spend a sweep probe on a dead
+  // name and file a link-rot issue every Monday. Remove once upstream drops it.
+  RuneScape: { drop: true },
+
+  // 2026-12-08: beta.cent.co no longer resolves (ENOTFOUND on both the API host
+  // and the profile host). The Cent platform shut down, so like vmst.io there is
+  // no working link to keep, and it is dropped. Remove once upstream drops it.
+  Cent: { drop: true },
 };
 
 const rows = sites
