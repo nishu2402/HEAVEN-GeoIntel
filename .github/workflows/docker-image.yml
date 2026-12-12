@@ -253,10 +253,39 @@ jobs:
 
       # One signature over the manifest-list digest covers every architecture
       # under it.
+      #
+      # Signing publishes the signature to the public Sigstore Rekor
+      # transparency log, and that service occasionally flakes. On 2026-12-11
+      # the image had already been built, pushed, tagged and VERIFIED, then this
+      # step went red on `POST https://rekor.sigstore.dev/api/v1/log/entries ...
+      # giving up after 4 attempt(s)`: a transient Rekor outage, not a bad
+      # artifact. cosign's own retries span barely a second (the whole failure
+      # above took 1.3s), so a short outage still defeats them. Retrying the
+      # entire sign with real backoff rides over a minute-scale blip. Signing
+      # stays a hard requirement: if every attempt fails the job still goes red,
+      # because an unsigned image is a broken promise, not a warning. This is
+      # the same reasoning the SBOM step below applies to its own flaky
+      # download, differing only in that a missing signature is not recoverable
+      # from an attestation already on the image, so the retry here is required
+      # rather than best-effort.
       - name: Sign the manifest (keyless, OIDC)
         env:
           REF: ${{ steps.digest.outputs.ref }}
-        run: cosign sign --yes "$REF"
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            if cosign sign --yes "$REF"; then
+              echo "signed on attempt ${attempt}"
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              delay=$((attempt * 20))
+              echo "::warning::cosign sign attempt ${attempt} failed (likely a transient Sigstore/Rekor outage); retrying in ${delay}s"
+              sleep "${delay}"
+            fi
+          done
+          echo "::error::cosign sign failed after 5 attempts; check Sigstore status at https://status.sigstore.dev"
+          exit 1
 
       # Attempted twice, because the failure this step has actually produced was
       # not a bad SBOM. On 2026-09-14 the action's syft download answered HTTP
