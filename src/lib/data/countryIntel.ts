@@ -1,6 +1,6 @@
 import { overlayLookup } from "./overlay";
 
-// Bundled country intelligence — zero API calls, fully offline
+// Bundled country intelligence, zero API calls, fully offline
 export interface CountryIntel {
   code: string;
   name: string;

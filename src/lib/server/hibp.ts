@@ -1,4 +1,4 @@
-// ── Have I Been Pwned — per-account breaches (optional API key) ───────────────
+// ── Have I Been Pwned, per-account breaches (optional API key) ───────────────
 //
 // The keyless breach indexes (XposedOrNot, LeakCheck) each know a slice of the
 // breach world, and for many addresses they agree. HIBP's per-account API knows
@@ -8,11 +8,11 @@
 // as every other source, which is what lets the tool match HIBP's own count.
 //
 // Accuracy discipline (the project's no-false-positives rule):
-//   • 404 is HIBP's "this account is in no known breach" — a real, clean answer,
+//   • 404 is HIBP's "this account is in no known breach", a real, clean answer,
 //     rendered as zero breaches, never as an outage.
 //   • 401 (bad or missing key) and 429 (rate limited) are failures, not clean
 //     results: they surface as errors so a key problem never reads as "no breaches".
-//   • It returns breach METADATA only (names, dates, data classes, counts) — no
+//   • It returns breach METADATA only (names, dates, data classes, counts), no
 //     passwords or record contents. A "Passwords" data class is password evidence
 //     for that breach, consistent with how the other sources are treated.
 

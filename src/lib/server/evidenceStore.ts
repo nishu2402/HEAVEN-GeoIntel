@@ -3,7 +3,7 @@
 // A case snapshot stores a handful of scalars, by design: enough to diff a
 // re-run, small enough to keep forever. What it cannot do is let anyone check,
 // six months later, that a finding was real. The raw answer the tool acted on
-// was never written down, so a challenged finding could only be re-run — against
+// was never written down, so a challenged finding could only be re-run, against
 // upstreams that have since changed.
 //
 // This is the missing half. It writes the lookup response exactly as the API
@@ -15,7 +15,7 @@
 // WHAT IS PRESERVED, stated exactly: the API response for one lookup, including
 // each source's own payload where the response carries it (phone and email
 // modes carry `sources.*.data` verbatim) and each source's provenance row for
-// every mode. It is not a packet capture — nothing here claims to preserve the
+// every mode. It is not a packet capture, nothing here claims to preserve the
 // upstream's raw HTTP body for sources whose payload the route summarises.
 //
 // It is deliberately opt-in and case-scoped: this writes investigation data to
@@ -53,7 +53,7 @@ export interface EvidenceManifest {
 /** One file's verification result. */
 export interface EvidenceCheck {
   id: string;
-  /** "ok" — bytes hash to the recorded value; "modified" — they do not; "missing" — the file is gone. */
+  /** "ok", bytes hash to the recorded value; "modified", they do not; "missing", the file is gone. */
   state: "ok" | "modified" | "missing";
   expected: string;
   actual: string | null;
@@ -70,16 +70,16 @@ export const MAX_EVIDENCE_ENTRIES = 500;
  * Shape limits on the payload, checked BEFORE it is serialised.
  *
  * `JSON.stringify(v, null, 2)` costs indentation per line, so its output grows
- * with NESTING DEPTH — a body that fits the route's 4 MB ceiling can expand to
+ * with NESTING DEPTH, a body that fits the route's 4 MB ceiling can expand to
  * hundreds of megabytes on the way to the size check that was supposed to
  * refuse it. Measured: 4.26 MB of nested arrays serialised to 436 MB at depth
  * 100, and past depth ~500 it exceeded V8's maximum string length and threw a
  * RangeError, turning a 413 into a 500.
  *
  * So the shape is bounded first, with a cheap walk that allocates nothing. The
- * numbers are set against what real responses measure — the richest (an email
+ * numbers are set against what real responses measure, the richest (an email
  * lookup carrying a full breach set) is depth 6 with 21,592 nodes and expands
- * 1.77x — so these are roughly 10x and 20x headroom, and no genuine artifact
+ * 1.77x, so these are roughly 10x and 20x headroom, and no genuine artifact
  * comes near them. Together they bound the serialised size well under V8's
  * limit, which is what keeps the byte check below reachable.
  */
@@ -117,8 +117,8 @@ const root = () => path.join(dataDir(), "evidence");
  *
  * `safeId` has already refused every character a traversal needs, so the guard
  * below cannot fire from a crafted id. It stays because it makes containment a
- * property of the path this function hands out — checkable on the spot, by a
- * reader or by a scanner — instead of an inference about a regex living in
+ * property of the path this function hands out, checkable on the spot, by a
+ * reader or by a scanner, instead of an inference about a regex living in
  * another function. Every fs call in this module goes through here, including
  * the recursive delete, which is the one worth being sure about.
  */
@@ -220,7 +220,7 @@ export function captureEvidence(input: CaptureInput): Promise<CaptureResult> {
     const text = JSON.stringify(input.payload, null, 2);
     // Counted in BYTES, not UTF-16 units: the cap is named in bytes, `bytes`
     // below records byteLength, and the two disagreed by up to 3x on non-ASCII
-    // content — a 4 M character artifact of multi-byte text is a 12 MB file.
+    // content, a 4 M character artifact of multi-byte text is a 12 MB file.
     if (Buffer.byteLength(text, "utf8") > MAX_EVIDENCE_BYTES) {
       return { ok: false as const, error: "artifact is larger than the evidence-store limit" };
     }

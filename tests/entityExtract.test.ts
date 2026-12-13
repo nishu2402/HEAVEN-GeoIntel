@@ -9,7 +9,7 @@ import type {
 // The extractors seed a case with a result's primary + derived identifiers. The
 // contract that matters: element 0 is always the primary, the list is deduped
 // (kind + case-insensitive value), and noisy/absent fields never inject blanks.
-// Payloads are minimal casts — only the fields each extractor reads are set.
+// Payloads are minimal casts, only the fields each extractor reads are set.
 
 describe("entitiesFromPhone", () => {
   const noFc = { sources: { fullContact: { ok: false } } };

@@ -15,7 +15,7 @@ interface Props {
  * Flags when the same profile photo is reused across platforms.
  *
  * The comparison itself moved to the server. It used to run on a browser canvas,
- * which requires the image host to send CORS headers — and measured live, only
+ * which requires the image host to send CORS headers, and measured live, only
  * one of three avatar hosts did, so `getImageData` threw for the rest, one
  * surviving hash could never form a cluster, and this panel silently rendered
  * nothing on every lookup that was not pure GitHub. Server-side there is no

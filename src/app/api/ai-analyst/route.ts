@@ -13,8 +13,8 @@ import { ALL_PROVIDERS, type CloudProvider } from "@/lib/ai/analyst";
 // raw completion for the client to validate. What we audit is the provider name
 // and nothing else: never the prompt, which names the subject, and never the key.
 //
-// GET answers the panel's opening question — which provider can actually run
-// here — so it selects a working one instead of defaulting to a local server
+// GET answers the panel's opening question, which provider can actually run
+// here, so it selects a working one instead of defaulting to a local server
 // that may not be installed. It reports key PRESENCE only, never a key value.
 //
 // GET ?models=<provider> answers the second question: which models that

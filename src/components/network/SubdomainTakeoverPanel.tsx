@@ -9,7 +9,7 @@ import type { TakeoverCandidate } from "@/lib/types";
  * The server already probed each host and dropped the ones serving real
  * content, so a row here is either CONFIRMED (the provider's "nothing bound
  * here" page came back, which is the takeover condition) or UNVERIFIED (nothing
- * answered at all). Those two are coloured and worded differently on purpose —
+ * answered at all). Those two are coloured and worded differently on purpose
  * treating them alike is what made this panel cry wolf.
  */
 export default function SubdomainTakeoverPanel({ candidates }: { candidates?: TakeoverCandidate[] }) {

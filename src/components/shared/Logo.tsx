@@ -2,14 +2,14 @@ import { BRAND, LOGO } from "@/lib/brand/logo";
 
 // The brand mark as React. Deliberately hook-free so it renders in both server
 // and client components (the 404 page is a server component, the header is not).
-// Geometry and colour come from src/lib/brand/logo.ts — the same module that
+// Geometry and colour come from src/lib/brand/logo.ts, the same module that
 // generates the favicon, the OG image and the report letterheads, so the mark
 // can never drift between the app and its exports.
 
 export interface LogoProps {
   /** Rendered square size in px. Default 28 (header scale). */
   size?: number;
-  /** Collapse the mark to a single colour — for print or a light background. */
+  /** Collapse the mark to a single colour, for print or a light background. */
   mono?: string;
   /**
    * Prefix for the gradient's element id. Only matters when two marks with
@@ -80,12 +80,12 @@ export interface LogoLockupProps {
   size?: number;
   /** Show the "// unified osint platform" tagline beside the wordmark. */
   tagline?: boolean;
-  /** Wrapper classes — use this to set the wordmark's font size. */
+  /** Wrapper classes, use this to set the wordmark's font size. */
   className?: string;
   animated?: boolean;
   /**
    * Drop the wordmark below `md`, leaving the mark alone. For dense bars (the
-   * app header) where the controls need the width — the mark is designed to
+   * app header) where the controls need the width, the mark is designed to
    * carry the brand on its own. Without this the wordmark is `nowrap` inside a
    * shrunk flex item, so it silently overflows and collides with the controls
    * instead of making the container wider.

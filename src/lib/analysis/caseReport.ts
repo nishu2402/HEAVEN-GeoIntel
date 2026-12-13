@@ -1,10 +1,10 @@
 // ── Case report export / import (chain-of-custody) ───────────────────────────
 // Produces an analyst-grade, self-describing export of an investigation case:
-//   • JSON  — machine-readable, re-importable, with a SHA-256 integrity hash
+//   • JSON, machine-readable, re-importable, with a SHA-256 integrity hash
 //             over the case payload so tampering is detectable.
-//   • Markdown — human-readable report (entities table, notes, provenance).
-//   • CSV / Maltego CSV / STIX — interop.
-//   • HTML and PDF — two separate documents, rendered from `CaseDocModel` by
+//   • Markdown, human-readable report (entities table, notes, provenance).
+//   • CSV / Maltego CSV / STIX, interop.
+//   • HTML and PDF, two separate documents, rendered from `CaseDocModel` by
 //     ./caseDoc. Everything they show is normalised here first, so the dossier
 //     on screen, the one on paper and the Markdown cannot tell three different
 //     stories about one case.
@@ -343,7 +343,7 @@ export async function buildCaseMarkdown(c: InvestigationCase): Promise<string> {
 // Quote every field AND neutralise CSV formula-injection: a cell beginning with
 // = + - @ (or a tab/CR) is executed as a formula by Excel / Google Sheets. OSINT
 // values are attacker-influenced (a phone is "+1…", a note is free text), so we
-// prefix those with a single quote — the standard, lossless mitigation.
+// prefix those with a single quote, the standard, lossless mitigation.
 const csvEsc = (s: unknown) => {
   /* v8 ignore next -- every caller pre-coalesces to a string; `?? ""` is defensive */
   let v = String(s ?? "");
@@ -361,7 +361,7 @@ export function buildCaseCsv(c: InvestigationCase): string {
   return rows.join("\r\n");
 }
 
-/** Maltego "paste table" CSV — Entity Type + Value, one row per identifier. */
+/** Maltego "paste table" CSV, Entity Type + Value, one row per identifier. */
 export function buildMaltegoCsv(c: InvestigationCase): string {
   const TYPE: Record<string, string> = {
     phone: "maltego.PhoneNumber", email: "maltego.EmailAddress",
@@ -400,14 +400,14 @@ export function buildStixBundle(c: InvestigationCase): string {
 export interface ImportCheck {
   ok: boolean;
   case?: CasePayload;
-  /** Which schema the file declared — 1 for pre-v2 reports, 2 for current. */
+  /** Which schema the file declared, 1 for pre-v2 reports, 2 for current. */
   schemaVersion?: 1 | 2;
   /**
    * Rows the file contained that could not be parsed and were discarded
    * (wrong kind, blank value, wrong shape).
    *
    * The integrity hash covers the CANONICAL payload, so rows that don't survive
-   * sanitisation are not part of what was attested — appending junk to a report
+   * sanitisation are not part of what was attested, appending junk to a report
    * therefore still verifies. That is the correct answer about the *case*, but
    * it would be silent about the *file*, so the count is reported separately.
    * A non-zero value on an otherwise-verified report means someone edited the
@@ -417,7 +417,7 @@ export interface ImportCheck {
   expectedHash?: string;
   actualHash?: string;
   error?: string;
-  /** A hash was present and did NOT match — the payload changed after export. */
+  /** A hash was present and did NOT match, the payload changed after export. */
   tampered?: boolean;
   /**
    * A hash was present AND matched. A report carrying no integrity block is
@@ -438,7 +438,7 @@ function droppedCount(raw: unknown, kept: number): number {
 // non-array `entities`. Coerce to the shape payloadOf() expects (mirroring the
 // server's importCase validation) instead of letting a malformed field throw.
 // Anything dropped here changes the payload, so the hash check below fails and
-// the caller is warned — a silently-repaired file is still reported as tampered.
+// the caller is warned, a silently-repaired file is still reported as tampered.
 function sanitizeEntities(raw: unknown, fallbackAt: number): CaseEntity[] {
   if (!Array.isArray(raw)) return [];
   const out: CaseEntity[] = [];

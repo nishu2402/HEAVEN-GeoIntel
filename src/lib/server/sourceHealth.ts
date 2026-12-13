@@ -4,7 +4,7 @@
 // phone route a keyed object of `{ok, error}`, the IP route an array with
 // timing, the email route a mix of both at the top level. Nothing could consume
 // them generically, and /api/sources could only report which keys were
-// CONFIGURED — never whether a source had actually answered.
+// CONFIGURED, never whether a source had actually answered.
 //
 // Every lookup route now also emits the same `SourceProvenance[]` under
 // `sourceHealth`, and every observation is recorded here so /api/sources can
@@ -81,7 +81,7 @@ export async function timedValue<T>(
 /**
  * Provenance for one already-resolved envelope.
  *
- * `NOT_CONFIGURED` becomes `skipped`, not a failure — a source the operator
+ * `NOT_CONFIGURED` becomes `skipped`, not a failure, a source the operator
  * never enabled is not a source that is down, and colouring it red in the UI
  * made a working keyless install look broken.
  */
@@ -109,7 +109,7 @@ export function mark(p: SourceProvenance): SourceProvenance {
   return p;
 }
 
-/** Record a whole batch — the shape the IP and domain routes already build. */
+/** Record a whole batch, the shape the IP and domain routes already build. */
 export function markAll(batch: SourceProvenance[]): SourceProvenance[] {
   batch.forEach(mark);
   return batch;
@@ -120,7 +120,7 @@ export function healthSnapshot(): Record<string, SourceProvenance> {
   return Object.fromEntries(observed);
 }
 
-/** Test seam — drop all observations. */
+/** Test seam, drop all observations. */
 export function resetHealth(): void {
   observed.clear();
 }

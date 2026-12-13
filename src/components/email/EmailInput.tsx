@@ -19,7 +19,7 @@ export default function EmailInput({ onLookup, onClear, loading }: Props) {
   const trimmed = value.trim();
   let validation: ValidationState = "empty";
   if (trimmed) {
-    // Shared with the analysis, so the field and the result never disagree —
+    // Shared with the analysis, so the field and the result never disagree
     // and so an internationalised address is not flagged red as you type it.
     validation = isValidEmailFormat(trimmed) ? "valid" : "invalid";
   }
@@ -54,7 +54,7 @@ export default function EmailInput({ onLookup, onClear, loading }: Props) {
         </div>
       </div>
 
-      {/* Execute + Clear — full width on mobile */}
+      {/* Execute + Clear, full width on mobile */}
       <div className="flex gap-2">
         <button
           type="button"

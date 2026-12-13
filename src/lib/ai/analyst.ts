@@ -1,7 +1,7 @@
-// ── Optional AI analyst — grounded LLM narration over the Phase 1 bundle ──────
+// ── Optional AI analyst, grounded LLM narration over the Phase 1 bundle ──────
 //
 // This is the pure half of Phase 3. It never talks to a model itself; it builds
-// the prompt, shapes the provider request, and — crucially — validates whatever
+// the prompt, shapes the provider request, and, crucially, validates whatever
 // the model sends back. Every network detail lives server-side (src/lib/server/
 // aiAnalyst.ts + the route) so the key never reaches the browser.
 //
@@ -467,7 +467,7 @@ export function providerRequest(
   }
   if (provider === "gemini") {
     // Google's Generative Language API: model in the path, key in a header (never
-    // the URL), system prompt in its own field. Response shape differs too — see
+    // the URL), system prompt in its own field. Response shape differs too, see
     // providerExtractText.
     //
     // maxOutputTokens has to cover the model's own reasoning as well as the
@@ -495,7 +495,7 @@ export function providerRequest(
       },
     };
   }
-  // openai / groq / deepseek / mistral / openrouter — one OpenAI-compatible Chat
+  // openai / groq / deepseek / mistral / openrouter, one OpenAI-compatible Chat
   // Completions shape: same body, same Bearer auth, differing only in base URL,
   // key and model (all injected by the server relay).
   return {
@@ -534,7 +534,7 @@ export function providerExtractText(provider: AnalystProvider, json: unknown): s
     // answer was split, and the raw reasoning when a thought came first.
     return parts.filter((p) => p.thought !== true).map((p) => p.text ?? "").join("");
   }
-  // openai / groq / deepseek / mistral / openrouter — identical Chat Completions shape.
+  // openai / groq / deepseek / mistral / openrouter, identical Chat Completions shape.
   const choices = j?.choices as { message?: { content?: string } }[] | undefined;
   return choices?.[0]?.message?.content ?? "";
 }

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { analyzeEmail } from "@/lib/analysis/emailAnalysis";
 
-// Locks the email classifier — the code that decides the DISPOSABLE / PRIVACY /
+// Locks the email classifier, the code that decides the DISPOSABLE / PRIVACY /
 // WEBMAIL / GOV / EDU / CORPORATE badge and feeds the email threat score. The
 // project's core rule is "no false positives", so the name-guesser in particular
 // must stay conservative (only an explicit first.last pattern yields a name).

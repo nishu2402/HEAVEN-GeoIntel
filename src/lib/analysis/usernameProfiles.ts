@@ -3,7 +3,7 @@
 // Reddit, Bluesky, Mastodon, Codeberg, Chess.com, Lichess) into a single
 // normalised `SocialProfile` shape the UI renders
 // as a card. These are the sources where "the account exists" can be upgraded to
-// "here is who it is" for FREE — no API key, structured response, so no scraping
+// "here is who it is" for FREE, no API key, structured response, so no scraping
 // and no false positives. Every function here is PURE: the route does the fetch,
 // then hands the raw payload to a normaliser. Unknown / partial shapes collapse
 // to `null` rather than inventing data.
@@ -62,7 +62,7 @@ function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null;
 }
 
-// ── GitHub — https://api.github.com/users/{u} ────────────────────────────────
+// ── GitHub, https://api.github.com/users/{u} ────────────────────────────────
 
 export function normalizeGithub(raw: unknown): SocialProfile | null {
   if (!isRecord(raw)) return null;
@@ -88,7 +88,7 @@ export function normalizeGithub(raw: unknown): SocialProfile | null {
   };
 }
 
-// ── GitLab — https://gitlab.com/api/v4/users?username={u} (array) ─────────────
+// ── GitLab, https://gitlab.com/api/v4/users?username={u} (array) ─────────────
 
 export function normalizeGitlab(raw: unknown): SocialProfile | null {
   const first = Array.isArray(raw) ? raw[0] : undefined;
@@ -111,9 +111,9 @@ export function normalizeGitlab(raw: unknown): SocialProfile | null {
   };
 }
 
-// ── Hacker News — https://hacker-news.firebaseio.com/v0/user/{u}.json ────────
+// ── Hacker News, https://hacker-news.firebaseio.com/v0/user/{u}.json ────────
 // Official read API. Returns `null` for a missing user, or {id, created, karma,
-// about}. `about` is HTML. No avatar, no display name — HN has neither.
+// about}. `about` is HTML. No avatar, no display name, HN has neither.
 
 export function normalizeHackerNews(raw: unknown): SocialProfile | null {
   if (!isRecord(raw)) return null;
@@ -135,9 +135,9 @@ export function normalizeHackerNews(raw: unknown): SocialProfile | null {
   };
 }
 
-// ── Reddit — https://www.reddit.com/user/{u}/about.json ──────────────────────
+// ── Reddit, https://www.reddit.com/user/{u}/about.json ──────────────────────
 // 404 for a missing user; when present, {kind:"t2", data:{...}}. Reddit blocks
-// some datacenter IPs (403/429) — those come back as no-profile (handled by the
+// some datacenter IPs (403/429), those come back as no-profile (handled by the
 // route treating a non-200 as null), never a false claim.
 
 export function normalizeReddit(raw: unknown): SocialProfile | null {
@@ -168,13 +168,13 @@ export function normalizeReddit(raw: unknown): SocialProfile | null {
   };
 }
 
-// ── Bluesky — https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile ────
+// ── Bluesky, https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile ────
 //
 // Bluesky was previously a `manual` sweep entry: bsky.app is a client-rendered
 // app, so a status probe returns 200 for everyone and a title-marker body probe
 // was measured misclassifying real accounts. The AT Protocol appview, though,
-// is a keyless public JSON API that answers definitively — 200 with the profile,
-// or 400 "Profile not found" — so this moves the platform from an unverifiable
+// is a keyless public JSON API that answers definitively, 200 with the profile,
+// or 400 "Profile not found", so this moves the platform from an unverifiable
 // link straight past found/notfound to a full profile card.
 //
 // `actor` takes any handle. The sweep passes "{u}.bsky.social" (the default
@@ -214,7 +214,7 @@ export function normalizeBluesky(raw: unknown): SocialProfile | null {
 }
 
 
-// ── Mastodon — https://mastodon.social/api/v1/accounts/lookup?acct={u} ───────
+// ── Mastodon, https://mastodon.social/api/v1/accounts/lookup?acct={u} ───────
 //
 // Only mastodon.social is queried. The fediverse has thousands of instances and
 // a handle is only unique WITHIN one, so a hit here means "this handle exists on
@@ -247,7 +247,7 @@ export function normalizeMastodon(raw: unknown): SocialProfile | null {
   };
 }
 
-// ── Codeberg — https://codeberg.org/api/v1/users/{u} ─────────────────────────
+// ── Codeberg, https://codeberg.org/api/v1/users/{u} ─────────────────────────
 //
 // A Forgejo/Gitea instance, so the response carries a self-declared `website`.
 // That field is a genuine cross-platform pivot and is surfaced as `extra`.
@@ -279,7 +279,7 @@ export function normalizeCodeberg(raw: unknown): SocialProfile | null {
   };
 }
 
-// ── Chess.com — https://api.chess.com/pub/player/{u} ─────────────────────────
+// ── Chess.com, https://api.chess.com/pub/player/{u} ─────────────────────────
 //
 // The richest of the four for pivoting: a streamer's `twitch_url` links a chess
 // handle to a Twitch channel, which is exactly the kind of cross-platform edge
@@ -309,7 +309,7 @@ export function normalizeChessCom(raw: unknown): SocialProfile | null {
   };
 }
 
-// ── Lichess — https://lichess.org/api/user/{u} ───────────────────────────────
+// ── Lichess, https://lichess.org/api/user/{u} ───────────────────────────────
 //
 // Timestamps here are epoch MILLISECONDS, unlike Chess.com's seconds. `seenAt`
 // is the standout field: a last-active date is something almost no other free

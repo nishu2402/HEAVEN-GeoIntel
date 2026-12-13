@@ -24,7 +24,7 @@
 // nonexistent one and records the result, so a site whose markers have rotted
 // is demoted rather than quietly producing noise.
 //
-// Source: WhatsMyName by Micah Hoffman — CC BY-SA 4.0.
+// Source: WhatsMyName by Micah Hoffman, CC BY-SA 4.0.
 //   https://github.com/WebBreacher/WhatsMyName
 // The generated file carries that attribution and licence, as share-alike
 // requires.
@@ -60,7 +60,7 @@ const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 // ── Local corrections, applied on top of the upstream data ───────────────────
 //
 // WhatsMyName is the source, and it is a volunteer catalog: an entry can outlive
-// the host it points at. A dead entry is worse than a missing one — the deep
+// the host it points at. A dead entry is worse than a missing one, the deep
 // sweep spends a probe on it, the analyst is handed a link that goes nowhere,
 // and link-health.yml files a rot issue about it every Monday.
 //
@@ -78,8 +78,8 @@ const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const OVERRIDES = {
   // 2026-09-14: myspreadshop.de stopped resolving (NXDOMAIN, confirmed by the
   // weekly probe's retry and again by hand). The platform itself is alive at the
-  // shop subdomain this entry already carried as its pretty URL — honey…
-  // serves a shop page, an unclaimed name serves "404 - Shop not found" — but
+  // shop subdomain this entry already carried as its pretty URL, honey…
+  // serves a shop page, an unclaimed name serves "404 - Shop not found", but
   // every scripted request to it is answered 403 by the CDN while a browser
   // loads the page. No detection contract can be honoured from a probe that is
   // refused, so the entry keeps its (working) link and is offered for manual
@@ -89,7 +89,7 @@ const OVERRIDES = {
   // 2026-11-04: vmst.io no longer resolves (ENOTFOUND on both the API host and
   // the profile host, confirmed by the weekly probe's retry and again by hand).
   // The Mastodon instance was shut down, so unlike Myspreadshop there is no
-  // working link to keep — a dead host is worse than a missing entry, so it is
+  // working link to keep, a dead host is worse than a missing entry, so it is
   // dropped rather than offered as a link that goes nowhere. Remove this
   // override once upstream WhatsMyName drops the entry too.
   "Vmst.io (Mastodon Instance)": { drop: true },
@@ -226,11 +226,11 @@ const categories = new Set(unique.map((r) => r.c)).size;
 const auto = unique.filter(autoCapable).length;
 const validated = unique.filter((r) => r.v === true).length;
 
-const file = `// ── WhatsMyName site catalog — AUTO-GENERATED ─────────────────────────────────
+const file = `// ── WhatsMyName site catalog, AUTO-GENERATED ─────────────────────────────────
 //
 // DO NOT EDIT BY HAND. Regenerate with: node scripts/refresh-username-sites.mjs
 //
-// Source: WhatsMyName by Micah Hoffman — https://github.com/WebBreacher/WhatsMyName
+// Source: WhatsMyName by Micah Hoffman, https://github.com/WebBreacher/WhatsMyName
 // Licensed CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/).
 //
 // ${unique.length} sites across ${categories} categories; ${auto} carry a complete
@@ -247,7 +247,7 @@ export interface ExtendedSite {
   n: string;
   /** Category (WhatsMyName's own taxonomy). */
   c: string;
-  /** Probe URL template — {account} is replaced with the (encoded) handle. */
+  /** Probe URL template, {account} is replaced with the (encoded) handle. */
   u: string;
   /** Prettier profile URL template shown to the analyst, when it differs. */
   p?: string;

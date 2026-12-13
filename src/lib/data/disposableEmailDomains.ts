@@ -209,7 +209,7 @@ export const DISPOSABLE_DOMAINS = new Set<string>([
   "zoemail.com","zoemail.net","zoemail.org","zomg.info","zurtel.com","zwallet.com",
 ]);
 
-/** Free / personal webmail providers (not disposable — real accounts) */
+/** Free / personal webmail providers (not disposable, real accounts) */
 export const FREE_WEBMAIL_DOMAINS = new Set<string>([
   "126.com","139.com","163.com","189.cn","21cn.com","abv.bg",
   "aim.com","alice.fr","alice.it","aliceadsl.fr","aliyun.com","ameritech.net",
@@ -292,7 +292,7 @@ export const PRIVACY_DOMAINS = new Set<string>([
   "tutanota.com","tutanota.de","vivaldi.net","whispermail.com",
 ]);
 
-/** Role-based address prefixes — generic, not personal */
+/** Role-based address prefixes, generic, not personal */
 export const ROLE_PREFIXES = new Set<string>([
   "abuse","accessibility","accounting","accounts","admin","administrator",
   "advertising","affiliate","agency","alerts","all","announcements",
@@ -329,7 +329,7 @@ export const ROLE_PREFIXES = new Set<string>([
  *
  * Consults the runtime overlay before the bundled set, so a new burner service
  * can be blocked (or a false positive removed) by dropping a JSON file into
- * `.data/datasets/` — no rebuild. Throwaway domains rotate faster than any
+ * `.data/datasets/`, no rebuild. Throwaway domains rotate faster than any
  * release cycle, which is exactly why this list needed to stop being frozen.
  */
 export function isDisposableDomain(domain: string): boolean {

@@ -313,7 +313,7 @@ export default function UsernameResultsDashboard({ data }: Props) {
 
       <ExtendedSitesPanel username={data.username} />
 
-      {/* Breach exposure for the handle itself — keyless, so it renders on every
+      {/* Breach exposure for the handle itself, keyless, so it renders on every
           username sweep rather than only when a key is configured. The unified
           view leads, with the per-source panels kept below for provenance. */}
       <BreachAggregatePanel aggregate={breachAgg} subject="username" />

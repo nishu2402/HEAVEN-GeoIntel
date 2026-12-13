@@ -253,7 +253,7 @@ describe("<EmailResultsDashboard> abuse and exposure", () => {
       ] })),
     })} />);
     // One named breach: 8 points of exposure, and nothing at all on the abuse
-    // side — which is the honest reading of "this address was in a dump".
+    // side, which is the honest reading of "this address was in a dump".
     expect(screen.getByText("LIMITED")).toBeTruthy();
     expect(screen.getByText("CLEAN")).toBeTruthy();
   });

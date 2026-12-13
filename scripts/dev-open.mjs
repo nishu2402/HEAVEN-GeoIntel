@@ -1,18 +1,18 @@
-// HEAVEN-GeoIntel — dev server that opens the app in your browser on launch.
+// HEAVEN-GeoIntel, dev server that opens the app in your browser on launch.
 //
 // Next's dev server has no built-in "open the browser" flag, so this thin
 // wrapper spawns `next dev`, watches its output for the Local URL + the "Ready"
 // line it prints, and opens that URL in the default browser exactly once.
 //
 // It deliberately stays quiet when it shouldn't pop a window:
-//   • only when stdout is a real terminal — so it never fires under CI, the
+//   • only when stdout is a real terminal, so it never fires under CI, the
 //     Playwright e2e web-server, or the editor/preview harness, all of which
 //     spawn `npm run dev` with piped (non-TTY) I/O;
 //   • honours BROWSER=none / NO_OPEN=1 as an explicit opt-out.
 //
 // Any extra args survive: `npm run dev -- -p 4000` forwards `-p 4000` to next,
 // and the URL we open is read from what next actually prints (so a bumped port
-// — 3001 when 3000 is busy — is handled correctly).
+// 3001 when 3000 is busy, is handled correctly).
 
 import { spawn } from "node:child_process";
 import { platform } from "node:os";
@@ -36,12 +36,12 @@ function openBrowser(url) {
         ? ["cmd", ["/c", "start", "", url]]
         : ["xdg-open", [url]];
   // Detached + unref so the opener's lifetime is never tied to the dev process
-  // (and vice-versa). Best-effort: a headless box with no opener just no-ops —
+  // (and vice-versa). Best-effort: a headless box with no opener just no-ops
   // the URL is still printed in next's banner above.
   try {
     spawn(cmd, args, { stdio: "ignore", detached: true }).unref();
   } catch {
-    /* no browser opener available — non-fatal */
+    /* no browser opener available, non-fatal */
   }
 }
 

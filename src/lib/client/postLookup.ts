@@ -10,7 +10,7 @@
 //
 //   1. `res.json()` ran BEFORE `res.ok` was checked. A 500 whose body is an
 //      HTML error page, a 502 from a reverse proxy, or any empty body throws
-//      inside the try — so the catch fires and the user is told to check their
+//      inside the try, so the catch fires and the user is told to check their
 //      internet connection. Their connection is fine; the server answered. The
 //      one message that sends someone to reboot their router was the message
 //      shown when the fault was ours.
@@ -20,7 +20,7 @@
 //      wants to know that waiting will fix it.
 //
 // So: read the body as text first, then decide. The distinction this preserves
-// is the one the user acts on — "the network is down" and "the server failed"
+// is the one the user acts on, "the network is down" and "the server failed"
 // need different responses from them.
 
 export type LookupOutcome<T> =
@@ -36,7 +36,7 @@ interface ApiError {
 /**
  * Turn a failed response into one sentence a person can act on.
  *
- * Prefers the server's own message — the routes write good ones ("Invalid or
+ * Prefers the server's own message, the routes write good ones ("Invalid or
  * unparseable phone number") and they say more than a status code can.
  */
 function describe(status: number, body: ApiError | null, retryAfterHeader: string | null): string {

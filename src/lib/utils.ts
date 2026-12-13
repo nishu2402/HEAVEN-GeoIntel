@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 /**
  * Copy text to clipboard. navigator.clipboard is undefined on insecure
- * (plain-HTTP / LAN) origins — fall back to a hidden textarea + execCommand
+ * (plain-HTTP / LAN) origins, fall back to a hidden textarea + execCommand
  * so copy works when the tool is served over HTTP. Returns true on success.
  */
 export async function copyText(text: string): Promise<boolean> {
@@ -42,7 +42,7 @@ export async function copyText(text: string): Promise<boolean> {
  * `javascript:` href into one that throws, but passes `data:` and every other
  * scheme through, and the HTML report exports are strings React never sees. Our
  * production CSP keeps `script-src 'unsafe-inline'` (for the anti-flash theme
- * script), so such a URL could run on our origin when the analyst clicks it —
+ * script), so such a URL could run on our origin when the analyst clicks it
  * a click-to-XSS that could then hit same-origin /api/keys and /api/cases.
  * Passing every remote-supplied href/src through this closes that hole; feed the
  * result straight to `href={safeExternalUrl(x)}` (an undefined href is inert).

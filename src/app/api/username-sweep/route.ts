@@ -16,7 +16,7 @@ import type { SweepHit, UsernameSweepResponse } from "@/lib/types";
 //
 // The main lookup auto-checks 23 sites and hands 15 more over as manual links.
 // This checks the WhatsMyName entries that carry a full detection contract (see
-// analysis/wmnDetect.ts) — 240 validated sites by default, 391 more on request —
+// analysis/wmnDetect.ts), 240 validated sites by default, 391 more on request
 // which is where the breadth of a real username investigation lives.
 //
 // Measured on `bagder`, one 60-site page classified 56 of 60 either way: 7
@@ -58,7 +58,7 @@ const COVERED = new Set<string>([
  * the catalog was last refreshed with `--validate`: a known-real handle
  * classified as found, and a nonexistent one as notfound. Measured on
  * 2026-09-12, 255 of 672 passed. The failures are mostly real rather than
- * artefacts — Instagram and Spotify, probed alone and unhurried, still answer
+ * artefacts, Instagram and Spotify, probed alone and unhurried, still answer
  * HTTP 200 for a real handle and a nonexistent one alike, with neither marker
  * present, so no honest classification exists from a server-side probe.
  *

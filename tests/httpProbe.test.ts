@@ -53,7 +53,7 @@ function res(init: {
   const h = new Headers(init.headers ?? {});
   const r = new Response(init.body ?? null, { status: init.status ?? 200, headers: h });
   // Response.headers has no Location on a 3xx unless we put it there, and
-  // getSetCookie is what headerMap prefers — both are stubbed explicitly.
+  // getSetCookie is what headerMap prefers, both are stubbed explicitly.
   if (init.setCookie) {
     Object.defineProperty(r.headers, "getSetCookie", { value: () => init.setCookie, configurable: true });
   }

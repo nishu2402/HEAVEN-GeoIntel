@@ -5,7 +5,7 @@ import { getServerSnapshot } from "@/lib/update/updateStore";
 // and updateBanner suites). The one path those cannot reach from jsdom is the
 // server snapshot, which React only calls during SSR: it must hand back the
 // neutral initial state so the server HTML carries no banner and no badge, which
-// is exactly what the client renders before its first check — the guarantee that
+// is exactly what the client renders before its first check, the guarantee that
 // hydration stays clean.
 describe("update store server snapshot", () => {
   it("is the neutral initial state", () => {

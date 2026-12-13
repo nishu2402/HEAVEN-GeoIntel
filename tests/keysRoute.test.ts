@@ -8,7 +8,7 @@ import { clearAllKeys, KEY_NAMES } from "@/lib/server/keyStore";
 import { SUITE_DATA_DIR } from "./testUtils";
 
 // The key endpoint manages optional provider secrets. The critical invariant:
-// it NEVER returns a stored value — only a configured/source map. Runs against a
+// it NEVER returns a stored value, only a configured/source map. Runs against a
 // hermetic HV_DATA_DIR so nothing touches the real .data/keys.json.
 
 let dir: string;

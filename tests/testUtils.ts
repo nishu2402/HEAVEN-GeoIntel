@@ -54,7 +54,7 @@ export function fireIntersection(states: Record<string, boolean>): void {
 // ── Where test state is allowed to land ──────────────────────────────────────
 // vitest.config.ts points HV_DATA_DIR at a throwaway directory so no test can
 // write into the developer's real ./.data. Route tests then set their own temp
-// dir and used to `delete` the variable in teardown — which does not restore
+// dir and used to `delete` the variable in teardown, which does not restore
 // that default, it removes it, so the next fire-and-forget audit write (they
 // are never awaited) resolved ./.data and appended to the real audit log.
 // Teardown restores this instead of deleting.
@@ -76,7 +76,7 @@ export function useRateLimit(max: number): void {
   resetRateLimit();
 }
 
-/** Undo useRateLimit — call from afterEach. */
+/** Undo useRateLimit, call from afterEach. */
 export function restoreRateLimit(): void {
   delete process.env.RATE_LIMIT_MAX;
   delete process.env.RATE_LIMIT_GLOBAL_MAX;
@@ -91,8 +91,8 @@ export function clientCookie(id: string): string {
 /**
  * Reset the two module-level maps a route test can otherwise inherit.
  *
- * Both are process-wide by design — that is what makes them useful in
- * production — and both silently break test isolation. The result cache lets a
+ * Both are process-wide by design, that is what makes them useful in
+ * production, and both silently break test isolation. The result cache lets a
  * successful lookup in one test satisfy a later test that stubbed every
  * upstream to fail; the upstream budget lets a stubbed 429 suppress a real
  * call several tests later. Neither shows up as a clear failure, only as a

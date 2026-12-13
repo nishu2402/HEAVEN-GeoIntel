@@ -17,7 +17,7 @@ import type { Mode } from "@/lib/client/modes";
 
 // The manifest is only useful if the ids in it are the SAME ids the routes
 // report at runtime. When they drifted, /api/sources showed a source as
-// "never called" moments after it had answered — the exact class of silent
+// "never called" moments after it had answered, the exact class of silent
 // staleness the manifest exists to prevent. This test drives every lookup mode
 // and asserts the reported ids resolve against the manifest, both ways.
 

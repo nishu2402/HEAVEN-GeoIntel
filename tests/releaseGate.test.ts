@@ -9,8 +9,8 @@ import { classifyFloors } from "../scripts/floor-audit.mjs";
 // ── The release's dependency-advisory policy ─────────────────────────────────
 //
 // The release workflow's first draft gated on `npm audit --audit-level=low`.
-// The instinct was right — the release page claims "0 vulnerabilities", and a claim
-// should be measured — but the gate runs AFTER the tag is pushed and its input
+// The instinct was right, the release page claims "0 vulnerabilities", and a claim
+// should be measured, but the gate runs AFTER the tag is pushed and its input
 // is the advisory database, which changes with no commit to this repo. A `low`
 // advisory published overnight against an eslint transitive would fail a
 // release for something that cannot reach a single user, and the way out is to
@@ -48,7 +48,7 @@ const advisory = (severity: string, ghsa: string, title = "something bad"): Via 
 describe("flatten", () => {
   it("keeps one row per advisory and drops npm's string back-references", () => {
     // A `via` string means "vulnerable only because of that other package",
-    // which carries no id — nothing to allowlist and nothing to link, and the
+    // which carries no id, nothing to allowlist and nothing to link, and the
     // package it names is already a row of its own.
     const rows = flatten(
       report({
@@ -108,7 +108,7 @@ describe("what blocks a release", () => {
 
   it("a CRITICAL dev dependency blocks anyway", () => {
     // The realistic exploit at critical is build-time code execution, and the
-    // build is what produces the artifact — that is a supply-chain path in.
+    // build is what produces the artifact, that is a supply-chain path in.
     const all = report({ vite: { severity: "critical", via: [advisory("critical", "GHSA-dev-0000-0003")] } });
     const { blocking } = classifyReports({ vulnerabilities: {} }, all, []);
     expect(blocking.map((a: { package: string }) => a.package)).toEqual(["vite"]);
@@ -183,7 +183,7 @@ describe("the vulnerabilities badge on the release page is measured, not typed",
   });
 
   it("says what is actually true when dev-only advisories exist", () => {
-    // Not "0" — that would be a false claim on a public page — and not red
+    // Not "0", that would be a false claim on a public page, and not red
     // either, because nothing reaches the artifact.
     const b = badge({ blocking: [], reported: [{}, {}] });
     expect(b.message).toBe("0_bundled,_2_dev--only");
@@ -224,7 +224,7 @@ describe("both gates run the same policy", () => {
   /**
    * Comments stripped before asserting. Both files *explain* the old
    * `--audit-level` gate and why it was replaced, and that prose is the most
-   * useful part of the change — a guard that forbids describing the bug would
+   * useful part of the change, a guard that forbids describing the bug would
    * push the next reader into repeating it.
    */
   const code = (src: string, comment: RegExp) =>
@@ -260,7 +260,7 @@ describe("both gates run the same policy", () => {
 // `npm audit` resolves the lockfile, so it answers "what does the artifact
 // contain" and cannot answer "what could a fresh install of this manifest
 // produce". Those diverged twice: postcss's `^8` floor admitted 8.0.x with
-// seven advisories, and `next`'s `^16.2.12` floor admitted 16.2.12–16.3.2,
+// seven advisories, and `next`'s `^16.2.12` floor admitted 16.2.12-16.3.2,
 // every one inside the affected range of two unauthenticated-RCE advisories
 // fixed in 16.3.3. Both times the lock held a patched version, so the gate was
 // clean and an external scan reading package.json was right to disagree.

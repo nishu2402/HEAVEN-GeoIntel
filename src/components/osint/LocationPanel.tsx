@@ -26,7 +26,7 @@ export default function LocationPanel({ data }: Props) {
 
   // Deduplicate location rows: walk from most-specific to least, skip falsy/duplicate
   // values. Compare against the RAW state name, not the "California (CA)" display
-  // string — an API region of "California" and an NPA metro equal to the state name
+  // string, an API region of "California" and an NPA metro equal to the state name
   // both mean the same place and must not be repeated as their own rows.
   const city   = aggregated.city ?? null;
   const region = aggregated.region ?? null;

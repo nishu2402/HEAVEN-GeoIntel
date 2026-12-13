@@ -15,7 +15,7 @@ import { setKey } from "@/lib/server/keyStore";
 import { mark, resetHealth } from "@/lib/server/sourceHealth";
 import { restoreRateLimit, resetServerState, SUITE_DATA_DIR } from "./testUtils";
 
-// Error and edge paths across the remaining routes — the branches that only run
+// Error and edge paths across the remaining routes, the branches that only run
 // when an upstream misbehaves, which is exactly what the old gate never checked.
 
 let dir: string;
@@ -193,7 +193,7 @@ describe("ip-lookup upstream failures", () => {
   it("surfaces ip-api's own failure message in its source health", async () => {
     // ip-api answers 200 with `status: "fail"` for its own errors. That is the
     // provider's message about the provider, so it belongs on the source strip
-    // — the top-level `error` describes the lookup as a whole.
+    // the top-level `error` describes the lookup as a whole.
     vi.stubGlobal("fetch", vi.fn(async (u: string | URL) =>
       isHost(u, "ip-api.com")
         ? resp(200, { status: "fail", message: "reserved range" })

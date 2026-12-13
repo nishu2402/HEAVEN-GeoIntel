@@ -6,7 +6,7 @@ import type { EvidenceCheck, EvidenceEntry } from "@/lib/server/evidenceStore";
 
 // The locker's whole claim is "this is the response the report was written
 // from". So the panel has to show the recorded hash, let the analyst recompute
-// it on demand, and be unambiguous when a recomputation disagrees — a quiet
+// it on demand, and be unambiguous when a recomputation disagrees, a quiet
 // failure here would leave a tampered artifact looking preserved.
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });

@@ -17,8 +17,8 @@ import { join } from "node:path";
 //
 // release-tag.yml closes it: a push to main that declares an unreleased version
 // gets tagged and handed to release.yml. What this suite pins is the handful of
-// couplings whose failure mode is silence — a tag created and no release, or a
-// release nobody asked for — because that is the class of bug that cost a day
+// couplings whose failure mode is silence, a tag created and no release, or a
+// release nobody asked for, because that is the class of bug that cost a day
 // the first time.
 //
 // String checks against the raw YAML, matching releaseNotes.test.ts and
@@ -34,7 +34,7 @@ const verify = read("scripts/release-verify.mjs");
 /**
  * Comments stripped before asserting a string is absent. Every one of these
  * files *describes* the bug it fixes, and that prose is the most useful part of
- * the change — a guard that forbade naming the old behaviour would push the
+ * the change, a guard that forbade naming the old behaviour would push the
  * next reader into repeating it.
  */
 const code = (src: string, comment: RegExp) =>
@@ -63,7 +63,7 @@ describe("a push to main carries the release", () => {
 
   it("stands down instead of failing when the commit is not a release", () => {
     // Most pushes to main are not releases. A workflow that goes red, or even
-    // yellow, on ordinary commits is one nobody reads by the third week — and
+    // yellow, on ordinary commits is one nobody reads by the third week, and
     // an ignored release workflow is how this bug survives its own fix.
     expect(tagger).toMatch(/skip\(\) \{ echo "::notice::\$1"; echo "tag=" >> "\$GITHUB_OUTPUT"; exit 0; \}/);
     expect(tagger).toMatch(/if: steps\.state\.outputs\.tag != ''/);

@@ -190,7 +190,7 @@ describe("POST /api/ip-lookup: degraded upstreams", () => {
 
   it("never invents a risk flag the fallback cannot answer", async () => {
     // ipwho.is publishes no proxy/hosting/mobile data. Rendering `false` there
-    // would be a false negative on a risk signal — worse than an empty cell.
+    // would be a false negative on a risk signal, worse than an empty cell.
     stubFetch([
       ["ip-api.com", resp(500, {})],
       ["ipwho.is", resp(200, { success: true, country: "France", country_code: "FR" })],

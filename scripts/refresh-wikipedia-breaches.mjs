@@ -8,7 +8,7 @@
 // Why a THIRD catalog next to HIBP and XposedOrNot, and how it differs:
 //   • HIBP and XON are CREDENTIAL catalogs: they describe breaches that a free
 //     per-account index (XposedOrNot, LeakCheck) can actually return for a person
-//     — consumer sites with leaked email/password sets, each row carrying data
+//     consumer sites with leaked email/password sets, each row carrying data
 //     classes. Between them they already describe most named credential breaches.
 //   • Wikipedia's list is different in KIND: large government and institutional
 //     breaches (population registries, health ministries, tax authorities) that
@@ -39,7 +39,7 @@ const ENDPOINT = "https://en.wikipedia.org/w/api.php";
 const PAGE = "List of data breaches";
 const UA = "HEAVEN-GeoIntel catalog refresh (+https://github.com)";
 
-// Entity names too generic to key safely — they would collide across unrelated
+// Entity names too generic to key safely, they would collide across unrelated
 // incidents, so we skip the whole row rather than risk a wrong attribution.
 const AMBIGUOUS = new Set(["", "unknown", "various", "n/a", "multiple", "undisclosed"]);
 
@@ -69,7 +69,7 @@ function stripWiki(s) {
 /** Drop a leading wikitable cell-attribute prefix ('data-sort-value="1"| …'). */
 function dropCellAttrs(cell) {
   // Take everything up to the first single "|" (not a "||" cell separator). The
-  // `[^|]*` scan is linear — no nested quantifier to backtrack — unlike a regex
+  // `[^|]*` scan is linear, no nested quantifier to backtrack, unlike a regex
   // that tries to validate every attribute in one pass. If that prefix opens
   // like an HTML attribute (`name=…`) and holds no stray tag brackets, it is an
   // attribute prefix and gets dropped; otherwise the "|" was content, so keep it.

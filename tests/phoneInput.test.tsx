@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, cleanup, within } from "@testing-library/react";
 import PhoneInput from "@/components/phone/PhoneInput";
 
-// PhoneInput drives libphonenumber for real (no mock) — it works in jsdom. The
+// PhoneInput drives libphonenumber for real (no mock), it works in jsdom. The
 // tests exercise the country picker, the as-you-type formatter, the three
 // validation states, submit/clear, and the outside-click close.
 

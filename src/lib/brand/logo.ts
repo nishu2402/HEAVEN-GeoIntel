@@ -1,5 +1,5 @@
 /**
- * HEAVEN-GeoIntel — brand mark.
+ * HEAVEN-GeoIntel, brand mark.
  *
  * Single source of truth for the logo. Every surface (web header, favicon,
  * OG image, HTML reports, printable case reports, plain-text reports) is
@@ -8,7 +8,7 @@
  *
  * ── Construction ──────────────────────────────────────────────────────────
  * A pointy-top hexagon (the defensive-security seal) frames a wireframe globe
- * (Geo). The "H" of HEAVEN is not drawn on top of the globe — its two stems
+ * (Geo). The "H" of HEAVEN is not drawn on top of the globe, its two stems
  * are *chords* of the globe, so their endpoints land exactly on the sphere,
  * and its crossbar is the equator. A single orbit ring, tilted 20°, crosses
  * the sphere behind the monogram (Intel). Nothing in the mark is arbitrary:
@@ -19,9 +19,9 @@
 export const BRAND = {
   name: "HEAVEN-GeoIntel",
   tagline: "Unified OSINT Platform",
-  /** Primary neon — the monogram. Matches --hv-green. */
+  /** Primary neon, the monogram. Matches --hv-green. */
   green: "#00ff85",
-  /** Secondary neon — the globe and orbit. Matches --hv-cyan. */
+  /** Secondary neon, the globe and orbit. Matches --hv-cyan. */
   cyan: "#22d3ee",
   /** Single-colour ink for print/light surfaces. */
   ink: "#0b1020",
@@ -42,7 +42,7 @@ export const BRAND = {
 /**
  * Mark geometry, in the 64×64 user space of the SVG viewBox.
  *
- * `stemChord` = √(globeR² − stemGap²) — the half-height of a vertical chord
+ * `stemChord` = √(globeR² − stemGap²), the half-height of a vertical chord
  * drawn `stemGap` from the centre of a circle of radius `globeR`. That is what
  * makes the H land exactly on the sphere rather than merely overlapping it.
  */
@@ -136,7 +136,7 @@ export const LOGO_ASCII: readonly string[] = [
 export const LOGO_ASCII_WIDTH = 9;
 
 /**
- * Compose the ASCII mark with a block of text to its right — the letterhead
+ * Compose the ASCII mark with a block of text to its right, the letterhead
  * at the top of every plain-text export. Text longer than the mark keeps its
  * indent; a mark taller than the text simply finishes on its own.
  */

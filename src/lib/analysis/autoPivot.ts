@@ -2,18 +2,18 @@
 //
 // The gap this closes: the console *recorded* that a phone and an email were
 // both looked up, but nothing *derived* the link. An analyst who saw an email
-// inside a Hudson Rock hit still had to select it, switch mode, and paste it —
+// inside a Hudson Rock hit still had to select it, switch mode, and paste it
 // the exact manual pivoting the tool exists to remove.
 //
 // Given one finished lookup, these functions read the identifiers that result
 // already contains and return runnable suggestions: "this domain's MX host is
-// aspmx.l.google.com — run a domain lookup on it".
+// aspmx.l.google.com, run a domain lookup on it".
 //
 // Rules this module holds itself to:
 //   1. PURE. No network, no clock, no randomness. Same input → same output, so
 //      the UI can render it during the same paint as the result.
 //   2. NEVER INVENT. Every suggestion is a value that appeared verbatim in the
-//      response. Nothing is guessed, completed, or pattern-generated — an email
+//      response. Nothing is guessed, completed, or pattern-generated, an email
 //      is not synthesised from a username, a phone is not built from a country
 //      code. A wrong pivot is a false positive with extra steps.
 //   3. VALIDATE BY KIND. A value is only offered if it passes the shape check
@@ -34,14 +34,14 @@ import { ipsFromRecords, ipToDomainPivot } from "./crossPivots";
 export interface PivotSuggestion {
   /** Which lookup mode runs this value. */
   kind: EntityKind;
-  /** The identifier to run — always verbatim from the source result. */
+  /** The identifier to run, always verbatim from the source result. */
   value: string;
   /** Which source/field produced it, shown so the analyst can judge it. */
   reason: string;
   /**
-   * `confirmed` — the upstream asserts this identifier belongs to the subject
+   * `confirmed`, the upstream asserts this identifier belongs to the subject
    * (a linked account, an enriched contact detail).
-   * `related`   — a true association whose meaning needs judgement (the mail
+   * `related`, a true association whose meaning needs judgement (the mail
    * host serving a domain, a breach's own domain, an infected machine's IP).
    */
   strength: "confirmed" | "related";
@@ -87,7 +87,7 @@ function hostOf(raw: string): string | null {
   if (!v) return null;
   const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(v) ? v : `https://${v}`;
   try {
-    // `hostname` deliberately excludes any userinfo and port — for a
+    // `hostname` deliberately excludes any userinfo and port, for a
     // "user:pass@host/path" URL the pivot target is the host, not the
     // credentials, and the WHATWG parser separates them for us.
     const host = new URL(withScheme).hostname.replace(/^www\./, "");
@@ -140,7 +140,7 @@ function addHudsonRock(
   stealers: { ip: string | null; topLogins: string[] }[],
 ): void {
   for (const s of stealers) {
-    // Masked on the free tier — validFor() rejects those, so only a genuinely
+    // Masked on the free tier, validFor() rejects those, so only a genuinely
     // unmasked address survives to become a pivot.
     p.add("ip", s.ip, "Hudson Rock: infected machine IP", "related");
     for (const login of s.topLogins) {
@@ -162,7 +162,7 @@ function addLeakCheck(p: Pivots, sources: { name: string }[]): void {
 /**
  * Turn pivot suggestions into persistable graph edges rooted at the subject of
  * the lookup that produced them. The `reason` carries through unchanged, so the
- * stored graph records *why* two identifiers are linked — the thing the old
+ * stored graph records *why* two identifiers are linked, the thing the old
  * localStorage graph could never say.
  */
 export function edgesFromPivots(
@@ -208,7 +208,7 @@ export function pivotsFromEmail(d: EmailLookupResponse): PivotSuggestion[] {
   const p = new Pivots("email", d.email);
 
   // The local part is the analyst's most common next move, and it is a value
-  // that exists in the address itself — not a guess.
+  // that exists in the address itself, not a guess.
   p.add("username", d.analysis.username, "Email local part", "related");
   p.add("domain", d.analysis.domain, "Email domain", "related");
 

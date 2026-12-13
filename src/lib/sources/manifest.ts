@@ -1,4 +1,4 @@
-// ── Source manifest — the single source of truth for data providers ──────────
+// ── Source manifest, the single source of truth for data providers ──────────
 //
 // Every upstream this tool talks to is described here ONCE. Consumers derive
 // their view of it rather than keeping a parallel copy:
@@ -18,7 +18,7 @@ import type { Mode } from "../client/modes";
 export type SourceTier = "free" | "key";
 
 export interface SourceDef {
-  /** Stable id — also the key used in a route's `sources` block. */
+  /** Stable id, also the key used in a route's `sources` block. */
   id: string;
   name: string;
   tier: SourceTier;
@@ -26,7 +26,7 @@ export interface SourceDef {
   keys?: KeyName[];
   /** Which lookup modes call this source. */
   modes: Mode[];
-  /** What an analyst gets from it — shown verbatim in the UI. */
+  /** What an analyst gets from it, shown verbatim in the UI. */
   unlocks: string;
   /** Where to get credentials, for `key` sources. */
   signup?: string;
@@ -34,8 +34,8 @@ export interface SourceDef {
    * A fallback: called only when the preferred source for the same data is
    * unavailable, so a healthy lookup never reports it.
    *
-   * Without this flag the alignment guard — "every source the manifest declares
-   * must actually be reported" — has no way to tell a standby apart from a
+   * Without this flag the alignment guard, "every source the manifest declares
+   * must actually be reported", has no way to tell a standby apart from a
    * source that was wired into the manifest and then forgotten in the route.
    * That guard is worth keeping strict, so the exception is declared here
    * rather than special-cased in the test.
@@ -106,7 +106,7 @@ export const SOURCES: SourceDef[] = [
     standby: true,
     // Standby, not an extra fanout call: only reached when ip-api has spent its
     // 45-per-minute budget or is down. Narrower (no proxy/hosting/mobile flags
-    // and no reverse DNS), which is why it is second — but a location from the
+    // and no reverse DNS), which is why it is second, but a location from the
     // fallback beats a failed lookup from the preferred source.
     unlocks: "Backup IP geolocation · ASN · ISP: used when ip-api.com is rate-limited",
   },

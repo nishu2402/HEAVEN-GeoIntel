@@ -5,8 +5,8 @@ import { join } from "node:path";
 // ── Contrast guard for the two themes ────────────────────────────────────────
 //
 // The light theme shipped with a class of bug no unit test could see: controls
-// that render BETWEEN panels — the skip link, the provenance strip, the
-// add-to-case button — wore --hv-ink-dim (#8fb6a4) and --hv-glass-border on the
+// that render BETWEEN panels, the skip link, the provenance strip, the
+// add-to-case button, wore --hv-ink-dim (#8fb6a4) and --hv-glass-border on the
 // #e9edf6 page. Measured on a live render that is 1.9:1 text and 1.0:1 border:
 // a fully functional control that is simply not visible. The screenshot that
 // reported it showed an "ADD TO CASE" button as blank space.
@@ -16,7 +16,7 @@ import { join } from "node:path";
 //  1. There was no token for "text on the page background". Every component
 //     reached for the panel ink because that was the only ink there was.
 //  2. The light theme's panel was 90% opaque, so the bright page lifted it to
-//     #222734 — much paler than the dark theme's #090d18. Greys that cleared AA
+//     #222734, much paler than the dark theme's #090d18. Greys that cleared AA
 //     against one landed at 4.0-4.2:1 against the other, so "it looks fine"
 //     in dark mode said nothing about light mode.
 //
@@ -93,7 +93,7 @@ describe("light theme: text that lands on the page background", () => {
   it("--hv-border-page outlines an on-page control in BOTH themes", () => {
     // The add-to-case button is a standalone control on the bare page, not a
     // panel edge. In dark the token is translucent, so it has to be composited
-    // over the page before it means anything — at the panel border's 0.16 it
+    // over the page before it means anything, at the panel border's 0.16 it
     // was 1.4:1 and the button had no visible boundary at all.
     for (const theme of ["dark", "light"] as const) {
       const value = token(theme, "--hv-border-page");
@@ -121,7 +121,7 @@ describe("light theme: text that lands on the page background", () => {
       // Documents the trap rather than just avoiding it: these are the panel
       // tokens, and every one of them is illegible on the page. If a future
       // theme change ever makes them safe, this failing is the signal to
-      // collapse the two sets — not something to "fix" by loosening the check.
+      // collapse the two sets, not something to "fix" by loosening the check.
       expect(contrast(token("light", name), page)).toBeLessThan(AA_TEXT);
     },
   );

@@ -1,7 +1,7 @@
 // ── Optional API-key store (file-backed, owner-only) ─────────────────────────
 // Lets the operator add provider keys from the web UI instead of editing
 // .env.local. Stored in ./.data/keys.json (mode 0600, git-ignored). Keys are
-// NEVER returned to the browser — the UI only ever sees a configured/source flag.
+// NEVER returned to the browser, the UI only ever sees a configured/source flag.
 //
 // SECURITY MODEL: this is a single-user, self-host convenience. Values are stored
 // in PLAINTEXT (same trust level as .env.local). If you expose the app on a
@@ -15,7 +15,7 @@ import { dataDir } from "./dataDir";
 
 const keysFile = () => path.join(dataDir(), "keys.json");
 
-// Allow-list — only these names may be stored or read, so the endpoint can never
+// Allow-list, only these names may be stored or read, so the endpoint can never
 // be used to inject arbitrary environment-like values.
 export const KEY_NAMES = [
   "NUMVERIFY_API_KEY",
@@ -28,7 +28,7 @@ export const KEY_NAMES = [
   "FULLCONTACT_API_KEY",
   "RAPIDAPI_KEY",
   "HIBP_API_KEY",
-  // AI-analyst providers. Not OSINT sources — they narrate a finished analysis —
+  // AI-analyst providers. Not OSINT sources, they narrate a finished analysis
   // but they live here so a key can be saved from the panel once instead of
   // pasted into every run or typed into .env.local from a terminal.
   "OPENAI_API_KEY",
@@ -77,7 +77,7 @@ export async function resolveKey(name: KeyName): Promise<string | undefined> {
   return (stored && stored.trim()) || process.env[name] || undefined;
 }
 
-/** Where each known key is configured — "ui", "env", or null. Never the value. */
+/** Where each known key is configured, "ui", "env", or null. Never the value. */
 export async function configuredMap(): Promise<Record<KeyName, KeySource>> {
   const stored = await load();
   const out = {} as Record<KeyName, KeySource>;

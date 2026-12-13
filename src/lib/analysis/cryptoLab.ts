@@ -1,19 +1,19 @@
-// ── Crypto workbench — hash, encode and encrypt arbitrary text, in the browser ─
+// ── Crypto workbench, hash, encode and encrypt arbitrary text, in the browser ─
 //
 // The Hash mode used to answer exactly one question: "is this file digest known
 // software?". This module adds the other half an analyst reaches for constantly:
 // take a piece of text (a word, a token, a whole paragraph) and hash it, encode
 // it, or encrypt/decrypt it with a passphrase. Everything here runs on the bytes
-// in front of it — no network, no upload — so it works offline and the plaintext
+// in front of it, no network, no upload, so it works offline and the plaintext
 // never leaves the tab.
 //
 // Three honest categories, kept separate on purpose:
-//   • DIGEST / HMAC — one-way. A hash cannot be "decrypted"; the workbench never
+//   • DIGEST / HMAC, one-way. A hash cannot be "decrypted"; the workbench never
 //     pretends otherwise. MD5 and SHA-1 are offered because analysts still meet
 //     them in the wild (IOCs, legacy systems), clearly labelled as weak.
-//   • ENCODE — reversible transforms with NO secret (Base64, hex, URL, binary,
+//   • ENCODE, reversible transforms with NO secret (Base64, hex, URL, binary,
 //     Morse, ROT13, Atbash). These hide nothing; they only change representation.
-//   • CIPHER / ENCRYPT — reversible WITH a key. Caesar/Vigenère/XOR are classical
+//   • CIPHER / ENCRYPT, reversible WITH a key. Caesar/Vigenère/XOR are classical
 //     and breakable (teaching + CTF use); AES-256-GCM with a PBKDF2 passphrase is
 //     the real one: authenticated, so a wrong key or a tampered token fails loudly
 //     rather than returning garbage.
@@ -106,7 +106,7 @@ const MD5_S = [
   4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
   6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
 ];
-// K[i] = floor(abs(sin(i+1)) * 2^32) — computed, not transcribed, so there is no
+// K[i] = floor(abs(sin(i+1)) * 2^32), computed, not transcribed, so there is no
 // 64-entry constant table to mistype.
 const MD5_K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296));
 
@@ -392,7 +392,7 @@ interface Impl {
 }
 
 const IMPLS: Impl[] = [
-  // DIGEST — one-way
+  // DIGEST, one-way
   { meta: { id: "md5", label: "MD5", category: "digest", key: "none", keyLabel: "", blurb: "128-bit legacy digest. Broken for security, still common in IOCs." },
     forward: (t) => md5Hex(utf8Encode(t)) },
   { meta: { id: "sha1", label: "SHA-1", category: "digest", key: "none", keyLabel: "", blurb: "160-bit digest. Collision-broken; avoid for new work." },
@@ -404,13 +404,13 @@ const IMPLS: Impl[] = [
   { meta: { id: "sha512", label: "SHA-512", category: "digest", key: "none", keyLabel: "", blurb: "512-bit digest, strong margin." },
     forward: (t) => subtleDigest("SHA-512", utf8Encode(t)) },
 
-  // HMAC — keyed, one-way
+  // HMAC, keyed, one-way
   { meta: { id: "hmac-sha256", label: "HMAC-SHA256", category: "hmac", key: "required", keyLabel: "Secret key", blurb: "Keyed authentication tag over the text." },
     forward: (t, k) => hmacHex("SHA-256", k, t) },
   { meta: { id: "hmac-sha512", label: "HMAC-SHA512", category: "hmac", key: "required", keyLabel: "Secret key", blurb: "Keyed authentication tag, 512-bit." },
     forward: (t, k) => hmacHex("SHA-512", k, t) },
 
-  // ENCODE — reversible, no secret
+  // ENCODE, reversible, no secret
   { meta: { id: "base64", label: "Base64", category: "encode", key: "none", keyLabel: "", blurb: "Standard Base64. Encoding, not encryption." },
     forward: (t) => bytesToBase64(utf8Encode(t)), inverse: (t) => utf8Decode(base64ToBytes(t)) },
   { meta: { id: "base64url", label: "Base64 URL", category: "encode", key: "none", keyLabel: "", blurb: "URL-safe Base64 (-_, no padding)." },
@@ -428,7 +428,7 @@ const IMPLS: Impl[] = [
   { meta: { id: "atbash", label: "Atbash", category: "encode", key: "none", keyLabel: "", blurb: "Mirror the alphabet (A↔Z). Its own inverse." },
     forward: (t) => atbash(t), inverse: (t) => atbash(t) },
 
-  // CIPHER — reversible, keyed, classical (breakable)
+  // CIPHER, reversible, keyed, classical (breakable)
   { meta: { id: "caesar", label: "Caesar shift", category: "cipher", key: "required", keyLabel: "Shift (a whole number)", blurb: "Shift every letter by N. Trivially broken." },
     forward: (t, k) => caesar(t, k, 1), inverse: (t, k) => caesar(t, k, -1), note: "Classical cipher: for teaching and puzzles, not real secrecy." },
   { meta: { id: "vigenere", label: "Vigenère", category: "cipher", key: "required", keyLabel: "Keyword (letters)", blurb: "Keyword-driven letter shifts. Classical." },
@@ -436,7 +436,7 @@ const IMPLS: Impl[] = [
   { meta: { id: "xor", label: "XOR", category: "cipher", key: "required", keyLabel: "Key", blurb: "Repeating-key XOR. Output is hex. Classical." },
     forward: (t, k) => xorForward(t, k), inverse: (t, k) => xorInverse(t, k), note: "Repeating-key XOR is weak; use AES-GCM for real secrecy." },
 
-  // ENCRYPT — reversible, keyed, real
+  // ENCRYPT, reversible, keyed, real
   { meta: { id: "aes-gcm", label: "AES-256-GCM", category: "encrypt", key: "required", keyLabel: "Passphrase", blurb: "Authenticated AES with a PBKDF2 passphrase." },
     forward: (t, k) => aesGcmEncrypt(k, t), inverse: (t, k) => aesGcmDecrypt(k, t),
     note: "AES-256-GCM · PBKDF2-SHA256 (600k) · authenticated. A wrong passphrase fails; it never returns garbage." },

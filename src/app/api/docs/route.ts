@@ -8,7 +8,7 @@ import { buildOpenApiSpec } from "@/lib/api/openapi";
 //
 // The document is GENERATED from src/lib/api/endpoints.ts (and the source
 // manifest) on every request, so it always describes the routes this build
-// actually exposes — and it reflects the live rate limits rather than numbers
+// actually exposes, and it reflects the live rate limits rather than numbers
 // baked in when the spec was written.
 
 export const dynamic = "force-dynamic";

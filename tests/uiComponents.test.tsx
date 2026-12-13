@@ -12,7 +12,7 @@ import CommandPalette from "@/components/shared/CommandPalette";
 import AddToCase from "@/components/shared/AddToCase";
 import type { HistoryEntry, InvestigationCase } from "@/lib/types";
 
-// Interaction tests for the client components — with a focus on locking in the
+// Interaction tests for the client components, with a focus on locking in the
 // useSyncExternalStore refactor of ConsentGate / ThemeProvider / EffectsToggle /
 // HistorySidebar so a regression (e.g. dropping the change-event, or a stale
 // snapshot) is caught. jsdom supplies window + events; localStorage is stubbed.
@@ -135,7 +135,7 @@ describe("<CommandPalette> routing", () => {
     fireEvent.change(input, { target: { value: "8.8.8.8" } });
 
     // The "Run lookup" item classifies 8.8.8.8 as IP (regression-guards the
-    // detectMode ordering fix — a dotted IPv4 must not be read as a phone).
+    // detectMode ordering fix, a dotted IPv4 must not be read as a phone).
     const runItem = screen.getByText(/as IP$/i);
     fireEvent.click(runItem);
     expect(onQuickLookup).toHaveBeenCalledWith("ip", "8.8.8.8");

@@ -197,7 +197,7 @@ export default function PhoneInput({ onLookup, onClear, loading, activeNumber }:
         </div>
       </div>
 
-      {/* Row 2: Execute + Clear — full width on mobile */}
+      {/* Row 2: Execute + Clear, full width on mobile */}
       <div className="flex gap-2">
         <button
           type="button"

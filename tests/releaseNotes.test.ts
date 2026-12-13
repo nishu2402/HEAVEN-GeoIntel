@@ -7,9 +7,9 @@ import { escapeRegExp } from "./escapeRegExp";
 // ── The release page ─────────────────────────────────────────────────────────
 //
 // v3.1.0 shipped looking nothing like v3.0.0: it carried a raw
-// `## [3.1.0] — 2026-09-08` heading, two separate `### Security` sections, no
-// Install/verification/scope footer, and — the part that actually costs a user
-// something — no downloadable assets at all.
+// `## [3.1.0], 2026-09-08` heading, two separate `### Security` sections, no
+// Install/verification/scope footer, and, the part that actually costs a user
+// something, no downloadable assets at all.
 //
 // The cause was not the notes builder, which was fine. A flaky test failed the
 // Quality gate, so `package` and `publish` were skipped and the release had to
@@ -18,12 +18,12 @@ import { escapeRegExp } from "./escapeRegExp";
 //
 //   1. The CHANGELOG section IS the release body, so a defect in the section is
 //      a defect on the release page. 3.1.0's duplicate `### Security` was the
-//      second time duplicate headings had accumulated — the 2.1.0 entry records
+//      second time duplicate headings had accumulated, the 2.1.0 entry records
 //      merging duplicate `### Fixed` blocks under `[Unreleased]` and restoring
 //      "Added → Changed → Fixed → Security". That fix shipped without a guard,
 //      so it recurred. This is the guard.
 //   2. Every published release is titled `HEAVEN-GeoIntel <tag>`, but the
-//      workflow's template said `HEAVEN <tag>` — so each release was renamed by
+//      workflow's template said `HEAVEN <tag>`, so each release was renamed by
 //      hand after publishing, and the one nobody renamed would have stood out.
 //
 // String checks against the raw YAML, matching dockerPublish.test.ts, rather
@@ -35,7 +35,7 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 const changelog = read("CHANGELOG.md");
 const workflow = read(".github/workflows/release.yml");
 
-/** `## [x.y.z] — date` … up to the next `## [`, which is what the notes awk cuts. */
+/** `## [x.y.z], date` … up to the next `## [`, which is what the notes awk cuts. */
 function sections(): { heading: string; version: string; headings: string[] }[] {
   const lines = changelog.split("\n");
   const starts = lines.flatMap((l, i) => (/^## \[/.test(l) ? [i] : []));
@@ -71,7 +71,7 @@ describe("CHANGELOG sections", () => {
     }
   });
 
-  // The version being released and the one being written — between them they
+  // The version being released and the one being written, between them they
   // are every section that can still become a release page. The published
   // history keeps whatever order it shipped with: rewriting a section after its
   // release page has quoted it is how the file and the page drift apart.
@@ -94,7 +94,7 @@ describe("release.yml builds the page the previous releases set the shape of", (
   });
 
   it("cuts the version heading out of the body and stops at the next version", () => {
-    // Without the `next`, the body opens with `## [3.1.0] — 2026-09-08`, which
+    // Without the `next`, the body opens with `## [3.1.0], 2026-09-08`, which
     // is how the hand-written page announced itself twice.
     expect(workflow).toMatch(/index\(\$0, v\) == 1 \{ on = 1; next \}/);
     expect(workflow).toMatch(/on && \/\^## \\\[\/\s+\{ exit \}/);

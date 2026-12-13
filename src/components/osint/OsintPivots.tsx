@@ -57,7 +57,7 @@ function buildLinks(e164: string, national: string, country: string): PivotLink[
     { label: "Spokeo",            description: "People-search aggregator; paste the number",                             url: `https://www.spokeo.com/reverse-phone-lookup`,                             category: "identity", color: C.id, access: "paid",  usOnly: true },
     { label: "BeenVerified",      description: "Background + reverse phone (name, social)",            url: `https://www.beenverified.com/rf/search/phone?phone=${digits}`,                category: "identity", color: C.id, access: "paid",  usOnly: true },
 
-    // ── MESSAGING — is the number registered? ──────────────────────────────────
+    // ── MESSAGING, is the number registered? ──────────────────────────────────
     { label: "WhatsApp",          description: "Opens chat if registered; 2B+ users",                 url: `https://wa.me/${digits}`,                                      category: "messaging", color: C.msg, access: "free" },
     { label: "Telegram",          description: "Opens Telegram to this contact if it is installed",         url: `tg://resolve?phone=${digits}`,                                 category: "messaging", color: "#2AABEE", access: "app" },
     { label: "Signal",            description: "Deep link; requires Signal installed",                url: `https://signal.me/#p/${enc}`,                                  category: "messaging", color: "#6d9bff", access: "free" },
@@ -67,7 +67,7 @@ function buildLinks(e164: string, national: string, country: string): PivotLink[
 
     // NOTE: breach/credential lookups (HaveIBeenPwned, IntelligenceX, LeakCheck,
     // Dehashed, Snusbase, BreachDirectory) intentionally live ONLY in the
-    // dedicated CREDENTIAL BREACH SEARCH panel above — not duplicated here.
+    // dedicated CREDENTIAL BREACH SEARCH panel above, not duplicated here.
 
     // ── SPAM / ABUSE REPORTS ───────────────────────────────────────────────────
     { label: "800notes",          description: "Community spam-call reports",                          url: `https://800notes.com/Phone.aspx/${digits}`,                    category: "spam", color: C.spam, access: "free" },
@@ -82,7 +82,7 @@ function buildLinks(e164: string, national: string, country: string): PivotLink[
     { label: "FreeCarrierLookup", description: "Confirms current carrier (paste the number)",          url: `https://freecarrierlookup.com/`,                               category: "carrier", color: C.carrier, access: "free" },
     { label: "HLR-Lookups",       description: "Real-time HLR; active? roaming? (trial)",             url: `https://www.hlr-lookups.com/`,                                 category: "carrier", color: C.carrier, access: "paid" },
 
-    // ── SEARCH ENGINES — broad, un-quoted (returns real result pages) ──────────
+    // ── SEARCH ENGINES, broad, un-quoted (returns real result pages) ──────────
     { label: "Google",            description: "Broad web search for the number",                      url: `https://www.google.com/search?q=${enc}`,                       category: "search", color: C.search, access: "free" },
     { label: "Bing",              description: "Indexes content Google may miss",                      url: `https://www.bing.com/search?q=${enc}`,                         category: "search", color: C.search, access: "free" },
     { label: "DuckDuckGo",        description: "Privacy-focused engine",                               url: `https://duckduckgo.com/?q=${enc}`,                             category: "search", color: C.search, access: "free" },
@@ -165,7 +165,7 @@ export default function OsintPivots({ e164, national, country = "us" }: Props) {
               className="text-[11px] font-mono font-bold px-2 py-0.5 border tracking-widest transition-all"
               style={{
                 // d9 = 85%. An inactive filter still has to be readable to be
-                // clickable, and `paid` (#ff6600) is the darkest of the tiers —
+                // clickable, and `paid` (#ff6600) is the darkest of the tiers
                 // it only clears 4.5:1 on the panel from 83% up.
                 color: isActive ? meta.color : meta.color + "d9",
                 borderColor: isActive ? meta.color + "75" : meta.color + "55",

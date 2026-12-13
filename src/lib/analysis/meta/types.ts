@@ -2,7 +2,7 @@
 //
 // Types only: this file compiles to nothing, so it carries no coverage. The
 // engine identifies a file by its actual bytes, then attaches whatever real
-// metadata the format carries. Nothing here is ever fabricated — a field is
+// metadata the format carries. Nothing here is ever fabricated, a field is
 // present only when it was read out of the file.
 
 import type { GpsFix, ImageMeta } from "../exif";
@@ -68,7 +68,7 @@ export interface UniversalMeta {
   fields: MetaField[];
   gps: GpsFix | null;
   image: ImageMeta | null;
-  /** Shannon entropy of the bytes in bits/byte (0–8); null for an empty file. */
+  /** Shannon entropy of the bytes in bits/byte (0-8); null for an empty file. */
   entropy: number | null;
   /** Honest limitations, e.g. "recognized, but carries no embedded metadata". */
   notes: string[];
@@ -79,7 +79,7 @@ export interface UniversalMeta {
 /**
  * A format-specific extractor: given the bytes of a file already identified as
  * `kind`, return the fields, and optionally a coordinate or image struct. Pure
- * and total — it must never throw on hostile input.
+ * and total, it must never throw on hostile input.
  */
 export interface Extraction {
   fields: MetaField[];

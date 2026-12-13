@@ -18,14 +18,14 @@
  *     it (8.0.x) carried seven advisories. The lock held a patched 8.5.x, so
  *     `npm audit` was clean and stayed clean.
  *   • next, on 2026-09-09. The floor was `^16.2.12`, which permits 16.2.12
- *     through 16.3.2 — every one of them inside the affected range of
+ *     through 16.3.2, every one of them inside the affected range of
  *     GHSA-2xp9-vwfh-vxw4 and GHSA-p293-qw3h-jr36, two unauthenticated-RCE
  *     advisories fixed in 16.3.3. The lock held 16.3.4, so again `npm audit`
  *     reported zero. An external SCA scan reading package.json reported two
  *     criticals, and it was right about the manifest.
  *
  * A caret range is meant to be permissive, so "floor must equal the lock" is
- * the wrong rule — 14 of this repo's 30 ranges sit below their locked version
+ * the wrong rule, 14 of this repo's 30 ranges sit below their locked version
  * perfectly safely. The only thing that matters is whether the LOWEST version
  * the range admits carries an advisory.
  *
@@ -33,7 +33,7 @@
  *
  * audit-gate.mjs is deliberately built so that it cannot itself break a
  * release. This check needs a second network source (OSV) that the release
- * path does not otherwise depend on, and its input — an advisory database —
+ * path does not otherwise depend on, and its input, an advisory database
  * changes without anyone touching this repo, which is the exact property that
  * docblock argues should keep something OUT of a tag-time gate. So it is run
  * on demand and reports; it is not a step between a tag and a release.

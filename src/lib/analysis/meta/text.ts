@@ -194,7 +194,7 @@ function skipPast(text: string, open: number, openLength: number, close: string)
  * `<!<!-- -->-- x --><real/>` it removes the inner comment and the halves left
  * either side close up into a new `<!-- x -->`, behind the point the pass has
  * already read. The name it returned was still right, but only because the
- * regex that read it skips whatever it does not recognise — the strip was not
+ * regex that read it skips whatever it does not recognise, the strip was not
  * doing the job it looked like it was doing (CodeQL js/incomplete-multi-
  * character-sanitization). A forward scan reads each token where it actually
  * starts, so there is nothing to reassemble and nothing to leave behind.

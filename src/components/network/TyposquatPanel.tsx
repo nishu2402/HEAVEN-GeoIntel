@@ -14,7 +14,7 @@ import type { TyposquatScanResponse } from "@/lib/types";
  * leave the analyst to open each in a new tab, which is homework rather than a
  * finding. One click now resolves every candidate over DNS-over-HTTPS and
  * reports which exist, which accept mail, and how recently they were
- * registered — a look-alike registered last week is a live campaign, one
+ * registered, a look-alike registered last week is a live campaign, one
  * registered in 2009 is usually the brand's own defensive holding.
  *
  * It still never claims a squat is malicious. It reports DNS and RDAP facts.

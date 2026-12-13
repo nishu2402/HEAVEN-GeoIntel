@@ -5,7 +5,7 @@ import { DEFAULT_MAX_BODY_BYTES } from "@/lib/server/bodyLimits";
 
 // Manage optional provider API keys from the web UI. The store keeps values in
 // .data/keys.json (0600, git-ignored); this endpoint ONLY ever returns a
-// configured/source map — never a key value. Names are allow-listed.
+// configured/source map, never a key value. Names are allow-listed.
 
 export const dynamic = "force-dynamic";
 

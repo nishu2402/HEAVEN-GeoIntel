@@ -18,7 +18,7 @@ interface State {
  * API returning an unexpected shape) only blanks that single card instead of
  * killing the entire dashboard.
  *
- * The fallback intentionally does NOT show the raw stack — that's noise for
+ * The fallback intentionally does NOT show the raw stack, that's noise for
  * end users.  The console still gets the full error for debugging.
  */
 export default class PanelErrorBoundary extends Component<Props, State> {

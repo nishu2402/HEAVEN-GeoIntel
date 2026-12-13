@@ -63,7 +63,7 @@ export function classifyMailHost(host: string): { category: MailProviderCategory
 /**
  * Shape a raw MX list into the corroboration record email mode reports:
  * deduplicated hosts primary-first, and the provider read from the first host
- * that carries a known signature. No MX at all is reported honestly — a domain
+ * that carries a known signature. No MX at all is reported honestly, a domain
  * with no published exchanger may still accept mail at its A record, so this
  * states the absence without asserting undeliverability.
  */

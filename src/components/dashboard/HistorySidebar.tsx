@@ -19,7 +19,7 @@ interface Props {
 // History is persisted in localStorage; the sidebar reads it via
 // useSyncExternalStore. getSnapshot must return a STABLE reference when the raw
 // string is unchanged (React compares with Object.is), so we memoise the parsed
-// array against the raw JSON — re-parsing on every render would loop forever.
+// array against the raw JSON, re-parsing on every render would loop forever.
 let snapRaw: string | null = null;
 let snapParsed: HistoryEntry[] = EMPTY;
 function readHistory(): HistoryEntry[] {
@@ -94,7 +94,7 @@ export default function HistorySidebar({ onSelect, currentE164 }: Props) {
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
-      // localStorage unavailable — the store re-read below still empties the view
+      // localStorage unavailable, the store re-read below still empties the view
     }
     notifyHistoryChanged();
   };

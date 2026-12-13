@@ -30,7 +30,7 @@ export interface OverlayMeta {
   version?: string;
   /** How many entries the overlay contributed. */
   entries: number;
-  /** Where it came from — for /api/datasets. */
+  /** Where it came from, for /api/datasets. */
   path?: string;
 }
 
@@ -46,7 +46,7 @@ interface Slot {
 
 const slots = new Map<DatasetName, Slot>();
 
-/** Install a keyed overlay — entries win over the bundled record of the same key. */
+/** Install a keyed overlay, entries win over the bundled record of the same key. */
 export function setRecordOverlay(
   name: DatasetName,
   records: Record<string, unknown>,
@@ -56,7 +56,7 @@ export function setRecordOverlay(
   slots.set(name, { records, remove, meta: { ...meta, entries: Object.keys(records).length } });
 }
 
-/** Install a list overlay — entries are appended to the bundled list. */
+/** Install a list overlay, entries are appended to the bundled list. */
 export function setListOverlay(
   name: DatasetName,
   list: unknown[],
@@ -99,7 +99,7 @@ export function overlayMeta(name: DatasetName): OverlayMeta | null {
   return slots.get(name)?.meta ?? null;
 }
 
-/** Drop every overlay — used by tests and by a reload. */
+/** Drop every overlay, used by tests and by a reload. */
 export function clearOverlays(): void {
   slots.clear();
 }

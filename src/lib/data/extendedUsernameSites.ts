@@ -1,8 +1,8 @@
-// ── WhatsMyName site catalog — AUTO-GENERATED ─────────────────────────────────
+// ── WhatsMyName site catalog, AUTO-GENERATED ─────────────────────────────────
 //
 // DO NOT EDIT BY HAND. Regenerate with: node scripts/refresh-username-sites.mjs
 //
-// Source: WhatsMyName by Micah Hoffman — https://github.com/WebBreacher/WhatsMyName
+// Source: WhatsMyName by Micah Hoffman, https://github.com/WebBreacher/WhatsMyName
 // Licensed CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/).
 //
 // 684 sites across 20 categories; 668 carry a complete
@@ -21,7 +21,7 @@ export interface ExtendedSite {
   n: string;
   /** Category (WhatsMyName's own taxonomy). */
   c: string;
-  /** Probe URL template — {account} is replaced with the (encoded) handle. */
+  /** Probe URL template, {account} is replaced with the (encoded) handle. */
   u: string;
   /** Prettier profile URL template shown to the analyst, when it differs. */
   p?: string;

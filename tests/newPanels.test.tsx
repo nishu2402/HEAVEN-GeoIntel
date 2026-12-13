@@ -185,7 +185,7 @@ describe("<CaseChanges>", () => {
     ]} />);
     expect(screen.getByText("a.com")).toBeTruthy();
     expect(screen.getByText("8.8.8.8")).toBeTruthy();
-    // jsdom normalises the hex to rgb() — assert on the resolved value.
+    // jsdom normalises the hex to rgb(), assert on the resolved value.
     expect(container.innerHTML).toContain("rgb(251, 146, 60)"); // ip colour
   });
 });

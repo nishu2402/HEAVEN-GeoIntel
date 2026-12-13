@@ -36,7 +36,7 @@ afterEach(() => {
 const resp = (status: number, body: unknown, ok = status >= 200 && status < 300) =>
   ({ ok, status, json: async () => body }) as unknown as Response;
 
-// Hudson Rock "no infection" — the free, keyless upstream hit on every lookup.
+// Hudson Rock "no infection", the free, keyless upstream hit on every lookup.
 const hudsonClean = resp(200, {
   message: "This phone is not associated with a computer infected by an info-stealer.",
   stealers: [],
@@ -69,7 +69,7 @@ describe("POST /api/lookup: input validation", () => {
   });
 
   it("400 (Missing phone number) on a whitespace-only number", async () => {
-    // Passes zod min(1) but trims to empty — the route's own guard fires.
+    // Passes zod min(1) but trims to empty, the route's own guard fires.
     const res = await post({ number: "   " });
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe("Missing phone number");
@@ -233,7 +233,7 @@ describe("POST /api/lookup: caching", () => {
 
     const second = await post({ number: "+13102000188" });
     expect(second.status).toBe(200);
-    // Cache short-circuits before the enrichment fan-out — no new fetches.
+    // Cache short-circuits before the enrichment fan-out, no new fetches.
     expect(fetchMock.mock.calls.length).toBe(callsAfterFirst);
     expect((await second.json()).input.e164).toBe("+13102000188");
   });

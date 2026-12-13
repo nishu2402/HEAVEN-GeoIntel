@@ -10,7 +10,7 @@ name: link-health
 
 on:
   schedule:
-    # 06:20 UTC on Mondays. Off the hour on purpose — the top of the hour is
+    # 06:20 UTC on Mondays. Off the hour on purpose, the top of the hour is
     # when GitHub's scheduler is most congested and runs get delayed.
     - cron: "20 6 * * 1"
   workflow_dispatch:

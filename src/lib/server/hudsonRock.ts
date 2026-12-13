@@ -1,4 +1,4 @@
-// ── Hudson Rock Cavalier — infostealer exposure (free, no API key) ───────────
+// ── Hudson Rock Cavalier, infostealer exposure (free, no API key) ───────────
 //
 // Cavalier indexes credentials harvested by infostealer malware. Two public
 // endpoints, one per identifier shape:
@@ -11,7 +11,7 @@
 // use it and the source manifest advertised email coverage that did not exist.
 // One module now backs both, which is why `hudsonRockFor()` takes the kind.
 //
-// PRIVACY / ACCURACY: the free tier MASKS the sensitive fields — IPs come back
+// PRIVACY / ACCURACY: the free tier MASKS the sensitive fields, IPs come back
 // as "82.167.***.**", passwords as "I********6", logins as "i****@gmail.com".
 // Masked values are real evidence that something was captured, but they are NOT
 // usable identifiers. `unmasked()` below is what keeps a masked string from ever
@@ -33,7 +33,7 @@ export type HudsonRockKind = "email" | "identifier";
  * The `identifier` endpoint is the username one, and Cavalier answers it with
  * prose about a username whatever you send it. So a phone lookup's API response
  * carried "This username is not associated with a computer infected by an
- * info-stealer" for a phone number — a sentence about the wrong kind of thing,
+ * info-stealer" for a phone number, a sentence about the wrong kind of thing,
  * quoted verbatim from an upstream, in our output. Every message is now written
  * here from the count and the subject, and the upstream prose is never passed
  * through.
@@ -46,7 +46,7 @@ function describe(total: number, subject: HudsonRockSubject): string {
     : `${total} infostealer infection${total === 1 ? "" : "s"} captured this ${subject}.`;
 }
 
-/** Cap on stealer records kept — a heavily-infected identity can return dozens. */
+/** Cap on stealer records kept, a heavily-infected identity can return dozens. */
 const MAX_STEALERS = 10;
 /** Cap on the sample credentials/logins kept per stealer record. */
 const MAX_SAMPLES = 5;
@@ -67,7 +67,7 @@ interface HudsonRockRaw {
 
 /**
  * True when a value survived the free tier unmasked. Cavalier masks with `*`,
- * so anything containing one is evidence, not an identifier — it must never be
+ * so anything containing one is evidence, not an identifier, it must never be
  * offered as a pivot or stored as a case entity.
  */
 export function unmasked(v: string | null | undefined): string | null {
@@ -88,8 +88,8 @@ const KNOWN_FAMILIES = [
  * the executable path for a family we recognise.
  *
  * It deliberately does NOT fall back to the bare filename any more. Dropper
- * binaries are usually named with a random token — a live lookup returned
- * `.../45AmJcDpU.exe` — and rendering "45AMJCDPU" in the malware-family badge
+ * binaries are usually named with a random token, a live lookup returned
+ * `.../45AmJcDpU.exe`, and rendering "45AMJCDPU" in the malware-family badge
  * presents a random string as an identification. An empty badge is the honest
  * answer: the infection is still reported, we just don't claim to know which
  * strain caused it.
@@ -135,7 +135,7 @@ export async function hudsonRockFor(
     const raw = (await res.json()) as HudsonRockRaw;
 
     // Cavalier returns either a `stealers` array OR a message saying the
-    // identifier is not associated with an infected machine — the latter is a
+    // identifier is not associated with an infected machine, the latter is a
     // clean result, not a failure. Its wording is discarded (see
     // HudsonRockSubject) and replaced with our own.
     if (!raw.stealers || raw.stealers.length === 0) {

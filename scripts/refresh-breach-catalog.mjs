@@ -9,13 +9,13 @@
 //   • The catalog endpoint (/api/v3/breaches) is keyless and lists ~1000
 //     breaches with data classes, record counts, dates and quality flags. The
 //     PER-ACCOUNT endpoint needs a paid key, so this catalog can never answer
-//     "is THIS address breached" — the free indexes (XposedOrNot, LeakCheck)
+//     "is THIS address breached", the free indexes (XposedOrNot, LeakCheck)
 //     do that. What it CAN do is describe a breach the free sources returned by
 //     name only, giving each row real data classes and a record count.
 //   • Doing that at lookup time would mean a network round-trip per lookup to a
 //     rate-limited host for data that changes a few times a week. Vendoring it
 //     means enrichment costs nothing, works fully offline, and a rate-limited
-//     upstream degrades to "last known" rather than "unavailable" — which is
+//     upstream degrades to "last known" rather than "unavailable", which is
 //     the whole point of the self-hosted-first direction.
 //
 // It is deliberately NOT a unit test. It needs the live internet and writes a
@@ -23,8 +23,8 @@
 // the diff, the same way `links:check` is run by hand.
 //
 // The snapshot keeps only the fields enrichment and the domain view use. It
-// drops HIBP's prose Description, logo path and URLs — none of which the tool
-// renders — so the vendored file stays a few hundred KB, not megabytes.
+// drops HIBP's prose Description, logo path and URLs, none of which the tool
+// renders, so the vendored file stays a few hundred KB, not megabytes.
 
 import { writeFile } from "node:fs/promises";
 import path from "node:path";

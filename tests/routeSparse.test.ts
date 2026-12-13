@@ -65,7 +65,7 @@ describe("phone: sparse upstream payloads", () => {
   it("coerces a non-numeric BreachDirectory 'found' to zero", async () => {
     process.env.RAPIDAPI_KEY = "k";
     stub([["breachdirectory.p.rapidapi.com", resp(200, { found: "many", result: [{}] })]]);
-    // A string "found" is truthy, so the route proceeds — but must not emit it.
+    // A string "found" is truthy, so the route proceeds, but must not emit it.
     expect((await (await phone()).json()).sources.breachDirectory.data.found).toBe(0);
   });
 
@@ -116,7 +116,7 @@ describe("phone: sparse upstream payloads", () => {
 
   it("infers VoIP offline when no fraud source is configured", async () => {
     stub([]);
-    // +44 56xx is a UK VoIP range — libphonenumber types it without any API.
+    // +44 56xx is a UK VoIP range, libphonenumber types it without any API.
     const json = await (await phone("+445600000000")).json();
     expect(json.sources.ipqs.error).toBe("NOT_CONFIGURED");
     expect(json.aggregated.isVoip).toBe(true);
@@ -142,7 +142,7 @@ describe("phone: sparse upstream payloads", () => {
 
   it("nulls both when the number type is ambiguous", async () => {
     stub([]);
-    // US 212 is FIXED_LINE_OR_MOBILE — neither flag may be claimed.
+    // US 212 is FIXED_LINE_OR_MOBILE, neither flag may be claimed.
     const json = await (await phone("+12125551234")).json();
     expect(json.aggregated.isMobile).toBeNull();
     expect(json.aggregated.isFixedLine).toBeNull();
@@ -287,7 +287,7 @@ describe("ip: sparse geo payloads", () => {
 
   it("reports a generic reason when every source fails without one", async () => {
     // 500 from ip-api, and the fallback plus both exposure sources answer 404
-    // via the stub's default — nothing was learned, so this is a real failure.
+    // via the stub's default, nothing was learned, so this is a real failure.
     stub([["ip-api.com", resp(500, {})]]);
     const json = await (await ip()).json();
     expect(json.ip).toBeNull();

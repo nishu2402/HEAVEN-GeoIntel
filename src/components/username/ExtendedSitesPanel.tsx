@@ -9,7 +9,7 @@ interface Props { username: string }
 /**
  * Breadth overlay: 600+ WhatsMyName sites offered as MANUAL "open to verify"
  * launch links, grouped by category and collapsed by default. Never auto-checked
- * and never claimed — the analyst opens a link and judges, so there is no
+ * and never claimed, the analyst opens a link and judges, so there is no
  * false-positive surface. Self-hides when there is nothing to add.
  */
 export default function ExtendedSitesPanel({ username }: Props) {

@@ -41,7 +41,7 @@ describe("<UsernameResultsDashboard>", () => {
   it("renders the header, category tally, hit rate, identity signals and verified profiles", () => {
     const { container } = render(<UsernameResultsDashboard data={resp()} />);
     expect(screen.getAllByText("@neo").length).toBeGreaterThan(0);
-    // confirmed = found(3) + profiles(1) = 4 — text is split across spans
+    // confirmed = found(3) + profiles(1) = 4, text is split across spans
     expect(container.textContent).toContain("4 confirmed accounts");
     expect(screen.getByText(/1 rich profile$/)).toBeTruthy();      // singular
     expect(screen.getByText(/2 to verify manually/)).toBeTruthy();
@@ -111,7 +111,7 @@ describe("<UsernameResultsDashboard>", () => {
   });
 
   it("hides an avatar image when it fails to load", () => {
-    // Avatars use alt="" (decorative), so they have no "img" role — query the DOM.
+    // Avatars use alt="" (decorative), so they have no "img" role, query the DOM.
     const { container } = render(<UsernameResultsDashboard data={resp()} />);
     const imgs = container.querySelectorAll("img");
     expect(imgs.length).toBeGreaterThan(0);

@@ -16,7 +16,7 @@ import {
 // client-key derivation. The key logic must NOT trust spoofable proxy headers
 // unless the operator opts in.
 
-// Duck-typed NextRequest — the limiter only reads headers.get().
+// Duck-typed NextRequest, the limiter only reads headers.get().
 const reqWith = (headers: Record<string, string>) =>
   ({ headers: { get: (k: string) => headers[k.toLowerCase()] ?? null } }) as unknown as import("next/server").NextRequest;
 
@@ -24,7 +24,7 @@ const ENV_KEYS = ["TRUST_PROXY", "RATE_LIMIT_MAX", "RATE_LIMIT_WINDOW_MS", "RATE
 
 beforeEach(() => {
   resetRateLimit();
-  // Keep the default (60/min) out of these cases — a small explicit limit keeps
+  // Keep the default (60/min) out of these cases, a small explicit limit keeps
   // them fast and makes the boundary obvious.
   process.env.RATE_LIMIT_MAX = "10";
 });

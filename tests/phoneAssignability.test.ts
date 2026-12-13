@@ -5,7 +5,7 @@ import { classifyAssignability } from "@/lib/analysis/phoneAssignability";
 // Guards the rule that stops the tool attributing somebody else's leaked form
 // field to a number nobody can hold. The live evidence behind it: on 2026-09-12
 // +1 999-999-9999 scored 100/CRITICAL off 5 infostealer records and 1000 breach
-// rows, and +44 20 7946 0958 — Ofcom's reserved drama range — scored 73/CRITICAL
+// rows, and +44 20 7946 0958, Ofcom's reserved drama range, scored 73/CRITICAL
 // with a named Vidar infection.
 
 function classify(e164: string) {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getUpdateInfo } from "@/lib/server/updateCheck";
 
-// ── Update check — is a newer release published? ─────────────────────────────
+// ── Update check, is a newer release published? ─────────────────────────────
 // Compares this build's version against the latest GitHub release and reports
 // whether an update is available. The comparison and the one-hour cache live in
 // updateCheck.ts; this route is the thin HTTP wrapper. `?force=1` bypasses the

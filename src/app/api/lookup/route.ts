@@ -42,7 +42,7 @@ async function fetchNumVerify(e164: string): Promise<SourceResult<NumVerifyData>
   if (!key) return { ok: false, error: "NOT_CONFIGURED" };
   try {
     const number = e164.replace("+", "");
-    // NOTE: apilayer/NumVerify only serves HTTPS on PAID plans — the free tier is
+    // NOTE: apilayer/NumVerify only serves HTTPS on PAID plans, the free tier is
     // HTTP-only, so on the free tier this request (with the access_key in the
     // query string) travels in cleartext. Documented as a known limitation in
     // SECURITY.md; for sensitive work use a paid HTTPS plan or omit NumVerify.
@@ -71,7 +71,7 @@ async function fetchIpqs(e164: string): Promise<SourceResult<IpqsData>> {
     // The key is placed in the URL PATH. Percent-encoding it is what stops a
     // key value (operator-supplied, so untrusted to this code) from smuggling a
     // "/" or "../" into the path and redirecting the request to another endpoint
-    // on the host — the server-side request forgery this fetch would otherwise
+    // on the host, the server-side request forgery this fetch would otherwise
     // enable.
     const res = await fetch(
       `https://www.ipqualityscore.com/api/json/phone/${encodeURIComponent(key)}/${encoded}?strictness=1&allow_prepaid=true`,
@@ -103,13 +103,13 @@ async function fetchAbstract(e164: string): Promise<SourceResult<AbstractData>> 
   }
 }
 
-// ── BreachDirectory — credential hash lookup for phone numbers (RapidAPI) ──
+// ── BreachDirectory, credential hash lookup for phone numbers (RapidAPI) ──
 // The same endpoint that searches email also accepts phone numbers via func=auto.
 async function fetchBreachDirectoryPhone(e164: string): Promise<SourceResult<BreachDirectoryData>> {
   const key = await resolveKey("RAPIDAPI_KEY");
   if (!key) return { ok: false, error: "NOT_CONFIGURED" };
   try {
-    // Use the digit-only form (+ stripped) — BreachDirectory matches phone records by digits
+    // Use the digit-only form (+ stripped), BreachDirectory matches phone records by digits
     const term = e164.replace(/^\+/, "");
     const res = await fetch(
       `https://breachdirectory.p.rapidapi.com/?func=auto&term=${encodeURIComponent(term)}`,
@@ -156,7 +156,7 @@ async function fetchBreachDirectoryPhone(e164: string): Promise<SourceResult<Bre
   }
 }
 
-// ── FullContact — person enrichment from phone number ──
+// ── FullContact, person enrichment from phone number ──
 // person.enrich accepts a phone field; returns name, employer, social profiles.
 async function fetchFullContactPhone(e164: string): Promise<SourceResult<FullContactData>> {
   const key = await resolveKey("FULLCONTACT_API_KEY");
@@ -307,18 +307,18 @@ function buildAggregated(
       : null;
   /* v8 ignore stop */
 
-  // Only real UTC offsets — never fall back to an IANA timezone name,
+  // Only real UTC offsets, never fall back to an IANA timezone name,
   // which is not an offset and would render as wrong data.
   const utcOffsets = analysis.utcOffsets.length > 0 ? analysis.utcOffsets : null;
 
   // Only accept a real number. A success response that omits fraud_score (or
   // sends a string) would otherwise flow into the threat maths as NaN and
-  // serialise to `threatScore: null` — a broken bar in the UI instead of an
+  // serialise to `threatScore: null`, a broken bar in the UI instead of an
   // honest "not supplied".
   const rawFraud = ipqs.ok && ipqs.data ? ipqs.data.fraud_score : null;
   const fraudScore = typeof rawFraud === "number" && Number.isFinite(rawFraud) ? rawFraud : null;
 
-  // VOIP: only claim true if explicitly confirmed — never claim false without data
+  // VOIP: only claim true if explicitly confirmed, never claim false without data
   const isVoipConfirmed: boolean | null =
     ipqs.ok && ipqs.data
       ? ipqs.data.VOIP
@@ -421,7 +421,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const cached = getCached(e164);
   if (cached) return NextResponse.json(cached, { headers: rlHeaders });
 
-  // Deep analysis — offline, zero APIs
+  // Deep analysis, offline, zero APIs
   const analysis = analyzePhoneNumber(e164);
   /* v8 ignore next 3 -- unreachable: libphonenumber has already parsed the
      number above, so analyzePhoneNumber cannot return null here. Kept so a
@@ -446,7 +446,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   // Can anyone actually hold this number? An invalid or regulator-reserved
   // number still gets typed into signup forms, so the breach and infostealer
-  // indexes answer for it — with somebody else's leaked placeholder. Attributing
+  // indexes answer for it, with somebody else's leaked placeholder. Attributing
   // that to "this number" is a false positive, so those sources are skipped
   // entirely rather than queried and then explained away.
   const assignability = classifyAssignability(analysis);
@@ -454,7 +454,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const skipped = <T,>(): Promise<SourceResult<T>> =>
     Promise.resolve({ ok: false, error: "NOT_ASSIGNABLE" });
 
-  // Optional enrichment — fan-out to APIs if keys are configured.
+  // Optional enrichment, fan-out to APIs if keys are configured.
   // Hudson Rock and LeakCheck are always called (no key required). settleSources
   // times each call and turns a rejection into a failed envelope, so one dead
   // source can never fail the lookup.
@@ -508,7 +508,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   // credential sources, deduplicated and enriched from the offline HIBP catalog.
   // COMB is email-only (an exact-login match is undefined for a phone number),
   // so credential exposure here rests on the breach password evidence plus Hudson
-  // Rock's infostealer captures — Cavalier's search-by-username accepts a phone
+  // Rock's infostealer captures, Cavalier's search-by-username accepts a phone
   // number and matches it exactly, giving real credential evidence without COMB.
   const breachAggregate = aggregateBreaches(
     { leakCheck: sources.leakCheck, breachDirectory: sources.breachDirectory },

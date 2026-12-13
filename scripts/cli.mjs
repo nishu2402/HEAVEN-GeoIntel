@@ -97,8 +97,8 @@ async function isUp(base, timeoutMs = 1500) {
 /** An already-running instance, or null. */
 async function findRunning() {
   // An explicit --server names one instance and only that one. A single fast
-  // probe can miss a server that is merely busy mid-lookup — health answers, but
-  // slower than a discovery probe waits — so it is retried patiently before being
+  // probe can miss a server that is merely busy mid-lookup, health answers, but
+  // slower than a discovery probe waits, so it is retried patiently before being
   // declared down. It is also never quietly replaced by some other instance that
   // happens to be up on a discovery port, which would send the answer back from
   // the wrong box.

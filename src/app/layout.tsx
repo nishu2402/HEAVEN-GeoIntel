@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import "./fonts.css"; // self-hosted JetBrains Mono (@font-face) — replaces next/font/google so builds need no network
+import "./fonts.css"; // self-hosted JetBrains Mono (@font-face), replaces next/font/google so builds need no network
 import "./globals.css"; // side-effect import: DO NOT remove (loads the global stylesheet)
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 
-// Static, compile-time constant — no user or runtime input reaches it. Applies the
+// Static, compile-time constant, no user or runtime input reaches it. Applies the
 // persisted theme before first paint to prevent a flash of the wrong theme.
-// Uses only ===, try/catch and dot access — no <, >, or & — so React renders it
+// Uses only ===, try/catch and dot access, no <, >, or &, so React renders it
 // verbatim as a plain inline <script> child (no dangerouslySetInnerHTML needed).
 const THEME_INIT =
   "try{var t=localStorage.getItem('heaven-geointel-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}";
@@ -99,7 +99,7 @@ export default function RootLayout({
         <script id="fx-init">{FX_INIT}</script>
       </head>
       <body className="min-h-screen antialiased font-mono">
-        {/* Skip link — invisible until keyboard-focused, jumps past header straight
+        {/* Skip link, invisible until keyboard-focused, jumps past header straight
             to main. Coloured with --hv-page-green rather than --hv-green: it lands
             on the page background, where the neon green is 1.1:1 against the light
             theme's paper. */}

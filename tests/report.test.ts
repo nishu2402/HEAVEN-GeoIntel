@@ -644,7 +644,7 @@ const withAi: ReportModel = {
 };
 
 // An assessment with no factors, no anomalies and no narrative, plus a band not
-// in the colour table — exercises every "empty"/fallback branch of the renderers.
+// in the colour table, exercises every "empty"/fallback branch of the renderers.
 const withCleanAi: ReportModel = {
   ...noHeadline,
   observables: [], // also exercises the "no observables" branch of every renderer

@@ -1,5 +1,5 @@
 /**
- * HEAVEN-GeoIntel — the poster.
+ * HEAVEN-GeoIntel, the poster.
  *
  * A self-contained, animated SVG banner built from the same geometry module the
  * app's header, favicon and report letterheads use, so the poster can never
@@ -7,7 +7,7 @@
  *
  * Everything it *claims* is passed in as `PosterStats`, and the generator
  * (`scripts/generate-brand-assets.mjs`) derives those numbers by reading the
- * real source of truth — the version module, the source manifest, the endpoint
+ * real source of truth, the version module, the source manifest, the endpoint
  * registry, the username catalog. A poster that advertises "21 sources" when
  * the manifest holds 19 is exactly the kind of confident wrong number this
  * project refuses to print anywhere else, so it isn't allowed here either.
@@ -18,7 +18,7 @@
  *     SVG. Fonts are generic families, animation is inline CSS, and the whole
  *     poster is one file.
  *   • **The still frame has to work.** If a renderer strips the animation, what
- *     is left must still be a finished poster — so nothing important starts at
+ *     is left must still be a finished poster, so nothing important starts at
  *     `opacity: 0` and animates in. Motion is decoration only.
  *   • **Reduced motion is honoured**, because a looping scan line is exactly
  *     the sort of thing that hurts to look at for some readers.
@@ -35,7 +35,7 @@ export interface PosterStats {
   modes: number;
   /** Total upstream sources in the manifest. */
   sources: number;
-  /** How many of those need no API key — the out-of-the-box number. */
+  /** How many of those need no API key, the out-of-the-box number. */
   freeSources: number;
   /** Sites in the bundled username catalog. */
   usernameSites: number;
@@ -108,7 +108,7 @@ const PROMPTS = ["+1 415 555 2671", "target@domain.com", "@handle", "8.8.8.8", "
 
 /**
  * The mark, re-drawn at poster scale from the same `LOGO` geometry as
- * everything else. Not `logoSvg()` — a nested `<svg>` cannot be animated by the
+ * everything else. Not `logoSvg()`, a nested `<svg>` cannot be animated by the
  * parent's stylesheet, and the orbit ring needs to spin.
  */
 function mark(p: Palette, cx: number, cy: number, size: number, animated: boolean): string {
@@ -126,7 +126,7 @@ function mark(p: Palette, cx: number, cy: number, size: number, animated: boolea
   );
 }
 
-/** Corner brackets — the app's panel chrome, at poster scale. */
+/** Corner brackets, the app's panel chrome, at poster scale. */
 function brackets(p: Palette): string {
   const m = 26;
   const l = 46;
@@ -223,7 +223,7 @@ function styles(animated: boolean): string {
 /**
  * Render the poster.
  *
- * The result is a complete `<svg>` document string — write it to a `.svg` file
+ * The result is a complete `<svg>` document string, write it to a `.svg` file
  * and it works in a README, a browser tab or a slide.
  */
 export function posterSvg(s: PosterStats, options: PosterOptions = {}): string {

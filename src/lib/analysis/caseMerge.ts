@@ -1,6 +1,6 @@
 // ── Case merge ───────────────────────────────────────────────────────────────
 // Fold one investigation case's identifiers (and notes) into another. Pure
-// derivation of the merged entity list + notes — the caller (caseStore) owns
+// derivation of the merged entity list + notes, the caller (caseStore) owns
 // persistence and deleting the now-redundant source case. Entities are de-duped
 // by kind+value (case-insensitive); when both cases hold the same identifier the
 // earliest sighting wins (its addedAt and note are kept), so a merge never

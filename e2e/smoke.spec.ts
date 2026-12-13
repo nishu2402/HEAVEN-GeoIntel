@@ -39,7 +39,7 @@ test("graph mode: add, then remove a node", async ({ page }) => {
   await expect(page.locator("svg >> text=+14155552671")).toBeVisible();
   await expect(page.getByText(/PHONE \(1\)/)).toBeVisible();
 
-  // Remove it via the editable graph's CLEAR control (a real button — robust),
+  // Remove it via the editable graph's CLEAR control (a real button, robust),
   // and confirm the node disappears.
   await page.getByRole("button", { name: /^CLEAR/ }).click();
   await expect(page.locator("svg >> text=+14155552671")).toHaveCount(0);

@@ -1,15 +1,15 @@
 // ── Client-side image metadata / EXIF extraction (no network, no upload) ─────
 //
 // GEOINT starts with a photo. This module pulls the analyst-relevant metadata
-// out of an image's own bytes — camera make/model, capture time, and above all
-// GPS coordinates — entirely in the browser. The image is never uploaded, which
+// out of an image's own bytes, camera make/model, capture time, and above all
+// GPS coordinates, entirely in the browser. The image is never uploaded, which
 // is both the correct opsec posture (the file, and any location it carries,
 // never leaves the operator's machine) and the reason this lives in `analysis/`
 // as a pure function rather than behind an API route.
 //
 // Scope is deliberate: JPEG (full EXIF + GPS, the dominant interchange format
 // for photos that carry location) and PNG (dimensions, plus EXIF when a PNG
-// carries an `eXIf` chunk). HEIC/HEIF — the iPhone default — is not parsed here;
+// carries an `eXIf` chunk). HEIC/HEIF, the iPhone default, is not parsed here;
 // its ISOBMFF container needs a different walker and the browser cannot even
 // decode it for preview, so the UI states that limitation plainly rather than
 // guessing. Everything is bounds-checked: the input is an untrusted file, so a
@@ -25,7 +25,7 @@ export interface GpsFix {
   longitude: number;
   /** Metres; negative below sea level. null when absent or unreadable. */
   altitude: number | null;
-  /** Compass bearing the camera faced, 0–360, when recorded. */
+  /** Compass bearing the camera faced, 0-360, when recorded. */
   direction: number | null;
 }
 
@@ -222,7 +222,7 @@ class Tiff {
 
   /** RATIONAL/SRATIONAL at component `i`; null on divide-by-zero or overflow. */
   rational(e: IfdEntry, i: number): number | null {
-    // A rational is 8 bytes, so it never fits the 4-byte inline slot — the value
+    // A rational is 8 bytes, so it never fits the 4-byte inline slot, the value
     // is always at the pointed-to offset.
     const at = this.base + this.u32(e.valuePtr) + i * 8;
     if (at + 8 > this.view.byteLength) return null;
@@ -232,7 +232,7 @@ class Tiff {
     return num / den;
   }
 
-  /** Pointer value (Exif/GPS sub-IFD offset) — always a LONG. */
+  /** Pointer value (Exif/GPS sub-IFD offset), always a LONG. */
   pointer(e: IfdEntry): number { return this.u32(e.valuePtr); }
 }
 
@@ -264,7 +264,7 @@ function readGps(tiff: Tiff, gpsRel: number): GpsFix | null {
   const latitude = latRef === "S" ? -lat : lat;
   const longitude = lonRef === "W" ? -lon : lon;
   // A parser that trusts an out-of-range coordinate manufactures a false fix.
-  // (lat/lon are already finite here — each is a sum of finite rationals.)
+  // (lat/lon are already finite here, each is a sum of finite rationals.)
   if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return null;
   const altitude = alt === null ? null : (altRef === 1 ? -alt : alt);
   const direction = dir !== null && Number.isFinite(dir) && dir >= 0 && dir <= 360 ? dir : null;
@@ -374,7 +374,7 @@ export function formatDms(dec: number, axis: "lat" | "lon"): string {
   let deg = Math.floor(abs);
   const minFloat = (abs - deg) * 60;
   let min = Math.floor(minFloat);
-  // Round the seconds first, then carry — otherwise 151.2 formats as 11'60.0".
+  // Round the seconds first, then carry, otherwise 151.2 formats as 11'60.0".
   let sec = Math.round((minFloat - min) * 60 * 10) / 10;
   if (sec >= 60) { sec -= 60; min += 1; }
   if (min >= 60) { min -= 60; deg += 1; }
@@ -402,7 +402,7 @@ export function mapLinks(gps: GpsFix): Pivot[] {
 /**
  * Reverse-image / face-search launchers. These engines take an uploaded file,
  * not a URL query, so the analyst drops the same local image into whichever
- * opens — the note says so rather than implying a one-click search.
+ * opens, the note says so rather than implying a one-click search.
  */
 export function reverseImageLinks(): Pivot[] {
   return [

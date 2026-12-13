@@ -1,11 +1,11 @@
-// ── File-hash / IOC OSINT — pure hash logic + response parsing ───────────────
+// ── File-hash / IOC OSINT, pure hash logic + response parsing ───────────────
 //
 // Detects the algorithm of a file hash and turns the keyless CIRCL hashlookup
 // response into an analyst-facing reputation. hashlookup answers one question
 // with authority: is this hash a KNOWN piece of software, present in NSRL and
 // other curated "known-good" databases? A hit means the file is almost certainly
 // benign, catalogued software; a miss means only that it is unknown to those
-// databases — NOT that it is malicious.
+// databases, NOT that it is malicious.
 //
 // That asymmetry is the whole discipline here. A keyless known-good source can
 // clear a hash, but it can never convict one. So a miss is reported as "unknown,
@@ -43,7 +43,7 @@ export interface HashFacts {
   database: string | null;
   /** hashlookup trust score, 0-100. */
   trust: number | null;
-  // Cross-algorithm hashes returned by hashlookup — completeness + pivots.
+  // Cross-algorithm hashes returned by hashlookup, completeness + pivots.
   md5: string | null;
   sha1: string | null;
   sha256: string | null;

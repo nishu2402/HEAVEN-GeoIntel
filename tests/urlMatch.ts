@@ -1,7 +1,7 @@
 // Shared helper for request mocks.
 //
 // Mocks used to route by `String(url).includes("ip-api.com")`, but a host name
-// can appear anywhere in a URL — in a path segment or a query value — so that
+// can appear anywhere in a URL, in a path segment or a query value, so that
 // check matches URLs that are NOT actually addressed to the host (exactly what
 // CodeQL's js/incomplete-url-substring-sanitization flags). Parsing the URL and
 // comparing the real hostname removes the ambiguity.

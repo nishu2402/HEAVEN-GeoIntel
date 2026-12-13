@@ -81,7 +81,7 @@ function stubDomainUpstreams(opts: {
       ]);
     }
 
-    // crt.sh fallback — only fetched when Certspotter comes back sparse (<5).
+    // crt.sh fallback, only fetched when Certspotter comes back sparse (<5).
     // Default set dupes www.* (deduped) and adds blog.* (merged in).
     if (host === "crt.sh") {
       return opts.crtsh ?? json([{ name_value: "www.acme.test\nblog.acme.test" }]);
@@ -470,7 +470,7 @@ describe("POST /api/domain-lookup: rate limiting", () => {
 // the value is their concatenation. DoH renders that as adjacent quoted runs.
 // Stripping only the outer quotes left the join visible mid-value, so
 // github.com's SPF read `ip4:62.253.2" "27.114` for what is really
-// `ip4:62.253.227.114` — an analyst copying that netblock got an address that
+// `ip4:62.253.227.114`, an analyst copying that netblock got an address that
 // does not exist.
 describe("joinTxtChunks", () => {
   it("concatenates the character-strings of a split record", () => {

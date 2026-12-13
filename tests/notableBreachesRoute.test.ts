@@ -23,7 +23,7 @@ describe("/api/notable-breaches", () => {
       expect(json.breaches[i - 1].records ?? 0).toBeGreaterThanOrEqual(json.breaches[i].records ?? 0);
     }
 
-    // A reference row is a name, a size and a year — nothing about an identifier.
+    // A reference row is a name, a size and a year, nothing about an identifier.
     const sample = json.breaches[0];
     expect(typeof sample.name).toBe("string");
     expect(JSON.stringify(json)).not.toContain("dataClasses");

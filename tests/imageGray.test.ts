@@ -123,7 +123,7 @@ describe("decodeJpegGray", () => {
   it("returns null when the entropy stream stops early", () => {
     const full = jpegFixture({ blocksWide: 8, blocksHigh: 8, dc });
     // Cut most of the scan: fewer than half the blocks arrived, which is not
-    // enough to hash honestly — the tail would be flat zeroes hashing as a
+    // enough to hash honestly, the tail would be flat zeroes hashing as a
     // real gradient.
     const scanStart = full.length - 200;
     expect(decodeJpegGray(full.subarray(0, scanStart))).toBeNull();
@@ -262,7 +262,7 @@ describe("decoders refuse rather than improvise", () => {
     });
     for (let cut = full.length - 1; cut > full.length - 120; cut -= 3) {
       const out = decodeJpegGray(full.subarray(0, cut));
-      // Either a usable image or null — never a throw, and never a half-filled
+      // Either a usable image or null, never a throw, and never a half-filled
       // grid presented as a whole one.
       expect(out === null || out.cols > 0, `cut at ${cut}`).toBe(true);
     }

@@ -1,7 +1,7 @@
 // ── Persistent investigation-case store ─────────────────────────────────────
 // Zero-dependency, file-backed persistence under ./.data/cases.json. Survives
 // across sessions and server restarts (unlike the in-memory lookup cache).
-// Designed to be swappable for SQLite later — the public surface is just the
+// Designed to be swappable for SQLite later, the public surface is just the
 // async functions below.
 //
 // Why a JSON file and not SQLite: keeps the project's "no native deps, no DB
@@ -35,10 +35,10 @@ const cap = (s: string, n: number) => (s.length > n ? s.slice(0, n) : s);
 
 // Serialise every mutation so each runs read → modify → write ATOMICALLY. This
 // does two things a bare `chain = chain.then(op)` cannot:
-//   1. No lost updates — a mutation reads the file only after the previous
+//   1. No lost updates, a mutation reads the file only after the previous
 //      mutation's write has landed, so concurrent requests can't clobber each
 //      other (e.g. a notes auto-save racing an addEntity).
-//   2. No queue poisoning — the op runs whether the previous op resolved OR
+//   2. No queue poisoning, the op runs whether the previous op resolved OR
 //      rejected, and the retained tail is always resolved, so a single failed
 //      write can't silently disable every future write for the process.
 let chain: Promise<unknown> = Promise.resolve();
@@ -119,7 +119,7 @@ export async function deleteAllCases(): Promise<void> {
  * Every identifier kind a case can hold.
  *
  * `wallet` and `hash` were missing, which meant a sanctioned address or a
- * malware hash could be looked up, reported on and pivoted from — but never
+ * malware hash could be looked up, reported on and pivoted from, but never
  * pinned to the case it belonged to, and never drawn on the graph.
  */
 const VALID_KINDS = new Set<EntityKind>(["phone", "email", "username", "ip", "domain", "wallet", "hash"]);
@@ -133,7 +133,7 @@ export async function importCase(input: {
   name?: string;
   notes?: string;
   entities?: Array<{ kind?: string; value?: unknown; note?: string; addedAt?: number }>;
-  /** Derived relationships from an exported report — validated like the live path. */
+  /** Derived relationships from an exported report, validated like the live path. */
   edges?: unknown;
   /** Lookup fingerprints, so a re-imported case can still be diffed. */
   snapshots?: unknown;
@@ -200,7 +200,7 @@ function sanitizeEdges(raw: unknown, fallbackAt: number): CaseEdge[] {
   return out.slice(-MAX_EDGES);
 }
 
-/** Same for snapshots — kept in chronological order so diffing still works. */
+/** Same for snapshots, kept in chronological order so diffing still works. */
 function sanitizeSnapshots(raw: unknown, fallbackAt: number): CaseSnapshot[] {
   if (!Array.isArray(raw)) return [];
   const out: CaseSnapshot[] = [];
@@ -339,7 +339,7 @@ function edgeRef(raw: { kind?: unknown; value?: unknown } | undefined): { kind: 
 
 /**
  * Attach derived relationships to a case. Edges come from the auto-pivot engine,
- * so they arrive in batches when an analyst pins a result — de-duped on
+ * so they arrive in batches when an analyst pins a result, de-duped on
  * from+to+reason so pinning the same result twice does not double the graph.
  *
  * A self-edge is dropped: an identifier linking to itself carries no
@@ -398,7 +398,7 @@ function sanitizeFacts(raw: unknown): Record<string, number | string> {
  * Record a lookup fingerprint and report what moved since the last one for the
  * same identifier.
  *
- * The DIFF IS COMPUTED HERE, against what is on disk — not by the caller. A
+ * The DIFF IS COMPUTED HERE, against what is on disk, not by the caller. A
  * client that computed its own diff could only compare against what it happened
  * to still have in memory, which is exactly the state that gets lost between
  * sessions.

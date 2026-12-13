@@ -6,7 +6,7 @@ import {
 // RDAP is the tool's only registration-data source, and it was silently dead:
 // rdap.org sits behind Cloudflare and answers a request carrying no User-Agent
 // with HTTP 403. Node's fetch sends none, so `whois` was null for EVERY domain
-// while the UI reported "WHOIS unavailable for this TLD via RDAP" — a false
+// while the UI reported "WHOIS unavailable for this TLD via RDAP", a false
 // statement about .com, which has had RDAP since 2013.
 //
 // These tests pin both halves of the fix: the User-Agent actually goes out, and

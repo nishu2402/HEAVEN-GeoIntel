@@ -86,7 +86,7 @@ describe("<SourcesPanel>", () => {
 
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: /data sources and api keys/i })); });
     expect(screen.getByText("IPQualityScore")).toBeTruthy();
-    // still only one /api/sources call — the list is cached
+    // still only one /api/sources call, the list is cached
     expect((fetch as ReturnType<typeof vi.fn>).mock.calls.filter((c) => String(c[0]).startsWith("/api/sources"))).toHaveLength(1);
 
     // clicking the backdrop closes it; clicking inside the dialog does not

@@ -6,7 +6,7 @@
 // JSON.
 //
 // Off by default and best-effort by design. A webhook that is slow, down, or
-// misconfigured must never delay or fail the snapshot that produced it — the
+// misconfigured must never delay or fail the snapshot that produced it, the
 // change is already recorded in the case file either way.
 
 import { withUserAgent } from "./fetchSafe";

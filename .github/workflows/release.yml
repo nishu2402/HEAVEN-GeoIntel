@@ -4,7 +4,7 @@ name: Release
 #
 # Why this exists: the release used to be assembled by hand from
 # .github/RELEASE_CHECKLIST.md, and the step that kept going wrong was invisible
-# to every test in the repo — the TAG. `tests/versionSync.test.ts` proves the
+# to every test in the repo, the TAG. `tests/versionSync.test.ts` proves the
 # working tree is self-consistent, but a tag is created outside the tree, so a
 # perfectly consistent checkout can still be published under a tag pointing at
 # the commit *before* the version bump. That happened twice: v2.0.0 landed on a
@@ -13,7 +13,7 @@ name: Release
 #
 # So the first job here re-derives the version from the tagged tree and refuses
 # to go on if it disagrees with the tag name. Nothing is published until the full
-# gate — lint, type-check, 100% coverage, build, npm audit — has passed against
+# gate, lint, type-check, 100% coverage, build, npm audit, has passed against
 # the exact commit being released.
 
 on:
@@ -122,15 +122,15 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
 
       # A release page that claims "0 vulnerabilities" should be checked, not
-      # typed — so the badge on that page is rendered from this step's output.
+      # typed, so the badge on that page is rendered from this step's output.
       #
       # Not a bare `npm audit --audit-level=…`. This gate runs AFTER the tag is
       # pushed, and its input is the advisory database, which changes without
       # anyone touching this repo: a `low` advisory published overnight against
       # an eslint transitive would fail a release for something that cannot
-      # reach a user. scripts/audit-gate.mjs blocks on reachability instead —
+      # reach a user. scripts/audit-gate.mjs blocks on reachability instead
       # anything in the production tree that `.next/standalone` bundles, plus
-      # anything `critical` — and reports the rest onto the release page.
+      # anything `critical`, and reports the rest onto the release page.
       # `npm run audit` runs the identical policy locally.
       - name: Dependency advisories
         id: audit
@@ -154,7 +154,7 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      # Source of truth for what shipped, straight from git — no build output,
+      # Source of truth for what shipped, straight from git, no build output,
       # no node_modules, reproducible from the tag alone.
       - name: Source tarball
         env:
@@ -167,7 +167,7 @@ jobs:
             --prefix="heaven-geointel-${V}/" \
             -o "dist/heaven-geointel-${V}-source.tar.gz" "${TAG}"
 
-      # Download, extract, `node server.js` — no npm install. This is the
+      # Download, extract, `node server.js`, no npm install. This is the
       # artifact a user who just wants to run the tool actually wants.
       - name: Standalone runtime bundle
         env:
@@ -180,7 +180,7 @@ jobs:
           STAGE="heaven-geointel-${V}-standalone"
           mkdir -p "$STAGE"
           cp -r .next/standalone/. "$STAGE/"
-          # `standalone` omits both of these on purpose — they are served, not imported.
+          # `standalone` omits both of these on purpose, they are served, not imported.
           mkdir -p "$STAGE/.next"
           cp -r .next/static "$STAGE/.next/static"
           cp -r public "$STAGE/public"
@@ -254,7 +254,7 @@ jobs:
           name: release-artifacts
           path: dist
 
-      # The release body is the CHANGELOG section for this version — one source
+      # The release body is the CHANGELOG section for this version, one source
       # of truth, so the page and the file can never describe different releases.
       - name: Build the release notes
         env:
@@ -308,7 +308,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.verify.outputs.tag }}
-          # Matches every release before it — the list page shows the title and
+          # Matches every release before it, the list page shows the title and
           # nothing else, so this is the whole first impression. The published
           # v2.1.0, v3.0.0 and v3.1.0 releases all read "HEAVEN-GeoIntel <tag>";
           # this template said "HEAVEN <tag>", so every release had to be renamed

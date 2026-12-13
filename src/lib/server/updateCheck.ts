@@ -3,8 +3,8 @@
 // The one place the app looks itself up. It asks the GitHub Releases API for the
 // latest published release of this repo and compares its tag to the running
 // APP_VERSION. Releases (not raw commits) are the source of truth on purpose:
-// they line up with the repo's existing tag discipline — `release:verify`
-// already requires a tag at the commit that declares APP_VERSION — and they give
+// they line up with the repo's existing tag discipline, `release:verify`
+// already requires a tag at the commit that declares APP_VERSION, and they give
 // the user a real page to open.
 //
 // Two rules make this safe to show in the UI:
@@ -54,7 +54,7 @@ async function fetchLatest(): Promise<UpdateInfo> {
   };
 
   // fetchJson sets the User-Agent GitHub demands (a UA-less request is answered
-  // 403) and never throws — a network error comes back as ok:false.
+  // 403) and never throws, a network error comes back as ok:false.
   const res = await fetchJson<GithubRelease>(LATEST_RELEASE_URL, {
     source: "GitHub Releases",
     init: { headers: { Accept: "application/vnd.github+json" } },
@@ -89,7 +89,7 @@ async function fetchLatest(): Promise<UpdateInfo> {
  *
  * `force` (the "Check for updates" button) bypasses the cache. Only a
  * successful check is cached: a transient failure must not pin "could not
- * check" for an hour, and — just as important — a failure must never be served
+ * check" for an hour, and, just as important, a failure must never be served
  * later as if it were a clean "up to date" answer.
  */
 export async function getUpdateInfo(force = false): Promise<UpdateInfo> {

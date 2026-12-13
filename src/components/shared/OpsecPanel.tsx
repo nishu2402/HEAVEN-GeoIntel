@@ -5,7 +5,7 @@ import { EyeOff, X, ShieldAlert, Laptop, Radio } from "lucide-react";
 import { lookupOpsecProfiles, GLOBAL_OPSEC_NOTES } from "@/lib/analysis/opsec";
 
 /**
- * Opsec disclosure — the footprint every lookup leaves, in one place. Shows the
+ * Opsec disclosure, the footprint every lookup leaves, in one place. Shows the
  * instance-wide facts (server-side proxying, no subject notification, keyless
  * option) and a per-mode table of who sees your query and whether the target is
  * touched directly. Static, derived from the source manifest.

@@ -4,7 +4,7 @@ import { render, screen, cleanup, fireEvent, act } from "@testing-library/react"
 import CopyButton from "@/components/shared/CopyButton";
 
 // The shared copy chip wraps copyText, which only touches navigator.clipboard in
-// a secure context — stub both so the click path runs end to end.
+// a secure context, stub both so the click path runs end to end.
 beforeEach(() => {
   vi.useFakeTimers();
   Object.defineProperty(navigator, "clipboard", { value: { writeText: vi.fn().mockResolvedValue(undefined) }, configurable: true });

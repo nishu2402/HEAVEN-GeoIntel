@@ -15,7 +15,7 @@ interface Props {
 }
 
 /**
- * The most-likely identity, and — the part that matters — what the claim rests
+ * The most-likely identity, and, the part that matters, what the claim rests
  * on.
  *
  * The card used to show one fused identity per handle, which is how "Portland,

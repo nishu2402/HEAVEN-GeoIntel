@@ -6,7 +6,7 @@
  *
  * Deliberately separate from generate-brand-assets.mjs, which launches Chrome
  * to rasterise PNGs. Nothing here needs a browser, so the poster and the
- * launcher banner can always be regenerated — including on a machine with no
+ * launcher banner can always be regenerated, including on a machine with no
  * Chrome, and in CI.
  *
  * The numbers come from scripts/poster-stats.mjs, which reads them out of the

@@ -169,8 +169,8 @@ export interface HudsonRockData {
 // ── LeakCheck public breach index (free, no key) ──────────────────────────────
 // LeakCheck's *public* endpoint reports, for an email / phone / username, how
 // many indexed breach records mention it, which field types were exposed, and
-// the named source breaches. It never returns credentials — the paid tier does
-// that — so what we render is exposure metadata only.
+// the named source breaches. It never returns credentials, the paid tier does
+// that, so what we render is exposure metadata only.
 export interface LeakCheckSource {
   name: string;
   /** "YYYY-MM" when the breach is dated; null when the index has no date. */
@@ -195,19 +195,19 @@ export interface LeakCheckData {
 
 // ── ProxyNova COMB credential exposure (free, no key) ────────────────────────
 // ProxyNova indexes the COMB compilation (billions of email:password pairs). The
-// endpoint matches SUBSTRINGS, so a raw query returns unrelated logins — we keep
+// endpoint matches SUBSTRINGS, so a raw query returns unrelated logins, we keep
 // only lines whose login is EXACTLY the queried email, which is the discipline
 // that stops a fuzzy index from manufacturing a false positive. What survives is
 // masked before it ever leaves the server: a count and masked previews, never a
 // usable secret (the same rule Hudson Rock output follows).
 export interface CombExposure {
-  /** Exact-login pairs seen for this identifier — a floor, capped by the request. */
+  /** Exact-login pairs seen for this identifier, a floor, capped by the request. */
   pairs: number;
-  /** Distinct passwords among those pairs — a floor. */
+  /** Distinct passwords among those pairs, a floor. */
   distinctPasswords: number;
   /** True when the source truncated its response, so more may exist beyond it. */
   capped: boolean;
-  /** Masked password previews — never a usable secret. */
+  /** Masked password previews, never a usable secret. */
   samples: string[];
 }
 
@@ -215,7 +215,7 @@ export interface LookupResponse {
   input: PhoneInputData;
   analysis: PhoneAnalysis;
   countryIntel: CountryIntel | null;
-  /** Offline reputation derived purely from number structure — never an API */
+  /** Offline reputation derived purely from number structure, never an API */
   offline: OfflineReputation;
   sources: {
     numverify: SourceResult<NumVerifyData>;
@@ -228,7 +228,7 @@ export interface LookupResponse {
     leakCheck: SourceResult<LeakCheckData>;
   };
   /**
-   * Uniform per-source provenance — the same shape every lookup mode emits, so
+   * Uniform per-source provenance, the same shape every lookup mode emits, so
    * one UI component can render source health for any mode. `sources` above
    * carries the typed payloads; this carries only who answered and how fast.
    */
@@ -236,7 +236,7 @@ export interface LookupResponse {
   aggregated: AggregatedResult;
   /**
    * 0-100 ABUSE risk: fraud score, abuse reports, premium-rate billing, VOIP.
-   * It no longer includes breach volume — that is `exposureScore`. Folding the
+   * It no longer includes breach volume, that is `exposureScore`. Folding the
    * two together is what made a published switchboard read MODERATE because a
    * breach index held eleven records mentioning it.
    */
@@ -287,7 +287,7 @@ export type EmailProviderType =
 export interface EmailAnalysis {
   email: string;
   username: string;
-  /** ASCII (punycode) domain — what the upstreams are actually asked about. */
+  /** ASCII (punycode) domain, what the upstreams are actually asked about. */
   domain: string;
   /** Unicode spelling of `domain`, for display. Equal to it for an ASCII name. */
   domainUnicode: string;
@@ -384,7 +384,7 @@ export interface XposedOrNotData {
   yearwiseDetails: Record<string, number>;
 }
 
-// ── Have I Been Pwned — per-account breaches (optional API key) ────────────────
+// ── Have I Been Pwned, per-account breaches (optional API key) ────────────────
 // The keyless indexes (XposedOrNot, LeakCheck) each know a slice of the world;
 // HIBP's per-account API knows the widest slice but requires a paid key. When a
 // key is present these breaches join the unified union like any other source.
@@ -508,7 +508,7 @@ export interface EmailLookupResponse {
   breachAggregate?: BreachAggregate;
   /** Fused credential-exposure + password-reuse assessment. */
   credentialExposure?: CredentialExposure;
-  /** Uniform per-source provenance — same shape as every other lookup mode. */
+  /** Uniform per-source provenance, same shape as every other lookup mode. */
   sourceHealth?: SourceProvenance[];
   cachedAt?: number;
 }
@@ -517,7 +517,7 @@ export interface EmailLookupResponse {
 
 // "manual" = a site whose existence CANNOT be determined by a server-side probe
 // (JS-rendered SPA or bot-wall that returns HTTP 200 for everyone). We never claim
-// found/notfound for these — the UI surfaces them as "open to verify" links.
+// found/notfound for these, the UI surfaces them as "open to verify" links.
 export type UsernameHitStatus = "found" | "notfound" | "unknown" | "manual";
 
 export interface UsernameHit {
@@ -537,7 +537,7 @@ export interface ProfileStat {
 /**
  * A confirmed account pulled from a keyless public API (GitHub, GitLab, Hacker
  * News, Reddit). Unlike a bare `UsernameHit` (which only knows found/notfound),
- * a SocialProfile carries the account's real data — the difference between "an
+ * a SocialProfile carries the account's real data, the difference between "an
  * account exists here" and "here is who it is". Every field except platform/
  * handle/url is best-effort; the UI hides what's null.
  */
@@ -560,7 +560,7 @@ export interface SocialProfile {
 /**
  * Cross-profile identity synthesis: the distinct real-name / location / avatar /
  * bio candidates gathered from every confirmed profile, each tagged with the
- * platform it came from. Pure derivation — no new network calls, no guessing.
+ * platform it came from. Pure derivation, no new network calls, no guessing.
  */
 export interface IdentitySignals {
   names: { value: string; source: string }[];
@@ -579,7 +579,7 @@ export interface UsernameLookupResponse {
   /** Sites we could actually auto-verify (excludes `manual` sites). */
   checked: number;
   found: number;
-  /** Sites that can't be verified server-side — shown as "open to verify" links. */
+  /** Sites that can't be verified server-side, shown as "open to verify" links. */
   manual?: number;
   hits: UsernameHit[];
   /** Rich, API-verified accounts (GitHub / GitLab / Hacker News / Reddit). */
@@ -604,15 +604,15 @@ export interface UsernameLookupResponse {
   avatarSkipped?: { url: string; source: string; reason: string }[];
   /** Derived dork/search links to pivot further (no key) */
   pivots: { label: string; url: string }[];
-  /** LeakCheck public breach index — free, no key. */
+  /** LeakCheck public breach index, free, no key. */
   leakCheck: SourceResult<LeakCheckData>;
-  /** Hudson Rock infostealer exposure for the handle — free, no key. */
+  /** Hudson Rock infostealer exposure for the handle, free, no key. */
   hudsonRock: SourceResult<HudsonRockData>;
   /** Server-computed, catalog-enriched breach union (LeakCheck, enriched offline). */
   breachAggregate?: BreachAggregate;
   /** Fused credential-exposure + reuse assessment (COMB is email-only). */
   credentialExposure?: CredentialExposure;
-  /** Uniform per-source provenance — same shape as every other lookup mode. */
+  /** Uniform per-source provenance, same shape as every other lookup mode. */
   sourceHealth?: SourceProvenance[];
   cachedAt?: number;
 }
@@ -683,12 +683,12 @@ export interface IpLookupData {
   flagEmoji: string | null;
   reverse: string | null;         // PTR / reverse DNS if resolvable
   // Internet-exposure intel from Shodan InternetDB (free, no key). null means
-  // the source had nothing / was unreachable — NOT "zero" (we never fake data).
+  // the source had nothing / was unreachable, NOT "zero" (we never fake data).
   ports: number[] | null;         // open ports observed
   vulns: string[] | null;         // CVE IDs
   hostnames: string[] | null;     // hostnames mapped to the IP
   tags: string[] | null;          // shodan classifiers: cdn, tor, vpn, compromised, …
-  // GreyNoise Community (free, no key) — internet-scanner classification.
+  // GreyNoise Community (free, no key), internet-scanner classification.
   greyNoise: {
     classification: string;       // benign | malicious | unknown
     noise: boolean;               // seen mass-scanning the internet
@@ -739,7 +739,7 @@ export interface IpLookupResponse {
   threatReasons?: string[];
   /** Which sources were queried, whether they answered, and how fast. */
   sources?: SourceProvenance[];
-  /** Uniform per-source provenance — same shape as every other lookup mode. */
+  /** Uniform per-source provenance, same shape as every other lookup mode. */
   sourceHealth?: SourceProvenance[];
   error?: string;
   cachedAt?: number;
@@ -792,7 +792,7 @@ export interface TechFingerprint {
   name: string;
   kind: "server" | "cdn" | "cms" | "framework" | "language" | "hosting" | "security";
   version: string | null;
-  /** The header or markup that produced the detection — never a guess. */
+  /** The header or markup that produced the detection, never a guess. */
   evidence: string;
 }
 
@@ -821,7 +821,7 @@ export interface TlsInfo {
   daysRemaining: number | null;
   /** Did the chain validate against the system trust store? */
   trusted: boolean;
-  /** Set when `trusted` is false — e.g. "self signed certificate". */
+  /** Set when `trusted` is false, e.g. "self signed certificate". */
   trustError: string | null;
 }
 
@@ -847,7 +847,7 @@ export type { TakeoverSignal, TakeoverVerification };
 /**
  * A dangling-CNAME subdomain-takeover candidate: the affected name plus the
  * matched service and the fingerprint that confirms it. A CANDIDATE, never a
- * confirmed takeover — the service match is necessary but not sufficient, so the
+ * confirmed takeover, the service match is necessary but not sufficient, so the
  * panel points the analyst at the verification step rather than claiming a hit.
  */
 export interface TakeoverCandidate extends TakeoverSignal {
@@ -915,7 +915,7 @@ import type { LeiOutcome, LeiRecord } from "./server/gleif";
 export type { PassiveDnsResult, PassiveDnsRecord, LeiOutcome, LeiRecord };
 
 export interface DomainLookupResponse {
-  /** ASCII (punycode) form — the name every upstream was asked about. */
+  /** ASCII (punycode) form, the name every upstream was asked about. */
   domain: string;
   /** Unicode spelling, set only for an internationalised name. */
   domainUnicode?: string;
@@ -995,7 +995,7 @@ export interface DomainLookupResponse {
   /**
    * Breaches the offline HIBP catalog records for this domain. It reports what
    * is publicly catalogued about the domain, NOT that its users are currently
-   * compromised — a distinction the panel makes in words. A bundled dataset, so
+   * compromised, a distinction the panel makes in words. A bundled dataset, so
    * it is not an upstream source and carries no source-health row.
    */
   knownBreaches?: DomainBreach[];
@@ -1007,7 +1007,7 @@ export interface DomainLookupResponse {
   takeoverCandidates?: TakeoverCandidate[];
   pivots: { label: string; url: string; note: string }[];
   sources?: SourceProvenance[];
-  /** Uniform per-source provenance — same shape as every other lookup mode. */
+  /** Uniform per-source provenance, same shape as every other lookup mode. */
   sourceHealth?: SourceProvenance[];
   cachedAt?: number;
 }
@@ -1060,7 +1060,7 @@ export type { WalletChain, WalletFacts, EnsIdentity, WalletActivity, TokenBalanc
 /**
  * OFAC screening result for one address, from the vendored SDN snapshot.
  *
- * `listed: false` means "not on the SDN list", which is not the same as clean —
+ * `listed: false` means "not on the SDN list", which is not the same as clean
  * the panel says so. Other authorities publish their own lists, and an address
  * one hop from a designated one is not itself designated.
  */
@@ -1150,13 +1150,13 @@ export interface EntityRef {
  *
  * The session graph only ever knew that two identifiers had both been looked
  * up; it could not say *why* they were connected. An edge records the actual
- * derivation ("Gravatar — linked github account"), so the graph survives the
+ * derivation ("Gravatar, linked github account"), so the graph survives the
  * browser, reaches the exported report, and can be read months later.
  */
 export interface CaseEdge {
   from: EntityRef;
   to: EntityRef;
-  /** Verbatim auto-pivot reason — which source/field produced the link. */
+  /** Verbatim auto-pivot reason, which source/field produced the link. */
   reason: string;
   addedAt: number;
 }
@@ -1166,7 +1166,7 @@ export interface CaseEdge {
  *
  * Deliberately NOT the whole response: storing full results would bloat the
  * case file and pin PII on disk indefinitely. `facts` holds only the scalars an
- * analyst would actually watch — breach counts, open ports, subdomain totals.
+ * analyst would actually watch, breach counts, open ports, subdomain totals.
  */
 export interface CaseSnapshot {
   kind: EntityKind;

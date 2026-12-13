@@ -55,7 +55,7 @@ function getSnapshot(): UpdateState {
 
 /**
  * Server render has no store yet: it always sees the neutral initial state, so
- * the banner is absent and the button unadorned in the first HTML — exactly what
+ * the banner is absent and the button unadorned in the first HTML, exactly what
  * the client renders before its mount effect runs, which keeps hydration clean.
  */
 export function getServerSnapshot(): UpdateState {
@@ -81,7 +81,7 @@ function readCache(): Cached | null {
 
 /**
  * Ask `/api/version`. `force` (the "Check for updates" button) skips nothing on
- * the client — the server owns the one-hour cache — but does add `?force=1` so
+ * the client, the server owns the one-hour cache, but does add `?force=1` so
  * the server bypasses its own cache. A non-2xx or a network error becomes
  * `failed`, never a silent "up to date".
  */

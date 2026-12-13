@@ -89,7 +89,7 @@ export function setCachedIp(address: string, data: IpLookupResponse): void {
  * Drop every cached result.
  *
  * Called whenever the configured API-key set changes (see keyStore). A result
- * fetched with no keys is not a valid answer once a key exists — without this,
+ * fetched with no keys is not a valid answer once a key exists, without this,
  * adding a key in the UI appeared to do nothing until the 24 h TTL expired.
  *
  * Only the UI key endpoints can change keys on a running process; keys supplied
@@ -101,7 +101,7 @@ export function clearAllCaches(): void {
   ip.clear();
 }
 
-/** Observability for /api/sources — entry counts, never contents. */
+/** Observability for /api/sources, entry counts, never contents. */
 export function cacheStats(): { phone: number; email: number; ip: number } {
   return { phone: phone.size, email: email.size, ip: ip.size };
 }

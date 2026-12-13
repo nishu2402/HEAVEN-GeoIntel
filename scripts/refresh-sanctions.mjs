@@ -2,7 +2,7 @@
 // ── Refresh the OFAC sanctioned-address snapshot ─────────────────────────────
 //
 // Wallet mode could read a balance and a transaction count and say nothing about
-// whether the address is SANCTIONED — which is the first question in any funds
+// whether the address is SANCTIONED, which is the first question in any funds
 // investigation, and the one question with a legal consequence attached. OFAC
 // publishes the answer for free.
 //

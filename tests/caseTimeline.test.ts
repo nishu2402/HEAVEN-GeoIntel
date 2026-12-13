@@ -26,7 +26,7 @@ describe("caseTimeline", () => {
       ent("username", "b", 500),
     ]);
     const t = caseTimeline(c);
-    // created is at 500 too — it was pushed first, so it stays first; then a@x.com, then b.
+    // created is at 500 too, it was pushed first, so it stays first; then a@x.com, then b.
     expect(t.map((e) => e.label)).toEqual(["Case created", "a@x.com", "b"]);
   });
 

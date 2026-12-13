@@ -1,4 +1,4 @@
-// ── AI analysis orchestrator — one call, one grounded assessment ─────────────
+// ── AI analysis orchestrator, one call, one grounded assessment ─────────────
 //
 // analyzeLookup() is the single entry point the UI and later phases use. Given a
 // finished lookup response it extracts the signal features (signals.ts), scores

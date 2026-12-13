@@ -70,7 +70,7 @@ describe("extractEntities", () => {
   // 100 KB of "a." measured 14.6 s before this bound, 2.6 ms after.
 
   it("still finds identifiers that sit inside a long line", () => {
-    // Long DOCUMENT, short runs — the common case, which must be unaffected.
+    // Long DOCUMENT, short runs, the common case, which must be unaffected.
     const line = `${"filler ".repeat(5000)}alice@example.com ${"tail ".repeat(5000)}`;
     expect(byKind(line, "email")).toEqual(["alice@example.com"]);
   });
@@ -83,7 +83,7 @@ describe("extractEntities", () => {
     expect(blob.length).toBeGreaterThan(1024);
     expect(extractEntities(blob)).toEqual([]);
 
-    // The same value, delimited, is still found — it is the RUN that is bounded,
+    // The same value, delimited, is still found, it is the RUN that is bounded,
     // never the document.
     expect(byKind(`${"a.".repeat(520)} b@example.com`, "email")).toEqual(["b@example.com"]);
   });

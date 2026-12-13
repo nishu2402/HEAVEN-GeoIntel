@@ -1,8 +1,8 @@
-// ── ProxyNova COMB — credential-pair exposure (free, no API key) ─────────────
+// ── ProxyNova COMB, credential-pair exposure (free, no API key) ─────────────
 //
 // COMB ("Compilation of Many Breaches") is a corpus of billions of
 // email:password pairs. ProxyNova exposes a keyless search over it. It is the
-// strongest keyless evidence that a specific password was exposed — and the
+// strongest keyless evidence that a specific password was exposed, and the
 // most dangerous source to render naively, for two reasons this module exists
 // to handle:
 //
@@ -13,7 +13,7 @@
 //      login equals the queried email, so a fuzzy index can never be read as
 //      "this address was breached".
 //   2. It returns CLEARTEXT passwords. They are masked here, on the server, the
-//      moment they are parsed — the route only ever sees a count and masked
+//      moment they are parsed, the route only ever sees a count and masked
 //      previews. A real password is never placed in a response, a case, or a
 //      pivot, matching the Hudson Rock masking rule.
 //
@@ -28,7 +28,7 @@ import type { CombExposure, SourceResult } from "../types";
 
 const ENDPOINT = "https://api.proxynova.com/comb";
 
-/** How many rows to request. A page, not the whole corpus — COMB caps anyway. */
+/** How many rows to request. A page, not the whole corpus, COMB caps anyway. */
 const DEFAULT_LIMIT = 100;
 
 /** How many masked previews to keep. */
@@ -49,7 +49,7 @@ export function maskSecret(secret: string): string {
 
 /**
  * Keep only exact-login pairs for `email`, count distinct passwords, and return
- * masked previews. Pure — the fetch wrapper below hands it the raw `lines`.
+ * masked previews. Pure, the fetch wrapper below hands it the raw `lines`.
  *
  * `requested` is the page size that was asked for; when the source returned a
  * full page, more matches may exist past it, which `capped` records.

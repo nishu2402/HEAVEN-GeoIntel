@@ -10,7 +10,7 @@ function type(label: RegExp | string, value: string) {
 }
 function runButton(): HTMLElement {
   // The run button shares its label with the direction toggle, but the toggles
-  // carry aria-pressed and the run button does not — so exclude those.
+  // carry aria-pressed and the run button does not, so exclude those.
   return screen.getAllByRole("button").find(
     (b) => /^(Compute|Encode|Decode|Encrypt|Decrypt)$/.test(b.textContent || "") && !b.hasAttribute("aria-pressed"),
   )!;
@@ -24,7 +24,7 @@ async function clickRun() {
  *
  * The run handler awaits Web Crypto, so the result lands some number of
  * microtask turns after the click. `act` flushes a fixed number of them, which
- * is enough on an idle machine and not always enough on a loaded CI runner —
+ * is enough on an idle machine and not always enough on a loaded CI runner
  * that mismatch is what made this file fail the release gate intermittently
  * while passing on its own. Waiting for the value removes the assumption.
  */
@@ -94,7 +94,7 @@ describe("<CryptoWorkbench> keyed algorithms", () => {
 
     type(/Secret key/, "k");
     await clickRun();
-    // Known HMAC-SHA256("msg","k") — verified by the lib suite; assert it is hex.
+    // Known HMAC-SHA256("msg","k"), verified by the lib suite; assert it is hex.
     await waitFor(() => expect((screen.getByLabelText("Output") as HTMLTextAreaElement).value).toMatch(/^[0-9a-f]{64}$/));
   });
 

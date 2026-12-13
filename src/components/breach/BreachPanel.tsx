@@ -15,10 +15,10 @@ import {
 import { copyText } from "@/lib/utils";
 
 interface Props {
-  // xon is email-only — pass undefined for phone lookups
+  // xon is email-only, pass undefined for phone lookups
   xon?: { ok: boolean; data?: XposedOrNotData; error?: string };
   breachDirectory: { ok: boolean; data?: BreachDirectoryData; error?: string };
-  /** Label shown in the section header. Defaults to "BREACH DATABASE — XposedOrNot". */
+  /** Label shown in the section header. Defaults to "BREACH DATABASE, XposedOrNot". */
   headerLabel?: string;
   /** Subject of the lookup (e.g. "this email" / "this phone"). Defaults to "this email". */
   subjectLabel?: string;
@@ -66,7 +66,7 @@ function formatCount(n: number): string {
   return String(n);
 }
 
-// Badges — higher contrast than before
+// Badges, higher contrast than before
 function DataBadge({ type }: { type: string }) {
   const color = getDataTypeColor(type);
   return (
@@ -291,7 +291,7 @@ interface BdOnlyProps {
 
 function buildFreeBreachLookups(e164: string) {
   const enc = encodeURIComponent(e164);
-  // Direct-service breach lookups only — each opens a real results page for the
+  // Direct-service breach lookups only, each opens a real results page for the
   // value. No Google `site:`/quoted dorks (those return "did not match any
   // documents" for a specific number) and no bare homepages.
   return [
@@ -374,7 +374,7 @@ function BdOnlyPanel({
         </div>
       )}
 
-      {/* Free, no-key lookup action center — always shown for phone mode */}
+      {/* Free, no-key lookup action center, always shown for phone mode */}
       {freeLookups.length > 0 && (
         <div className="border-t border-[#00ff41]/10 pt-3 space-y-2">
           <div className="text-[12px] uppercase tracking-widest text-[#00d9ff]/65 flex items-center gap-1.5">
@@ -437,7 +437,7 @@ export default function BreachPanel({
   e164,
 }: Props) {
 
-  // Phone mode (no XON) — render a phone-specific breach card based purely on BreachDirectory.
+  // Phone mode (no XON), render a phone-specific breach card based purely on BreachDirectory.
   if (!xon) return <BdOnlyPanel breachDirectory={breachDirectory} subjectLabel={subjectLabel} e164={e164} />;
 
   if (!xon.ok) {
@@ -561,7 +561,7 @@ export default function BreachPanel({
         </div>
       )}
 
-      {/* ── CREDENTIAL HASHES — BreachDirectory ── */}
+      {/* ── CREDENTIAL HASHES, BreachDirectory ── */}
       {bdHasCredentials ? (
         <div className="space-y-3">
           <div className="flex items-center gap-2 border-b border-[#ff3e3e]/30 pb-2">
@@ -595,7 +595,7 @@ export default function BreachPanel({
           </div>
         </div>
       ) : !bdConfigured ? (
-        /* NOT CONFIGURED — prominent setup guide */
+        /* NOT CONFIGURED, prominent setup guide */
         <div className="border border-[#ffaa00]/30 p-4 space-y-3 bg-[#ffaa00]/[0.04]">
           <div className="flex items-center gap-2">
             <Lock className="w-3.5 h-3.5 text-[#ffaa00]" />
@@ -630,7 +630,7 @@ export default function BreachPanel({
             </div>
           </div>
 
-          {/* Manual crack tools — always available */}
+          {/* Manual crack tools, always available */}
           {(hasPlaintext || hasEasyCrack) && (
             <div className="space-y-2 border-t border-[#ffaa00]/20 pt-3">
               <div className="text-[12px] uppercase tracking-widest text-[#00ff41]/60">

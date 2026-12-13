@@ -20,15 +20,15 @@ import type {
   SubdomainCoverage, SubdomainHost, HostExposureRecord, SourceProvenance,
 } from "@/lib/types";
 
-// ── Domain OSINT — all free, no API key ──────────────────────────────────────
+// ── Domain OSINT, all free, no API key ──────────────────────────────────────
 //   DNS records  : Cloudflare DNS-over-HTTPS (application/dns-json)
-//   WHOIS        : RDAP — broker (rdap.org) then the IANA-bootstrapped registry
+//   WHOIS        : RDAP, broker (rdap.org) then the IANA-bootstrapped registry
 //   Subdomains   : Certspotter + crt.sh certificate transparency, plus reverse IP
-//   Passive DNS  : Mnemonic PDNS — what the name used to resolve to
+//   Passive DNS  : Mnemonic PDNS, what the name used to resolve to
 //   Host exposure: Shodan InternetDB + GreyNoise on the apex's own addresses
 //   Corporate    : GLEIF LEI register, keyed off the registrant org or OV cert
 //   Email posture: SPF (TXT) + DMARC (_dmarc TXT) parsing
-//   HTTP + TLS   : the target itself — security headers, tech stack, certificate
+//   HTTP + TLS   : the target itself, security headers, tech stack, certificate
 
 /**
  * Reassemble a DNS-over-HTTPS TXT value.
@@ -36,8 +36,8 @@ import type {
  * A single TXT record holds one or more character-strings, each capped at 255
  * bytes (RFC 1035 §3.3.14), and the wire format is their concatenation. DoH
  * renders that as several quoted runs: `"first 255 chars" "the rest"`. Anything
- * longer than 255 bytes — which is most real SPF records, and every long
- * verification token — arrives split.
+ * longer than 255 bytes, which is most real SPF records, and every long
+ * verification token, arrives split.
  *
  * Stripping only the outer quotes left the internal `" "` embedded mid-value,
  * so github.com's SPF rendered `ip4:62.253.2" "27.114` for what is really
@@ -82,11 +82,11 @@ async function dohQuery(name: string, type: string): Promise<DnsRecord[] | null>
     // An answer section carries the whole resolution chain, beyond the record
     // type asked for: query A on a CNAME'd host and the CNAME comes back in the
     // same array. Labelling every answer with the REQUESTED type turned those
-    // into A records holding a hostname — which is how the takeover verifier
+    // into A records holding a hostname, which is how the takeover verifier
     // came to treat "github.github.io" as an IP address and gave up on every
     // candidate. Keep only the answers that really are the type requested.
     return json.Answer.filter((a) => a.type === DNS_TYPE_NUMBERS[type]).map((a) => {
-      // MX data is "10 mail.example.com." — split priority
+      // MX data is "10 mail.example.com.", split priority
       if (type === "MX") {
         const [prio, ...host] = a.data.split(" ");
         const exchange = host.join(" ");
@@ -161,7 +161,7 @@ function collectCtHosts(names: string[], domain: string, into: Set<string>): voi
   }
 }
 
-// Certspotter's free issuances API — fast, keyless, but only the ~100 most-recent
+// Certspotter's free issuances API, fast, keyless, but only the ~100 most-recent
 // issuances, so a busy domain comes back with a recent slice rather than its
 // history.
 async function certspotterHosts(domain: string): Promise<Set<string> | null> {
@@ -180,7 +180,7 @@ async function certspotterHosts(domain: string): Promise<Set<string> | null> {
   }
 }
 
-// crt.sh — the complete CT history, but slow (can exceed 25 s on busy domains),
+// crt.sh, the complete CT history, but slow (can exceed 25 s on busy domains),
 // so it runs on a short budget and in parallel with Certspotter.
 async function crtShHosts(domain: string, budgetMs: number): Promise<Set<string> | null> {
   const into = new Set<string>();
@@ -210,7 +210,7 @@ async function crtShHosts(domain: string, budgetMs: number): Promise<Set<string>
  * the answer.
  *
  * Under-reporting silently is the worse failure. Both sources now run on every
- * lookup — in parallel, so the wall time is the slower of the two rather than
+ * lookup, in parallel, so the wall time is the slower of the two rather than
  * their sum, and crt.sh keeps its 2.5 s budget so a slow day there costs the
  * lookup nothing. The response carries per-source counts, so a sparse list can
  * be read as "this is what CT holds" rather than guessed at.
@@ -230,13 +230,13 @@ async function fetchCtSubdomains(domain: string): Promise<{ hosts: Set<string>; 
   };
 }
 
-// Internet Archive: oldest capture. Anchoring the query to 1996 — the archive's
-// own start — makes the archive resolve to the oldest snapshot on record.
+// Internet Archive: oldest capture. Anchoring the query to 1996, the archive's
+// own start, makes the archive resolve to the oldest snapshot on record.
 //
 // This used to call the `available` JSON endpoint and treat anything short of a
 // snapshot as "never archived". Measured on 2026-09-12, that endpoint answered
 // HTTP 429 to most requests and, when it did answer 200, returned an empty
-// `archived_snapshots` for github.com and example.com — both archived thousands
+// `archived_snapshots` for github.com and example.com, both archived thousands
 // of times over. Every one of those became a stated fact that the domain had no
 // history at all.
 //
@@ -272,17 +272,17 @@ async function fetchWayback(domain: string): Promise<DomainLookupResponse["wayba
       snapshotUrl: location.replace(/^http:/, "https:"),
     };
   } catch {
-    return null; // timeout / network — unknown, never "never archived"
+    return null; // timeout / network, unknown, never "never archived"
   }
 }
 
 // Subdomain-takeover scan. Resolves the CNAME of each discovered subdomain
 // (bounded) and matches the target against known takeover-prone services. The
 // apex's own CNAMEs are already resolved, so they are classified for free. DoH
-// is used, which is effectively unmetered — unlike the quota'd OSINT APIs — so a
+// is used, which is effectively unmetered, unlike the quota'd OSINT APIs, so a
 // bounded fanout here is safe. Every hit is a CANDIDATE to verify, not a claim.
 const TAKEOVER_SCAN_LIMIT = 24;
-/** Body bytes read per verification probe — the marker is always near the top. */
+/** Body bytes read per verification probe, the marker is always near the top. */
 const TAKEOVER_BODY_LIMIT = 8192;
 const TAKEOVER_PROBE_TIMEOUT = 5000;
 
@@ -290,7 +290,7 @@ const TAKEOVER_PROBE_TIMEOUT = 5000;
  * Ask the subdomain itself whether anything is bound to it.
  *
  * A service match alone was producing pure noise: sweeping github.com on
- * 2026-09-12 matched twelve hosts, and every one served real content — seven
+ * 2026-09-12 matched twelve hosts, and every one served real content, seven
  * live GitHub Pages sites, an Azure app answering "Nothing to see here", a
  * Fastly-fronted bucket returning AccessDenied. None was takeable. So the
  * fingerprint the panel used to ask the analyst to check by hand is now checked
@@ -347,7 +347,7 @@ async function findTakeovers(domain: string, apexCname: DnsRecord[], subdomains:
  * this is a bounded fanout over the first SUBDOMAIN_RESOLVE_LIMIT names, run
  * through the same concurrency cap as everything else.
  *
- * `addresses: []` means the name resolved to nothing — a stale CT entry, which
+ * `addresses: []` means the name resolved to nothing, a stale CT entry, which
  * is itself worth seeing. A name whose query got no answer is omitted rather
  * than reported as empty.
  */
@@ -367,7 +367,7 @@ async function resolveSubdomainHosts(hosts: string[]): Promise<SubdomainHost[]> 
 /**
  * Shodan + GreyNoise for the addresses the apex resolves to.
  *
- * The tool already knew how to ask "what is exposed on this host?" — it just
+ * The tool already knew how to ask "what is exposed on this host?", it just
  * never asked it about the host it had resolved thirty lines earlier, so a
  * domain lookup could not tell you that its own web server has an open Redis
  * port. Bounded to APEX_EXPOSURE_LIMIT addresses so a round-robin A set cannot
@@ -393,7 +393,7 @@ async function enrichApexAddresses(
   return {
     records: out.map((o) => o.record),
     // One row per source per address would fill the strip with duplicates, so
-    // only the first address's provenance is reported — the sources are the
+    // only the first address's provenance is reported, the sources are the
     // same for every address in the batch.
     /* v8 ignore next -- `targets` is non-empty here, so mapLimit always yields
        at least one result; the fallback keeps a future refactor honest. */
@@ -441,7 +441,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   // Nine logical jobs: DoH, RDAP, the HTTP/TLS probe, certificate transparency
   // (Certspotter and crt.sh together), Wayback, passive DNS, reverse IP, host
   // exposure on the resolved addresses, and the LEI lookup. Each is timed
-  // independently so the response reports which one was slow — this fanout is
+  // independently so the response reports which one was slow, this fanout is
   // the tool's longest, and "which source cost the 6 seconds?" was previously
   // unanswerable.
   //
@@ -500,7 +500,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   // The legal-entity lookup needs an organisation name, and there are two places
   // to get one: the RDAP registrant org, and the organisation a CA verified when
   // it issued an OV/EV certificate. The second matters because post-GDPR RDAP
-  // redacts the first for most gTLDs — paypal.com publishes no registrant org
+  // redacts the first for most gTLDs, paypal.com publishes no registrant org
   // but its certificate says "PayPal, Inc." Nothing to query is reported as
   // skipped, never as "no company exists".
   const leiJob = Promise.all([whoisJob, httpJob]).then(([{ value: w }, { value: h }]) => {
@@ -608,7 +608,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     dnsFailed: unanswered(dnsOut.value),
     wayback,
     http: httpOut.value,
-    // Offline catalog lookup — no request, no key. Reports breaches publicly
+    // Offline catalog lookup, no request, no key. Reports breaches publicly
     // recorded FOR this domain, not a claim about its current users.
     knownBreaches: breachesForDomain(domain),
     takeoverCandidates,

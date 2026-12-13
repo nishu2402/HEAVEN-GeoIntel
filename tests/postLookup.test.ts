@@ -8,8 +8,8 @@ import { postLookup } from "@/lib/client/postLookup";
 //
 //   "Couldn't reach the server. Check your connection and try again."
 //
-// So any error response without a JSON body — an HTML 500 page, a 502 from a
-// reverse proxy, an empty body — threw at the parse and landed in that catch.
+// So any error response without a JSON body, an HTML 500 page, a 502 from a
+// reverse proxy, an empty body, threw at the parse and landed in that catch.
 // The user was sent to check their router while the server was the thing that
 // had failed. These tests pin the distinction, because it is the one the reader
 // acts on.
@@ -90,7 +90,7 @@ describe("errors the server explained itself", () => {
 describe("rate limiting is rewritten for the person reading it", () => {
   it("tells the analyst how long to wait, not which env var sets the limit", async () => {
     // The route's own text is "Rate limit exceeded. Max 60 requests per 60s.
-    // Raise RATE_LIMIT_MAX to change." — accurate, and aimed at the operator.
+    // Raise RATE_LIMIT_MAX to change.", accurate, and aimed at the operator.
     stub(res(429, JSON.stringify({
       error: "Rate limit exceeded. Max 60 requests per 60s. Raise RATE_LIMIT_MAX to change.",
       retryAfter: 37,

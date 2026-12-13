@@ -77,7 +77,7 @@ describe("resolveIdentity: accounts are fused only when something links them", (
       ],
     }));
     // Unproven: one platform is the subject and the other two are candidates,
-    // so "three platforms agree" is not corroboration at all — it is one claim
+    // so "three platforms agree" is not corroboration at all, it is one claim
     // plus two unverified ones, and the score says 25 rather than 75.
     expect(r.cluster.platforms).toHaveLength(1);
     expect(r.name?.agreement).toBe(1);

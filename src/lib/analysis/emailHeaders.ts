@@ -4,7 +4,7 @@
 // `Received:` hop oldest-first, the sending IP at each, the time each took, and
 // the SPF/DKIM/DMARC verdicts. The origin IP it recovers feeds straight into IP
 // mode, so a header block becomes a geolocation + reputation pivot without
-// leaving the console. Pure string parsing — nothing is fetched, nothing guessed.
+// leaving the console. Pure string parsing, nothing is fetched, nothing guessed.
 //
 // Zero-false-positive discipline: an IP is only reported when it is a
 // syntactically valid, in-range IPv4. A hop with no legible sender IP says so
@@ -24,7 +24,7 @@ export interface ReceivedHop {
 
 export interface HeaderAnalysis {
   hops: ReceivedHop[];
-  /** The earliest hop's sender IP — the best candidate for the true origin. */
+  /** The earliest hop's sender IP, the best candidate for the true origin. */
   originIp: string | null;
   from: string | null;
   to: string | null;
@@ -70,7 +70,7 @@ function validIpv4(s: string): boolean {
   return parts.length === 4 && parts.every((p) => { const n = Number(p); return p !== "" && n >= 0 && n <= 255; });
 }
 
-/** Pull the sender IP out of a Received line — bracketed/parenthesised IPv4 only. */
+/** Pull the sender IP out of a Received line, bracketed/parenthesised IPv4 only. */
 function extractIp(received: string): string | null {
   const m = received.match(IPV4);
   return m && validIpv4(m[1]) ? m[1] : null;

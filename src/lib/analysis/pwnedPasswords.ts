@@ -1,23 +1,23 @@
-// ── Pwned Passwords — "has this password ever leaked?", keyless and private ───
+// ── Pwned Passwords, "has this password ever leaked?", keyless and private ───
 //
 // The breach panels answer "is this ACCOUNT in a breach". This answers the other
-// half an analyst reaches for: "is this PASSWORD in a breach corpus" — without
+// half an analyst reaches for: "is this PASSWORD in a breach corpus", without
 // ever sending the password anywhere. It uses Have I Been Pwned's Pwned Passwords
 // range API, which is free, needs no key, and is built around k-anonymity:
 //
 //   1. Hash the password with SHA-1, in the browser (SHA-1 is the API's index,
-//      not a security choice — the plaintext is what we are protecting).
+//      not a security choice, the plaintext is what we are protecting).
 //   2. Split the 40-hex-char digest into a 5-char PREFIX and a 35-char SUFFIX.
 //   3. Send ONLY the prefix to the range endpoint (relayed through this tool's
 //      own server). The endpoint returns every suffix it holds under that prefix
-//      — a few hundred to a thousand candidates — with a breach count each.
+//      a few hundred to a thousand candidates, with a breach count each.
 //   4. Match the suffix LOCALLY. The count for a match is the real exposure; a
 //      miss is a true zero.
 //
 // So the password and its full hash never leave the tab; the only thing that
 // transits is a 5-hex prefix that maps to hundreds of possible passwords, which
-// is the whole point of the design. This module is the pure half — the hashing,
-// the split, the range parsing and the orchestration — with the one network hop
+// is the whole point of the design. This module is the pure half, the hashing,
+// the split, the range parsing and the orchestration, with the one network hop
 // injected, so every branch is exercised offline in the tests.
 
 import { utf8Encode, bytesToHex } from "./cryptoLab";
@@ -62,7 +62,7 @@ export function splitSha1(sha1Upper: string): HashSplit {
  *
  * The body is one `SUFFIX:COUNT` per line (CRLF from the API, tolerant of LF).
  * With padding enabled the API mixes in decoy suffixes at count 0, so a match on
- * a zero-count line means "not actually seen" — the same as no line at all. Any
+ * a zero-count line means "not actually seen", the same as no line at all. Any
  * line without a valid `:count` is ignored rather than trusted.
  */
 export function parseRangeCount(rangeText: string, suffixUpper: string): number {
@@ -98,7 +98,7 @@ export async function defaultRangeFetcher(prefix: string): Promise<string> {
       const body = (await res.json()) as { error?: unknown };
       if (typeof body.error === "string" && body.error) reason = body.error;
     } catch {
-      /* non-JSON body — keep the generic reason */
+      /* non-JSON body, keep the generic reason */
     }
     throw new Error(reason);
   }
@@ -113,7 +113,7 @@ export type PwnedCheck =
 
 /**
  * The whole flow for one password: hash locally, split, fetch the range, match
- * the suffix. Never throws — a network or service failure comes back as a typed
+ * the suffix. Never throws, a network or service failure comes back as a typed
  * error the UI shows inline, and is never conflated with a clean "not found".
  */
 export async function checkPasswordPwned(

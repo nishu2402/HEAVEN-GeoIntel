@@ -99,7 +99,7 @@ describe("analystDisclosure", () => {
 describe("API_KEY_URL", () => {
   it("gives every cloud provider an https key console", () => {
     for (const p of ALL_PROVIDERS) {
-      if (p === "ollama") continue; // local, keyless — no console
+      if (p === "ollama") continue; // local, keyless, no console
       expect(API_KEY_URL[p], `${p} has no key URL`).toMatch(/^https:\/\//);
     }
   });

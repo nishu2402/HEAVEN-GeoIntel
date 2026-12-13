@@ -6,7 +6,7 @@ import {
 // What this is defending: AUTH_PASSWORD is the gate an operator sets before
 // putting the console on a LAN or a tunnel, and it had no cost per guess at
 // all. Measured against the built server: 300 wrong passwords in 2.2 seconds,
-// every one answered 401 at full speed, with no 429 anywhere — the per-route
+// every one answered 401 at full speed, with no 429 anywhere, the per-route
 // limiter runs inside the handlers and the proxy refuses long before them.
 
 beforeEach(resetAuthThrottle);

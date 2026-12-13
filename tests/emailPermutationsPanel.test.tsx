@@ -66,13 +66,13 @@ describe("<EmailPermutations>", () => {
     // changes and would make this test pass whatever the state did.
     expect(btn().querySelector("svg")!.getAttribute("class")).toContain("lucide-check");
     // The state updater only runs when React flushes, so the advance has to be
-    // inside act() — without it the timeout fires and nothing re-renders.
+    // inside act(), without it the timeout fires and nothing re-renders.
     act(() => { vi.advanceTimersByTime(2000); });
     expect(btn().querySelector("svg")!.getAttribute("class")).toContain("lucide-copy");
   });
 
   it("keeps a second copy's confirmation when the first one's timer fires", () => {
-    // The first row's timeout must not clear the SECOND row's tick — that is
+    // The first row's timeout must not clear the SECOND row's tick, that is
     // what the `c === key` guard is for, and it only shows up when the timers
     // are staggered rather than fired together.
     render(<EmailPermutations domain="acme.com" />);

@@ -1,4 +1,4 @@
-// ── ENS resolution — pure keccak-256, namehash and ABI (de)coding ────────────
+// ── ENS resolution, pure keccak-256, namehash and ABI (de)coding ────────────
 //
 // Everything needed to reverse-resolve an Ethereum address to its ENS name, and
 // to forward-resolve an ENS name to an address, WITHOUT a third-party ENS API or
@@ -7,8 +7,8 @@
 // Ethereum's, ENS namehash, the four-byte selectors, and decoders for the two
 // return shapes we read (a 32-byte address word and an ABI-encoded string).
 //
-// Reverse records are attacker-settable — anyone can point `x.addr.reverse` at a
-// name they do not own — so a reverse name is only trustworthy once it forward-
+// Reverse records are attacker-settable, anyone can point `x.addr.reverse` at a
+// name they do not own, so a reverse name is only trustworthy once it forward-
 // resolves back to the same address. The route does that verification and the UI
 // only treats a forward-confirmed name as an identity. That is the zero-false-
 // positive rule applied to on-chain data.
@@ -171,7 +171,7 @@ export interface EnsIdentity {
   /**
    * True when a reverse record was forward-confirmed, or when the name was the
    * input and resolved forward. A false here means a reverse record exists but
-   * does NOT resolve back — a possible spoof, surfaced as a warning, never as
+   * does NOT resolve back, a possible spoof, surfaced as a warning, never as
    * the address's identity.
    */
   verified: boolean;

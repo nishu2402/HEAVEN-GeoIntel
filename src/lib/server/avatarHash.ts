@@ -154,7 +154,7 @@ async function readCapped(res: Response, limit: number): Promise<Uint8Array | nu
  * A URL for the same image in a format we can decode, or null.
  *
  * cdn.bsky.app serves `image/webp` by default, and WebP means VP8, which is an
- * entire video codec — not something to implement for a 64-bit hash. The same
+ * entire video codec, not something to implement for a 64-bit hash. The same
  * CDN serves the identical image as JPEG when the path carries the `@jpeg`
  * format selector (its own API used to return URLs in exactly that form), so
  * Bluesky avatars are fetched that way. This only affects what is DOWNLOADED
@@ -196,7 +196,7 @@ function isHashed(v: HashedAvatar | SkippedAvatar): v is HashedAvatar {
 }
 
 /**
- * Hash a set of avatars concurrently. Deduplicates by URL first — the same
+ * Hash a set of avatars concurrently. Deduplicates by URL first, the same
  * photo URL on two platforms is not evidence of anything, and fetching it twice
  * is just rude.
  */

@@ -75,14 +75,14 @@ export default function NumberAnatomyPanel({ data }: Props) {
   const type = getPrimaryType(data);
   const segments = buildSegments(data);
 
-  // Combined validity row — show 3 libphonenumber checks
+  // Combined validity row, show 3 libphonenumber checks
   const checks = [
     { label: "isValid", value: analysis.isValid,         note: "Strict libphonenumber validation" },
     { label: "isPossible", value: analysis.isPossible,   note: "Correct digit count for country" },
     { label: "validForRegion", value: analysis.isValidForRegion, note: "Valid inside detected region" },
   ];
 
-  // Format rows — primary 4 + permutations rolled into one collapsible block via tabs
+  // Format rows, primary 4 + permutations rolled into one collapsible block via tabs
   const formats: { label: string; value: string; note?: string }[] = [
     { label: "E.164",              value: aggregated.formatE164,          note: "ITU canonical: use in APIs" },
     { label: "International",      value: aggregated.formatInternational, note: "Display with spaces" },

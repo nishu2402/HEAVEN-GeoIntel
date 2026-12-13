@@ -2,7 +2,7 @@
 #
 # An allowlist, not a denylist. The builder stage does `COPY . .`, so every path
 # that reaches this context is both shipped into a layer and part of that
-# layer's cache key — which means a denylist has two failure modes that both bit
+# layer's cache key, which means a denylist has two failure modes that both bit
 # this repo:
 #
 #   • Cache. Editing a test file or adding a screenshot changed `COPY . .` and

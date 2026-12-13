@@ -6,7 +6,7 @@
 // restarts, so an operator may want the lookup console open on the LAN while
 // the case history stays sealed.
 //
-// Set `CASE_PASSWORD` to enable it. Unset (the default) is a complete no-op —
+// Set `CASE_PASSWORD` to enable it. Unset (the default) is a complete no-op
 // nothing changes for an existing install.
 //
 // Why a cookie rather than HTTP Basic: the cases UI talks to /api/cases with
@@ -18,7 +18,7 @@
 // The token is an HMAC over its own expiry, keyed by the password. That means:
 //   • no session table to keep (the token verifies itself),
 //   • changing CASE_PASSWORD invalidates every outstanding token,
-//   • a token cannot be extended by editing it — the expiry is inside the MAC.
+//   • a token cannot be extended by editing it, the expiry is inside the MAC.
 // It is NOT a general-purpose auth system: single shared secret, single user.
 
 import { createHmac, timingSafeEqual, scryptSync } from "node:crypto";
@@ -76,7 +76,7 @@ export function verifyToken(token: string | undefined, secret: string, now = Dat
  * of candidates per second. scrypt is deliberately expensive in both CPU and
  * memory, which turns an online brute-force back into something the timeout and
  * rate limiter can actually contain. Node's defaults (N=16384, r=8, p=1) cost
- * ~16 MB and a few tens of milliseconds per call — negligible for a human
+ * ~16 MB and a few tens of milliseconds per call, negligible for a human
  * unlocking once, ruinous for a script guessing.
  *
  * The salt is the configured secret itself. That is safe here because the two

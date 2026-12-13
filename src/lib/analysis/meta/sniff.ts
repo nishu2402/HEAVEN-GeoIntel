@@ -4,7 +4,7 @@
 // are these bytes" from the bytes alone: a magic-signature catalogue spanning
 // images, video, audio, documents, archives, executables, fonts, databases and
 // disk images, plus dedicated logic for the container formats whose real
-// identity is one level down — ISO base media (HEIC vs MP4 vs MOV), ZIP (a plain
+// identity is one level down, ISO base media (HEIC vs MP4 vs MOV), ZIP (a plain
 // archive vs a DOCX vs an EPUB), RIFF (WebP vs WAV vs AVI) and EBML (MKV vs
 // WebM). Anything textual is sub-typed from its leading bytes. The point is that
 // every file gets an honest identity, so even a format the engine cannot deeply
@@ -172,7 +172,7 @@ function sniffEbml(r: Reader): FileIdentity | null {
   if (!r.eq(0, [0x1a, 0x45, 0xdf, 0xa3])) return null;
   // DocType is a short string within the EBML header; scan the first 64 bytes.
   // The signature match guarantees at least four bytes, so this span is always
-  // in range — read it straight off the buffer.
+  // in range, read it straight off the buffer.
   const s = new TextDecoder("latin1").decode(r.bytes.subarray(0, Math.min(64, r.length)));
   if (s.includes("webm")) return id("webm", "WebM video", "video", "video/webm", "webm");
   return id("mkv", "Matroska video", "video", "video/x-matroska", "mkv");

@@ -18,8 +18,8 @@ import { USER_AGENT } from "../version";
  * at all, and several sources this tool depends on refuse an unidentified
  * client outright: rdap.org (Cloudflare) answers a UA-less request with 403,
  * which silently killed WHOIS for every domain and made the UI report
- * "WHOIS unavailable for this TLD via RDAP" for .com. Setting it here — rather
- * than at each call site, which is how that gap opened — means a new source
+ * "WHOIS unavailable for this TLD via RDAP" for .com. Setting it here, rather
+ * than at each call site, which is how that gap opened, means a new source
  * gets it by default and cannot regress the same way.
  */
 export function withUserAgent(init?: RequestInit): RequestInit {
@@ -83,7 +83,7 @@ function reason(status: number, err?: unknown): string {
  * Map a caught exception to a short, user-safe reason string. Used by route
  * handlers that fetch providers directly (with the API key embedded in the URL)
  * so a network/parse error is surfaced WITHOUT ever stringifying the raw Error
- * — a raw `String(err)` can carry request URLs or internal detail to the client.
+ * a raw `String(err)` can carry request URLs or internal detail to the client.
  */
 export function describeError(err: unknown): string {
   if (err instanceof DOMException && err.name === "TimeoutError") return "timed out";
@@ -93,7 +93,7 @@ export function describeError(err: unknown): string {
 
 /**
  * Fetch + JSON-parse with a hard timeout and structured provenance. Never
- * throws — failures come back as { ok:false, error, source, fetchedAt, ms }.
+ * throws, failures come back as { ok:false, error, source, fetchedAt, ms }.
  */
 export async function fetchJson<T>(url: string, opts: Options): Promise<FetchResult<T>> {
   const { source, timeoutMs = DEFAULT_TIMEOUT, init, allowNon2xx, readHeaders } = opts;
@@ -105,7 +105,7 @@ export async function fetchJson<T>(url: string, opts: Options): Promise<FetchRes
     // quota headers matter most, and that is the path that returns first.
     //
     // `res.headers &&` because the body is the point and the headers are
-    // garnish — a duck-typed response that carries only `status` and `json`
+    // garnish, a duck-typed response that carries only `status` and `json`
     // must still deliver its data rather than failing as "unreachable".
     const headers = readHeaders?.length && res.headers
       ? Object.fromEntries(
@@ -137,7 +137,7 @@ export async function fetchJson<T>(url: string, opts: Options): Promise<FetchRes
       ms,
       // `allowNon2xx` means "parse it anyway", not "pretend it was fine". Without
       // this the caller got ok:false and no reason, and the UI rendered a dead
-      // source with an empty explanation — the exact silent N/A this module
+      // source with an empty explanation, the exact silent N/A this module
       // exists to prevent. Callers that treat a given non-2xx as success (a 404
       // from GreyNoise means "not observed") simply ignore it.
       error: res.ok ? undefined : reason(res.status),

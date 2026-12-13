@@ -12,7 +12,7 @@ import { escapeRegExp } from "./escapeRegExp";
 //      image was built, pushed and signed. anchore/sbom-action defaults to
 //      attaching its SBOM to the GitHub Release for the tag, which needs
 //      `contents: write`; the job holds `contents: read`. It had passed for
-//      v2.0.0 and v2.0.1 only because no release existed for it to find — so
+//      v2.0.0 and v2.0.1 only because no release existed for it to find, so
 //      release.yml starting to publish releases is what exposed it.
 //   2. The `main` job was killed at the 30-minute timeout mid-build, with
 //      linux/arm64 still emulating `npm ci` under QEMU.
@@ -30,7 +30,7 @@ const dockerignore = read(".dockerignore");
 
 /**
  * Whole-line comments removed, so a rule can forbid a construct without also
- * forbidding the explanation of why it was removed — the file documents the
+ * forbidding the explanation of why it was removed, the file documents the
  * QEMU build and the 403 at length, and that prose is the point.
  *
  * Deliberately not stripping trailing `#` comments: `${DIGEST#sha256:}` is a
@@ -80,7 +80,7 @@ describe("both architectures build natively", () => {
   it("does not reach for QEMU", () => {
     // Emulating a Node toolchain is what took the build from 1m47s to over the
     // 30-minute timeout. Reintroducing setup-qemu-action would silently undo
-    // the whole fix, because the workflow would still be green — just slow
+    // the whole fix, because the workflow would still be green, just slow
     // again, until it wasn't.
     expect(code).not.toMatch(/setup-qemu-action/);
   });
@@ -110,7 +110,7 @@ describe("the duplicate run on every release is serialised", () => {
   });
 
   it("does not cancel the run it queued behind", () => {
-    // Both runs carry tags the other does not — branch tags versus version tags.
+    // Both runs carry tags the other does not, branch tags versus version tags.
     expect(code).toMatch(/cancel-in-progress:\s*false/);
   });
 });

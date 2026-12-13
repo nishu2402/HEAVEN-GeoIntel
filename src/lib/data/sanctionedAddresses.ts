@@ -5,7 +5,7 @@
 // no rate limit standing between an analyst and a sanctions answer.
 //
 // Regenerate with `node scripts/refresh-sanctions.mjs` (or `npm run
-// sanctions:refresh`), which reads the XML export rather than the CSV — the
+// sanctions:refresh`), which reads the XML export rather than the CSV, the
 // CSV's remarks column is truncated and loses half the addresses.
 //
 // SCOPE, stated plainly: this is the SDN list only. A negative result means
@@ -58,7 +58,7 @@ function expand(r: RawRow): SanctionedAddress {
 /**
  * Lower-cased index. Bitcoin's Base58 is case-SENSITIVE and Ethereum's hex is
  * not, so matching case-insensitively is technically looser than Base58
- * requires — but an address that differs from a listed one only in case is not
+ * requires, but an address that differs from a listed one only in case is not
  * a different address, it is a typo or an EIP-55 checksum variant of the same
  * one. Reporting it is the safe direction for a sanctions screen.
  */

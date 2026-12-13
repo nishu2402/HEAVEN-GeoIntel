@@ -345,7 +345,7 @@ export default function EmailResultsDashboard({ data, onUsernameSweep }: Props) 
       <GlanceCard tiles={glanceTiles} />
       <SectionRail items={jump} />
 
-      {/* ── FullContact Enrichment Panel — unique data only (name/location/bio already in header) ── */}
+      {/* ── FullContact Enrichment Panel, unique data only (name/location/bio already in header) ── */}
       {fcData && (
         fcData.profiles.length > 0 ||
         fcData.otherEmails.length > 0 ||
@@ -369,7 +369,7 @@ export default function EmailResultsDashboard({ data, onUsernameSweep }: Props) 
             <span className="text-[#00d9ff]/60 font-mono text-[11px]">1,000+ data sources</span>
           </div>
 
-          {/* Age / gender — not shown in header */}
+          {/* Age / gender, not shown in header */}
           {(fcData.age !== null || fcData.gender !== null) && (
             <div className="flex flex-wrap gap-1.5">
               {fcData.age !== null && <Badge text={`AGE ~${fcData.age}`} color="#888" />}
@@ -454,17 +454,17 @@ export default function EmailResultsDashboard({ data, onUsernameSweep }: Props) 
         </motion.div>
       )}
 
-      {/* ── UNIFIED BREACH VIEW — every source merged, deduplicated ── */}
+      {/* ── UNIFIED BREACH VIEW, every source merged, deduplicated ── */}
       <section id="sec-breach-all" className="hv-anchor space-y-4">
         <BreachAggregatePanel aggregate={breachAgg} subject="email address" />
         <CredentialExposurePanel exposure={credExposure} subject="email address" />
       </section>
 
-      {/* ── BREACH DATABASE — per-source detail, kept for provenance ── */}
+      {/* ── BREACH DATABASE, per-source detail, kept for provenance ── */}
       <section id="sec-breach" className="hv-anchor"><BreachPanel xon={xon} breachDirectory={breachDirectory} /></section>
 
       {/* Hudson Rock and LeakCheck are keyless, so both render on every email
-          lookup — including the out-of-the-box, no-API-key configuration. */}
+          lookup, including the out-of-the-box, no-API-key configuration. */}
       <section id="sec-infostealer" className="hv-anchor"><InfostealerPanel source={hudsonRock} subject="email address" /></section>
 
       <section id="sec-leakcheck" className="hv-anchor"><LeakCheckPanel source={leakCheck} subject="email address" /></section>

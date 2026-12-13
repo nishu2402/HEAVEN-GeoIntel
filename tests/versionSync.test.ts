@@ -8,9 +8,9 @@ import { escapeRegExp } from "./escapeRegExp";
 // The version used to be typed out by hand in eight places and had already
 // drifted three ways (package.json 1.3.0, the OpenAPI spec 1.4.0, the outbound
 // User-Agent 1.3). `src/lib/version.ts` is now the only literal in the source
-// tree; this suite is what keeps the files OUTSIDE the module graph — the
+// tree; this suite is what keeps the files OUTSIDE the module graph, the
 // manifest, the compose file, the launcher banner, the security policy, the
-// README's docker commands — from falling behind it on a release.
+// README's docker commands, from falling behind it on a release.
 //
 // It reads real files rather than mocking them, so a release that bumps only
 // package.json fails here instead of shipping.
@@ -37,7 +37,7 @@ describe("every file outside the module graph agrees", () => {
   });
 
   it("package-lock.json was regenerated with it (both places npm writes)", () => {
-    // npm writes the version twice — top level and under packages[""]. A manual
+    // npm writes the version twice, top level and under packages[""]. A manual
     // edit to package.json alone leaves the lock stale and `npm ci` reinstates
     // the old number.
     const lock = JSON.parse(read("package-lock.json"));
@@ -52,7 +52,7 @@ describe("every file outside the module graph agrees", () => {
   it("the README's docker commands build and run that same tag", () => {
     const readme = read("README.md");
     expect(readme).toContain(`docker build -t heaven-geointel:${APP_VERSION} .`);
-    // Every `docker run` in the README must name the tag the build produced —
+    // Every `docker run` in the README must name the tag the build produced
     // a stale one sends a new user to an image they never built.
     const tags = readme.match(/heaven-geointel:\d+\.\d+(?:\.\d+)?/g) ?? [];
     expect(tags.length).toBeGreaterThan(0);
@@ -102,7 +102,7 @@ describe("nothing under src/ labels a build with the branch", () => {
   // The bug this guards: 2.0.1 shipped with a header, a boot line, a launcher
   // banner and a User-Agent all reading "2.0", because they used the
   // major.minor form. A screenshot of the app could not tell you which build
-  // took it. APP_VERSION_BRANCH describes a RANGE — it belongs to SECURITY.md's
+  // took it. APP_VERSION_BRANCH describes a RANGE, it belongs to SECURITY.md's
   // supported-versions table and nowhere else, so reaching for it inside src/
   // is the drift, and this is where it gets caught.
   it("APP_VERSION_BRANCH is never imported by application code", () => {

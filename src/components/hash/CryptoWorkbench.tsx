@@ -9,7 +9,7 @@ import {
 } from "@/lib/analysis/cryptoLab";
 
 /**
- * A local crypto bench for Hash mode: take any text — a token, a paragraph — and
+ * A local crypto bench for Hash mode: take any text, a token, a paragraph, and
  * hash it, encode it, or encrypt/decrypt it with a passphrase. Every operation
  * runs in this tab over Web Crypto (plus a pure MD5); nothing is uploaded, so it
  * works offline and the plaintext never leaves the browser.
@@ -119,7 +119,7 @@ export default function CryptoWorkbench() {
 
       <p className="text-[11px] prose-ui text-[var(--hv-ink-dim)] leading-snug">{algo.blurb}</p>
 
-      {/* Direction — only for reversible algorithms */}
+      {/* Direction, only for reversible algorithms */}
       {algo.reversible && (
         <div className="inline-flex rounded-md border border-[var(--hv-glass-border)] overflow-hidden text-[11px] font-mono uppercase tracking-widest">
           <button

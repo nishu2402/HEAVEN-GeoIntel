@@ -5,7 +5,7 @@ import type { InvestigationCase } from "@/lib/types";
 import { buildCaseBriefing } from "@/lib/ai/caseBriefing";
 
 /**
- * AI CASE BRIEFING — a whole-case read-out (Phase 4).
+ * AI CASE BRIEFING, a whole-case read-out (Phase 4).
  *
  * A one-glance summary of the case: how many identifiers of each kind it holds,
  * and what the on-device model reads from the analyst's notes. Pure and grounded

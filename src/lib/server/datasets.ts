@@ -15,7 +15,7 @@
 //
 // A malformed or unreadable file is IGNORED with a warning: a bad overlay must
 // degrade to the bundled data, never take the tool down. Overlays are operator
-// files under the app's own data dir — the same trust level as .env.local.
+// files under the app's own data dir, the same trust level as .env.local.
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -69,7 +69,7 @@ async function loadOne(name: DatasetName): Promise<string | null> {
   if (LIST_DATASETS.has(name)) {
     if (!Array.isArray(parsed.entries)) return `${name}: "entries" must be an array`;
     // usernameSites entries are objects the sweep will act on, so validate the
-    // shape rather than trusting the file — a bad entry would otherwise produce
+    // shape rather than trusting the file, a bad entry would otherwise produce
     // a bogus "found" claim, which is the one thing this tool must never do.
     const entries =
       name === "usernameSites" ? parsed.entries.filter(isValidSite) : asStringArray(parsed.entries);
@@ -120,7 +120,7 @@ export function ensureDatasets(): Promise<string[]> {
   return loaded;
 }
 
-/** Re-read overlays from disk — used after an operator edits a file, and by tests. */
+/** Re-read overlays from disk, used after an operator edits a file, and by tests. */
 export async function reloadDatasets(): Promise<string[]> {
   clearOverlays();
   loaded = null;

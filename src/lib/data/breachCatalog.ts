@@ -2,7 +2,7 @@
 //
 // Local, refreshable snapshots of three PUBLIC breach catalogs, in two tiers:
 //
-//   RICH (credential) tier — HIBP's /api/v3/breaches (~1000 breaches) merged
+//   RICH (credential) tier, HIBP's /api/v3/breaches (~1000 breaches) merged
 //   with XposedOrNot's /v1/breaches (~780). Each row carries data classes,
 //   record counts, dates and verified/quality flags. On a key collision the two
 //   descriptions are UNIONED (see buildCatalogIndex), so a breach both catalogs
@@ -10,7 +10,7 @@
 //   other's classes being discarded. These describe the consumer breaches the
 //   free per-account indexes actually return for a person.
 //
-//   NOTABLE tier — Wikipedia's "List of data breaches", numeric record counts
+//   NOTABLE tier, Wikipedia's "List of data breaches", numeric record counts
 //   only. These are large government / institutional breaches (population
 //   registries, health ministries, tax authorities) that never entered a
 //   credential corpus, so no keyless per-account source returns them and the
@@ -26,8 +26,8 @@
 //
 //   • The free per-account indexes (XposedOrNot, LeakCheck) answer "is THIS
 //     identifier breached", but LeakCheck returns a breach by NAME with no
-//     detail. These catalogs describe that breach — its data classes, record
-//     count and date — with no key and no request at lookup time.
+//     detail. These catalogs describe that breach, its data classes, record
+//     count and date, with no key and no request at lookup time.
 //   • A catalog's OWN per-account endpoint needs a paid key (or, for Wikipedia,
 //     does not exist), so this never asserts an identifier is in a breach. It
 //     only DESCRIBES a breach another source already tied to the identifier.
@@ -84,7 +84,7 @@ const wikipediaData = wikipediaSnapshot as Snapshot;
 // The rich (credential) tier: both keyless catalogs, vendored in the same shape
 // and merged into ONE index. HIBP is listed first so its (generally richer, more
 // authoritative) identity wins a key collision; XposedOrNot then contributes the
-// breaches HIBP omits — mostly regional leaks and combo/stealer lists — and on a
+// breaches HIBP omits, mostly regional leaks and combo/stealer lists, and on a
 // collision the two descriptions are unioned. See buildCatalogIndex.
 const richRawBreaches = (): RawCatalogEntry[] => [...data.breaches, ...xonData.breaches];
 
@@ -226,7 +226,7 @@ export interface NotableBreach {
  * parameterized so the sort branches are tested with crafted entries rather than
  * whatever the live snapshot happens to hold. It drops the domain and data-class
  * fields deliberately: the notable tier never carries them, so the reference
- * shows only what it can honestly show — a name, a size and a year.
+ * shows only what it can honestly show, a name, a size and a year.
  */
 export function toNotableList(entries: Iterable<CatalogEntry>): NotableBreach[] {
   const out: NotableBreach[] = [];
@@ -240,7 +240,7 @@ export function toNotableList(entries: Iterable<CatalogEntry>): NotableBreach[] 
  * a record count and year only, describes an incident the credential indexes
  * never hold, and asserts nothing about any identifier. This backs the browsable
  * reference view, which is a directory of known breaches by size, not a lookup
- * result — so the "future notable-breaches view" the roadmap scoped this tier for
+ * result, so the "future notable-breaches view" the roadmap scoped this tier for
  * now exists, and the vendored rows are no longer dormant.
  */
 export function notableBreaches(): NotableBreach[] {
@@ -278,7 +278,7 @@ export function filterCatalogByDomain(entries: Iterable<CatalogEntry>, domain: s
 /**
  * Every catalog breach recorded for a domain. This is the honest keyless breach
  * view for domain mode: it reports breaches KNOWN to be associated with the
- * domain, not that the domain's users are compromised — a distinction the panel
+ * domain, not that the domain's users are compromised, a distinction the panel
  * makes in words.
  */
 export function breachesForDomain(domain: string): CatalogEntry[] {

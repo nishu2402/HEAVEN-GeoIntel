@@ -19,7 +19,7 @@ interface PivotLink {
   category: string;
   /**
    * What happens on click. This panel had no tiers at all, so Dehashed and
-   * Snusbase rendered exactly like a free search engine — the analyst only
+   * Snusbase rendered exactly like a free search engine, the analyst only
    * learned about the paywall after leaving the tool. `captcha` entries were
    * each confirmed by a request that came back as a bot-check interstitial.
    */
@@ -107,7 +107,7 @@ function buildLinks(email: string, domain: string): PivotLink[] {
     },
     // ── Social / open web ──────────────────────────────────────────────────────
     // Direct searches that return real result pages. We avoid narrow Google
-    // `site:` dorks — for a specific email they almost always show Google's
+    // `site:` dorks, for a specific email they almost always show Google's
     // "did not match any documents" page.
     {
       label: "GitHub Email Search",
@@ -206,7 +206,7 @@ export default function EmailOsintPivots({ email, domain }: Props) {
     setActiveFilters((prev) => {
       const next = new Set(prev);
       if (next.has(t)) next.delete(t); else next.add(t);
-      // Never let every filter go off — an empty matrix reads as a broken panel.
+      // Never let every filter go off, an empty matrix reads as a broken panel.
       return next.size === 0 ? new Set<AccessTier>(["free"]) : next;
     });
   }
@@ -222,7 +222,7 @@ export default function EmailOsintPivots({ email, domain }: Props) {
         </div>
       </div>
 
-      {/* Access-tier filter chips — same control, same meaning, as the phone matrix */}
+      {/* Access-tier filter chips, same control, same meaning, as the phone matrix */}
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-[11px] uppercase tracking-widest text-[#00ff41]/85 font-mono">Filter:</span>
         {ALL_TIERS.map((t) => {

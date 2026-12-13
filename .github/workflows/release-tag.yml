@@ -1,6 +1,6 @@
 name: Tag the release
 
-# Why this exists: v3.2.0 was bumped, gated, committed, tagged and pushed — all
+# Why this exists: v3.2.0 was bumped, gated, committed, tagged and pushed, all
 # of it except the tag, which `git push` does not carry. release.yml triggers on
 # `push: tags: ["v*"]`, so it never ran: no run to read, no failure to fix, and
 # the Releases page still naming v3.1.0 as latest a day later. That is the worst

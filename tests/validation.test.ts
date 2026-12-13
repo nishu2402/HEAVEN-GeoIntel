@@ -18,7 +18,7 @@ import {
 // has to SAY what was wrong: `{"error":"Invalid request body"}` and nothing else
 // is what made a misspelled field indistinguishable from a rejected value.
 
-// Duck-typed Request — parseBody only ever calls `.json()`.
+// Duck-typed Request, parseBody only ever calls `.json()`.
 const reqOf = (json: unknown, throws = false) =>
   ({ json: async () => { if (throws) throw new SyntaxError("bad json"); return json; } }) as unknown as Request;
 
@@ -35,7 +35,7 @@ describe("parseBody", () => {
   });
 
   it("names the missing field, which is the whole point of the change", async () => {
-    // Posting `{"phone": …}` to the phone endpoint — whose field is `number` —
+    // Posting `{"phone": …}` to the phone endpoint, whose field is `number`
     // used to return a bare "Invalid request body".
     const out = await parseBody(reqOf({ phone: "+12024561111" }), phoneBody);
     expect(out.ok).toBe(false);

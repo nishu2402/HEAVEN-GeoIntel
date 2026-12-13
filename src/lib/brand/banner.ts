@@ -1,5 +1,5 @@
 /**
- * HEAVEN-GeoIntel — the terminal poster.
+ * HEAVEN-GeoIntel, the terminal poster.
  *
  * The same identity as the README poster, redrawn for the one surface where a
  * user meets this tool before any browser is involved: the shell. It heads
@@ -16,7 +16,7 @@
  * lines into `scripts/banner.sh` and the three scripts source that. The
  * generated file is committed (a clone must not need a build step to print its
  * own banner), and `tests/terminalBanner.test.ts` fails if it drifts from this
- * module — which is what stops "regenerate the assets" from being a step
+ * module, which is what stops "regenerate the assets" from being a step
  * anyone can silently skip.
  *
  * The mark is `LOGO_ASCII` verbatim, so the terminal, the favicon, the report
@@ -40,7 +40,7 @@ const ANSI: Record<Tone, string> = {
   frame: "\u001b[38;5;44m",   // cyan rule, matching --hv-cyan
   mark: "\u001b[38;5;48m",    // neon green, matching --hv-green
   word: "\u001b[1;38;5;48m",  // bold wordmark
-  tag: "\u001b[38;5;108m",    // muted sage — the tagline
+  tag: "\u001b[38;5;108m",    // muted sage, the tagline
   dim: "\u001b[38;5;66m",     // the stat + pipeline lines
   accent: "\u001b[38;5;44m",  // version, verbs and separators
 };
@@ -48,8 +48,8 @@ const ANSI: Record<Tone, string> = {
 const RESET = "\u001b[0m";
 
 /**
- * Narrowest the frame is allowed to be, in columns. Every glyph used here —
- * box-drawing, the block-shadow font, `·`, `◇` — is exactly one column wide.
+ * Narrowest the frame is allowed to be, in columns. Every glyph used here
+ * box-drawing, the block-shadow font, `·`, `◇`, is exactly one column wide.
  * The GEOINTEL line of the logotype is a fixed 64 columns, the widest thing in
  * the box, so with the side padding below this floor is what the frame settles
  * on for every realistic set of stats; a genuinely oversized field (a long
@@ -64,7 +64,7 @@ const SIDE_PAD = 3;
 /** The owner's credit, the line the launcher signs off with. */
 const OWNER = "Nisarg Chasmawala (Shroff)";
 
-/** The rule under the tagline — a fixed length, centred like everything else. */
+/** The rule under the tagline, a fixed length, centred like everything else. */
 const RULE = "─".repeat(46);
 
 type Seg = readonly [text: string, tone: Tone];
@@ -158,7 +158,7 @@ export function bannerWidth(s: BannerStats): number {
  * Compose the framed banner as rows of coloured segments, every content row
  * centred within the interior width.
  *
- * Padding is computed from the *plain* text, never the coloured string — an
+ * Padding is computed from the *plain* text, never the coloured string, an
  * ANSI escape occupies zero columns but plenty of bytes, and padding on byte
  * length is the classic way to produce a box that doesn't line up.
  */
@@ -183,7 +183,7 @@ export function bannerRows(s: BannerStats): (readonly Seg[])[] {
   return out;
 }
 
-/** The banner with no escape codes — for `NO_COLOR`, pipes and log files. */
+/** The banner with no escape codes, for `NO_COLOR`, pipes and log files. */
 export function bannerPlain(s: BannerStats): string[] {
   return bannerRows(s).map(plainOf);
 }
@@ -219,7 +219,7 @@ const SLATE: Rgb = [95, 137, 122]; //    the stat + pipeline lines, a greyer sag
 
 const lerp = (a: number, b: number, t: number): number => Math.round(a + (b - a) * t);
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-/** Drop a face colour to its extruded-edge shade — same hue, much darker. */
+/** Drop a face colour to its extruded-edge shade, same hue, much darker. */
 const bevel = (c: Rgb): Rgb => [Math.round(c[0] * 0.42), Math.round(c[1] * 0.42), Math.round(c[2] * 0.42)];
 /** A 0→1→0 ramp, so a left-to-right frame sweep is cyan at both borders. */
 const triangle = (p: number): number => 1 - Math.abs(p * 2 - 1);

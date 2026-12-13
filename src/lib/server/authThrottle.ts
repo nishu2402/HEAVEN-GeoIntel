@@ -3,7 +3,7 @@
 // `AUTH_PASSWORD` is what an operator sets before putting this console on a LAN
 // or behind a tunnel, so the gate is precisely where a guess has to cost
 // something. Measured against the built server before this existed: 300 wrong
-// passwords in 2.2 seconds, every one answered 401 at full speed — and that was
+// passwords in 2.2 seconds, every one answered 401 at full speed, and that was
 // sequential `curl`, process startup included, so a real client does far better.
 //
 // The per-route limiter in rateLimit.ts cannot help here. It runs inside the
@@ -15,7 +15,7 @@
 //   * A lockout keyed on the client would not hold, because an unauthenticated
 //     caller chooses their own `hv_rl` cookie and a fresh one buys a fresh
 //     bucket. Keying it globally instead would work, and would hand any passer-by
-//     the ability to lock the operator out of their own tool — a worse bug than
+//     the ability to lock the operator out of their own tool, a worse bug than
 //     the one being fixed.
 //   * A delay cannot lock anyone out. The operator who fat-fingers their
 //     password twice waits nothing at all, and the right password is still the

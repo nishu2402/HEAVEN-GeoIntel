@@ -10,7 +10,7 @@ import { insightsToEntities, summarizeInsights, runTargetFor } from "@/lib/ai/ml
 import type { TextCategory } from "@/lib/ai/textAnalysis";
 
 /**
- * AI TEXT INTEL — the on-device NLP surface (Phase 2).
+ * AI TEXT INTEL, the on-device NLP surface (Phase 2).
  *
  * Paste any block of text (a leaked-credential paste, a threat report, an email
  * body) and the bundled, keyless model extracts every identifier it contains,

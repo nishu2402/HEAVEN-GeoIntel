@@ -9,13 +9,13 @@
  * ── Why this exists ─────────────────────────────────────────────────────────
  *
  * The release workflow's first draft ran `npm audit --audit-level=low`. That
- * is the right instinct — a release page claiming "0 vulnerabilities" should be
- * checked rather than typed — but it has a failure mode that only shows up
+ * is the right instinct, a release page claiming "0 vulnerabilities" should be
+ * checked rather than typed, but it has a failure mode that only shows up
  * once releases are automated: the gate runs AFTER the tag is pushed, and its
  * input is the npm advisory database, which changes without anyone touching
  * this repo. A `low` advisory published against an eslint transitive at 03:00
  * turns a tag push into a failed release, and the only way out is to fix a dev
- * dependency, amend, force-move the tag and push again — under pressure, for
+ * dependency, amend, force-move the tag and push again, under pressure, for
  * something that cannot reach a single user of the tool.
  *
  * Loosening the threshold to `high` would trade that for a worse problem: a
@@ -23,11 +23,11 @@
  *
  * The useful distinction is not severity, it is *reachability*:
  *
- *   • Production tree (`npm audit --omit=dev`, ~90 packages) — this is what
+ *   • Production tree (`npm audit --omit=dev`, ~90 packages), this is what
  *     `.next/standalone` traces into the downloadable bundle. Code here runs on
  *     the user's machine while it serves requests. ANY severity blocks.
  *
- *   • Dev-only (the other ~550) — eslint, vitest, playwright, the build chain.
+ *   • Dev-only (the other ~550), eslint, vitest, playwright, the build chain.
  *     Never bundled, never served, reachable only by someone who already has
  *     the repo checked out and runs the tooling. Reported on the release page,
  *     but does not block... except at `critical`, where the realistic exploit
@@ -41,7 +41,7 @@
  *
  * `npm audit` has no native ignore. Without one, a production advisory with no
  * published fix blocks EVERY release, indefinitely, and the only escape is
- * editing the workflow — an untracked, unreviewed decision made in a hurry.
+ * editing the workflow, an untracked, unreviewed decision made in a hurry.
  * `.github/audit-allowlist.json` makes that decision explicit, reviewable in a
  * diff, and time-boxed: each entry carries a reason and an `expires` date,
  * after which it stops suppressing anything. A suppression that nobody
@@ -71,12 +71,12 @@ const RANK = { info: 0, low: 1, moderate: 2, high: 3, critical: 4 };
 
 /**
  * `npm audit --json`, tolerating its non-zero exit (it exits 1 whenever it
- * finds anything — the report is still on stdout).
+ * finds anything, the report is still on stdout).
  *
  * Retried, because the one input this gate cannot control is the registry. A
  * transient 5xx from registry.npmjs.org is not a security finding, and failing
  * a release over one is exactly the noise this file exists to remove. Three
- * attempts, then a hard failure that names the cause — an audit that could not
+ * attempts, then a hard failure that names the cause, an audit that could not
  * run is never treated as an audit that passed.
  */
 function audit(omitDev) {
@@ -185,8 +185,8 @@ export function covers(entry, adv) {
  * The whole policy, as a pure function of two audit reports.
  *
  * Split out from the CLI so `tests/releaseGate.test.ts` can drive it with
- * fixtures. The interesting states — a production advisory, an expired
- * suppression, a critical dev dependency — are exactly the ones a healthy tree
+ * fixtures. The interesting states, a production advisory, an expired
+ * suppression, a critical dev dependency, are exactly the ones a healthy tree
  * never reproduces, so a gate that could only be exercised by running `npm
  * audit` against this repo would be a gate whose blocking paths were never
  * tested until the day they fired.

@@ -19,7 +19,7 @@ describe("analyzePhoneNumber", () => {
     const us = analyzePhoneNumber("+14155552671");
     const uk = analyzePhoneNumber("+447911123456");
     expect(us!.areaCode).toBe("415");
-    // UK uses variable-length area codes — we refuse to guess
+    // UK uses variable-length area codes, we refuse to guess
     expect(uk!.areaCode).toBeNull();
   });
 
@@ -65,7 +65,7 @@ describe("analyzePhoneNumber", () => {
   });
 
   it("uses the NPA-specific timezone, not the US country default, for a Pacific area code", () => {
-    // 415 is San Francisco — Pacific. The old code showed the US default (Eastern),
+    // 415 is San Francisco, Pacific. The old code showed the US default (Eastern),
     // which is wrong data for ~half the country. The NPA zone must win.
     const sf = analyzePhoneNumber("+14155552671")!;
     expect(sf.npaInfo!.timezone).toBe("America/Los_Angeles");
@@ -106,9 +106,9 @@ describe("analyzePhoneNumber", () => {
   });
 
   it("reports a central-office code only inside the NANP", () => {
-    // NXX is a North American Numbering Plan concept: digits 4–6 of a 10-digit
+    // NXX is a North American Numbering Plan concept: digits 4-6 of a 10-digit
     // NANP number. It was previously derived for every country, which printed
-    // "Central office (NXX): 098" for an Indian number — a NANP label on a
+    // "Central office (NXX): 098" for an Indian number, a NANP label on a
     // non-NANP number, and (before the trunk-prefix fix) the trunk zero itself.
     const us = analyzePhoneNumber("+14155552671");
     expect(us!.carrierPrefix).toBe("555");
@@ -124,7 +124,7 @@ describe("analyzePhoneNumber", () => {
 
   it("reports no central-office code for a too-short number with no resolved country", () => {
     // libphonenumber parses "+1415" (isValid false) rather than returning null,
-    // but withholds a country until the number is a full 10 NANP digits — so
+    // but withholds a country until the number is a full 10 NANP digits, so
     // the NANP-only branch is not entered and nothing is fabricated.
     const stub = analyzePhoneNumber("+1415");
     expect(stub!.isValid).toBe(false);
@@ -133,7 +133,7 @@ describe("analyzePhoneNumber", () => {
   });
 
   it("strips the trunk prefix the NATIONAL format carries", () => {
-    // format("NATIONAL") keeps the digit a caller dials domestically — India's
+    // format("NATIONAL") keeps the digit a caller dials domestically, India's
     // "0", Russia's "8". Counting it made a valid +91 number report
     // "11 digits · expected 10", i.e. valid input rendered as malformed.
     const india = analyzePhoneNumber("+919876543210");

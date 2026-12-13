@@ -9,7 +9,7 @@
 // the same model and the same outline, a phone report and a domain report share
 // their structure, masthead, risk block and export formats.
 //
-// It is pure derivation over data the response already holds — no new lookups,
+// It is pure derivation over data the response already holds, no new lookups,
 // nothing invented. A field the lookup did not learn is simply omitted, so a
 // report never pads itself with "N/A" walls. The risk block is the same
 // explainable AI assessment shown live in the panel (src/lib/ai), so a handoff
@@ -54,7 +54,7 @@ export interface StixObservable {
 }
 
 /**
- * The grounded AI risk assessment carried by every mode's report — the same
+ * The grounded AI risk assessment carried by every mode's report, the same
  * explainable read-out shown live in the panel. Every field derives from the
  * evidence in the sections above; nothing is invented.
  */

@@ -16,7 +16,7 @@ import type { TyposquatFinding, TyposquatScanResponse } from "@/lib/types";
 //
 // The generator produces the look-alike names an attacker would register; this
 // asks DNS which of them exist. Before it, the panel printed 180 candidates as
-// links and left the analyst to open each one by hand, which is not a finding —
+// links and left the analyst to open each one by hand, which is not a finding
 // it is homework. The finding is "six of these resolve, two accept mail, and
 // this one was registered four days ago".
 //
@@ -112,8 +112,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   });
 
   // One retry pass over the queries that got no answer. A 180-name burst at
-  // this concurrency draws some throttling from the resolver — 34 of 180 came
-  // back unanswered in a live run — and an unanswered candidate is a hole in the
+  // this concurrency draws some throttling from the resolver, 34 of 180 came
+  // back unanswered in a live run, and an unanswered candidate is a hole in the
   // scan, not a result.
   const retry = findings.filter((f) => !f.answered);
   await mapLimit(retry, fanoutConcurrency(), async (f) => {

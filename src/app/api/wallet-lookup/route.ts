@@ -18,7 +18,7 @@ import {
 } from "@/lib/analysis/ens";
 import type { WalletLookupResponse, SourceProvenance, WalletFacts, EnsIdentity } from "@/lib/types";
 
-// ── Crypto wallet OSINT — free, no API key ───────────────────────────────────
+// ── Crypto wallet OSINT, free, no API key ───────────────────────────────────
 // Fixed upstreams, no SSRF surface:
 //   • Bitcoin  → mempool.space   (address balance + tx count, keyless)
 //   • Ethereum → a public JSON-RPC (eth_getBalance + eth_getTransactionCount)
@@ -50,7 +50,7 @@ async function resolveBtc(address: string): Promise<{ facts: WalletFacts | null;
 // ── ENS resolution over the same public RPC (eth_call, keyless) ──────────────
 // A reverse record is attacker-settable, so a name is only an identity once it
 // forward-resolves back to the address. `verified:false` means a reverse record
-// exists but fails that check — surfaced as a possible spoof, never as identity.
+// exists but fails that check, surfaced as a possible spoof, never as identity.
 
 async function ethCall(to: string, data: string): Promise<string | null> {
   const r = await ethRpc("eth_call", [{ to, data }, "latest"]);
@@ -97,7 +97,7 @@ async function resolveEth(address: string): Promise<{ facts: WalletFacts | null;
  * Recent transaction history for a Bitcoin address.
  *
  * mempool.space returns the most recent page, so this yields a last-seen date,
- * an oldest-in-sample date and a counterparty count — all labelled as the sample
+ * an oldest-in-sample date and a counterparty count, all labelled as the sample
  * they are. It cannot yield a first-seen date without walking the entire chain
  * history of the address, and inventing one from a partial page would be exactly
  * the kind of plausible-looking fabrication this codebase refuses.

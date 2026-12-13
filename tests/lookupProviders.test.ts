@@ -504,7 +504,7 @@ describe("uniform source health", () => {
       "leakCheck", "numverify", "twilio",
     ]);
     // Keyless: Hudson Rock and LeakCheck answered, the six keyed providers were
-    // skipped — "not configured" is not the same as "down".
+    // skipped, "not configured" is not the same as "down".
     expect(health.find((h) => h.source === "hudsonRock")?.ok).toBe(true);
     expect(health.find((h) => h.source === "leakCheck")?.ok).toBe(true);
     expect(health.filter((h) => h.skipped).length).toBe(6);

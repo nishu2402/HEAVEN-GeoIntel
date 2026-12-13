@@ -1,9 +1,9 @@
 #!/bin/bash
-# HEAVEN-GeoIntel — one-command startup.
+# HEAVEN-GeoIntel, one-command startup.
 #
 # Default = PRODUCTION mode (next build + next start) bound to 0.0.0.0, so the
 # app is reachable from other devices on the LAN with NO dev-server cross-origin
-# (CSRF) blocking — that block ONLY exists in `next dev`. After the server is up
+# (CSRF) blocking, that block ONLY exists in `next dev`. After the server is up
 # the script SELF-TESTS the Local and Network URLs and prints a clear verdict,
 # so you know exactly whether the problem is the app (it won't be) or your
 # network/router (the usual cause of "localhost works, phone doesn't").
@@ -61,7 +61,7 @@ case "${1:-}" in
   --doctor)       MODE="doctor" ;;
   --help|-h)      usage; exit 0 ;;
   # Previously any unknown flag fell through and silently started a full
-  # production build — so `geointel --help` built the app instead of helping.
+  # production build, so `geointel --help` built the app instead of helping.
   *) echo "Unknown option: $1" >&2; echo "" >&2; usage >&2; exit 2 ;;
 esac
 
@@ -100,7 +100,7 @@ open_browser() {
 }
 
 # ── Register the global 'geointel' command on first run (RC file, no sudo) ────
-# So `geointel` works from any directory after the very first start — exactly as
+# So `geointel` works from any directory after the very first start, exactly as
 # the README promises. Interactive-only and fully idempotent: it never touches
 # a shell config under CI/automation, never asks for sudo, and does nothing if
 # the command already exists. The marker + function it writes are byte-identical
@@ -207,7 +207,7 @@ fi
 
 # ── Banner ───────────────────────────────────────────────────────────────────
 # scripts/banner.sh is generated from src/lib/brand/banner.ts by `npm run brand`,
-# so the terminal shows the same mark — and the same numbers — as the README
+# so the terminal shows the same mark, and the same numbers, as the README
 # poster and the app header. It degrades to a plain line if the generated file
 # is missing, because a launcher must never fail over decoration.
 echo ""
@@ -286,11 +286,11 @@ if [ "$MODE" = "dev" ]; then
 fi
 
 # ════════════════════════════════════════════════════════════════════════════
-#  PRODUCTION mode (default) — builds once, then serves on all interfaces
+#  PRODUCTION mode (default), builds once, then serves on all interfaces
 # ════════════════════════════════════════════════════════════════════════════
 # Rebuild when anything that ends up IN the bundle is newer than the last build.
 # This used to check package.json only, so pulling a release that changed src/
-# but not the manifest left `geointel` serving the previous version's bundle —
+# but not the manifest left `geointel` serving the previous version's bundle
 # with no hint that it had. `find -newer` is POSIX and costs a few ms.
 NEED_BUILD=0
 if [ ! -f ".next/BUILD_ID" ]; then
@@ -320,8 +320,8 @@ URL_NET="http://$LAN_IP:$PORT"
 echo ""
 echo -e "${YELLOW}[~] Starting server...${NC}"
 # Bind to all interfaces (0.0.0.0) so BOTH localhost AND the LAN IP work. Next's
-# own banner prints "Network: http://0.0.0.0:<port>" — which is not an address a
-# phone can open and just causes confusion — so we pipe the server's output
+# own banner prints "Network: http://0.0.0.0:<port>", which is not an address a
+# phone can open and just causes confusion, so we pipe the server's output
 # through awk and rewrite every literal "0.0.0.0" to the real LAN IP. fflush()
 # keeps the log live and is portable (BSD sed has no -u). Process substitution
 # means $! is still the node PID, so kill/wait below work unchanged.
@@ -371,7 +371,7 @@ fi
 # Pop the app open on this Mac (interactive launches only; see open_browser).
 [ "$LOCAL_CODE" = "200" ] && open_browser "$URL_LOCAL"
 
-# Optional QR of the Network URL (only if qrencode is installed — no hard dep).
+# Optional QR of the Network URL (only if qrencode is installed, no hard dep).
 if [ -n "$LAN_IP" ] && command -v qrencode >/dev/null 2>&1; then
   echo ""
   echo -e "  Scan with your phone camera:"

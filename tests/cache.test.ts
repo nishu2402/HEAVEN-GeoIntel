@@ -125,7 +125,7 @@ describe("clearAllCaches", () => {
     clearAllCaches();
 
     // A cache added later that nobody wired into clearAllCaches would keep
-    // serving pre-key answers — the exact defect this hook exists to prevent.
+    // serving pre-key answers, the exact defect this hook exists to prevent.
     expect(cacheStats()).toEqual({ phone: 0, email: 0, ip: 0 });
     expect(getCached("+1555")).toBeNull();
     expect(getCachedEmail("k@x.test")).toBeNull();

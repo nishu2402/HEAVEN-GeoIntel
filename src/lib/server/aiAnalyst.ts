@@ -6,7 +6,7 @@
 // the pure shaper in ../ai/analyst, calls the provider through the resilient
 // fetch, and returns just the completion text.
 //
-// It also answers "what can this machine actually run?" — see analystStatus.
+// It also answers "what can this machine actually run?", see analystStatus.
 // The panel used to open on Ollama whether or not Ollama was installed, so the
 // first thing most operators saw was a red error and two terminal commands. Now
 // the server probes the local server and the saved keys, and the panel selects
@@ -104,8 +104,8 @@ function analystError(
     return { error: "Could not reach Ollama on this machine. Start it, then press Check again in the panel.", status: 502 };
   }
   // A cloud 404 is a model name the key cannot call: retired, renamed, or never
-  // offered on this tier. It was the single most common way this panel failed —
-  // every shipped Gemini default was withdrawn — and the generic 502 it used to
+  // offered on this tier. It was the single most common way this panel failed
+  // every shipped Gemini default was withdrawn, and the generic 502 it used to
   // return sent operators looking for a network fault instead of a dropdown.
   if (status === 404) {
     return said(`${PROVIDER_LABEL[provider]} does not offer the model "${model}" to this key. Pick another model in the panel.`, 400);

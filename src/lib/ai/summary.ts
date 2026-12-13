@@ -1,4 +1,4 @@
-// ── Grounded narration — a readable summary with no model involved ───────────
+// ── Grounded narration, a readable summary with no model involved ───────────
 //
 // Turns a finished AiAnalysis into plain sentences an analyst can read at a
 // glance. It is deterministic and template-driven, NOT generative: every line is

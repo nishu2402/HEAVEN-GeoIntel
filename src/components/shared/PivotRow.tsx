@@ -11,7 +11,7 @@ export interface PivotRowLink {
   url: string;
   color: string;
   access: AccessTier;
-  /** Shows a [US] marker — the site only holds United States records. */
+  /** Shows a [US] marker, the site only holds United States records. */
   usOnly?: boolean;
 }
 
@@ -25,8 +25,8 @@ export interface PivotRowLink {
  *   • an application URI (`tg:`, `viber:`, `sms:`) renders as a button that
  *     copies. Handing those to an `<a href>` is what produced the "can't open
  *     this page" error dialog on desktop, and with target="_blank" it also left
- *     a dead tab behind. Copying keeps the URI useful — the analyst pastes it on
- *     the device that actually has the app — and can never fail.
+ *     a dead tab behind. Copying keeps the URI useful, the analyst pastes it on
+ *     the device that actually has the app, and can never fail.
  */
 export default function PivotRow({ link }: { link: PivotRowLink }) {
   const [copied, setCopied] = useState(false);

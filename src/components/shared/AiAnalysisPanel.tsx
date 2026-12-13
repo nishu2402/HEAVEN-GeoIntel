@@ -6,7 +6,7 @@ import { analyzeLookup, type AnalyzeInput, type RiskBand, type AnomalySeverity }
 import AiAnalystButton from "@/components/shared/AiAnalystButton";
 
 /**
- * AI ANALYSIS — the explainable risk read-out for a finished lookup.
+ * AI ANALYSIS, the explainable risk read-out for a finished lookup.
  *
  * It runs the pure, deterministic analysis engine (src/lib/ai) over the result
  * already on screen and shows the score with the exact signals that produced it.
@@ -115,7 +115,7 @@ export default function AiAnalysisPanel({ input }: { input: AnalyzeInput }) {
         </div>
       )}
 
-      {/* Grounded narrative — the model-free floor, and the slot a configured model enriches */}
+      {/* Grounded narrative, the model-free floor, and the slot a configured model enriches */}
       <div className="space-y-1 border-t border-[var(--hv-glass-border)] pt-3">
         <div className="text-[11px] uppercase tracking-widest text-[var(--hv-ink-dim)]">Narrative</div>
         {a.summary.map((line, i) => (

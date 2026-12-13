@@ -9,12 +9,12 @@
 //   • Enrichment describes a breach a free per-account source returned by name
 //     only. The more catalogs describe a name, the fewer bare rows the analyst
 //     sees. Measured 2026-09-05, XposedOrNot's catalog carried 43 breaches the
-//     HIBP snapshot did not — regional ones (Flipkart, BDV, CouponMom) and
+//     HIBP snapshot did not, regional ones (Flipkart, BDV, CouponMom) and
 //     combo/stealer lists (AntiPublic, 14 billion records) that HIBP omits.
 //   • Both endpoints are keyless catalog endpoints. Neither can answer "is THIS
 //     address breached" (XON's per-account lookup is a separate call the routes
 //     already make); this file only DESCRIBES a breach, so it never asserts
-//     presence — the same boundary the HIBP snapshot keeps.
+//     presence, the same boundary the HIBP snapshot keeps.
 //
 // It is written in the SAME shape as breachCatalog.snapshot.json so the catalog
 // module can merge the two raw arrays with one index build: on a key collision

@@ -1,4 +1,4 @@
-// ── AI signal extraction — the feature layer beneath the risk model ──────────
+// ── AI signal extraction, the feature layer beneath the risk model ──────────
 //
 // A Signal is one risk-relevant fact the deterministic lookups ALREADY found,
 // normalised to a [0,1] intensity and carrying the exact field it came from.
@@ -7,8 +7,8 @@
 // "feature vector" the explainable risk model (risk.ts) scores.
 //
 // Intensity is the raw, un-weighted severity of the fact on its own. Intensity 0
-// marks a fact worth SHOWING that carries no risk of its own — a known-good file
-// hash, a benign scanner classification, a private-scope IP — so the panel can
+// marks a fact worth SHOWING that carries no risk of its own, a known-good file
+// hash, a benign scanner classification, a private-scope IP, so the panel can
 // display it while the risk model, multiplying by it, adds nothing to the score.
 // We never lower a score for a "reassuring" fact: a clean subject simply has no
 // positive-intensity signals, which is already a low score by construction.

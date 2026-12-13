@@ -31,7 +31,7 @@ async function defaultFetchPage(
  * The catalog used to be offered as manual links only, on the reasoning that
  * community detection strings were not something to depend on. The contract is
  * in fact stricter than the tool's own fast-sweep rule (status AND body marker,
- * both directions), so these sites can be checked honestly — and a handle's
+ * both directions), so these sites can be checked honestly, and a handle's
  * real footprint is hundreds of sites wide, not 23.
  *
  * Paged and interruptible, because it is a minute of real network traffic: the

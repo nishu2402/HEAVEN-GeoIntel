@@ -8,7 +8,7 @@
 //
 // This is the missing piece: a worker pool of exactly `limit` slots, plus an
 // optional per-key serialisation so two rows that share a HOST are never in
-// flight together. That second part is politeness rather than throughput —
+// flight together. That second part is politeness rather than throughput
 // WhatsMyName carries several entries per site (three WordPress.com rows, three
 // Pornhub rows), and hitting one host three times in the same millisecond is
 // what earns a block for the whole sweep.

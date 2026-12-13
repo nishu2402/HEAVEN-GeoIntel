@@ -1,5 +1,5 @@
 /**
- * Preload shim — `node --import ./scripts/ts-resolve.mjs <script>`.
+ * Preload shim, `node --import ./scripts/ts-resolve.mjs <script>`.
  *
  * Registers the resolve hook that teaches Node this repo's extensionless
  * imports (see ts-resolve-hooks.mjs). Used by the asset generators so they can
@@ -10,7 +10,7 @@ import { registerHooks } from "node:module";
 import { resolve } from "./ts-resolve-hooks.mjs";
 
 /* Node 22.15+ / 23.5+. The repo's .nvmrc pins 22 and CI runs 22, so this is
-   only reachable on an older minor — worth a clear message rather than a
+   only reachable on an older minor, worth a clear message rather than a
    confusing "cannot find module ./logo" thirty lines later. */
 if (typeof registerHooks !== "function") {
   console.error(

@@ -1,4 +1,4 @@
-// ── Operational-security disclosure — pure per-mode footprint model ──────────
+// ── Operational-security disclosure, pure per-mode footprint model ──────────
 //
 // Every lookup leaves a footprint: it tells one or more third parties what you
 // are investigating, and a few kinds of lookup touch the target directly. An
@@ -20,7 +20,7 @@ interface OpsecMeta {
   contactsTarget: boolean;
   /** What specifically touches the target, when it does. */
   targetNote: string | null;
-  /** Fully in-browser — nothing leaves the machine, no upstream is called. */
+  /** Fully in-browser, nothing leaves the machine, no upstream is called. */
   clientSide: boolean;
   note: string;
 }

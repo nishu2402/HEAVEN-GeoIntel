@@ -35,7 +35,7 @@ const ARCHIVE = new Set(["gzip", "tar"]);
 const OLE = new Set(["ole", "doc", "xls", "ppt", "vsd", "msg"]);
 const BINARY = new Set(["pe", "elf", "macho", "class", "wasm"]);
 
-/** Shannon entropy of the bytes in bits/byte (0–8); null for an empty file. */
+/** Shannon entropy of the bytes in bits/byte (0-8); null for an empty file. */
 export function shannonEntropy(bytes: Uint8Array): number | null {
   if (bytes.length === 0) return null;
   const counts = new Array(256).fill(0);

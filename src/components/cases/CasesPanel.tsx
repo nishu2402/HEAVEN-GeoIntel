@@ -74,7 +74,7 @@ export default function CasesPanel() {
   // Cross-case correlation is a pure derivation of the loaded cases.
   const correlations = useMemo(() => correlateCases(cases), [cases]);
 
-  // A failed load must not render as "No cases yet" — that asserts an empty case
+  // A failed load must not render as "No cases yet", that asserts an empty case
   // list we never actually read. Surface the failure and offer a retry instead.
   const load = useCallback(async () => {
     setLoading(true);
@@ -91,7 +91,7 @@ export default function CasesPanel() {
     finally { setLoading(false); }
   }, []);
 
-  // Fetch the case list once on mount — a genuine data-fetching side effect. The
+  // Fetch the case list once on mount, a genuine data-fetching side effect. The
   // rule flags the setLoading(true) inside load(), but fetching on mount is
   // exactly what an effect is for (there is no external store to subscribe to).
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -99,7 +99,7 @@ export default function CasesPanel() {
 
   // Reset the editable notes draft when the active case changes. Done during
   // render (React's recommended "adjust state when a prop changes" pattern)
-  // rather than in an effect — no extra render pass, no set-state-in-effect.
+  // rather than in an effect, no extra render pass, no set-state-in-effect.
   const activeIdForDraft = active?.id ?? null;
   if (activeIdForDraft !== draftForId) {
     setDraftForId(activeIdForDraft);
@@ -108,7 +108,7 @@ export default function CasesPanel() {
 
   // Every mutation goes through here. A rejected fetch (offline / server down)
   // or a server-side error must never surface as an unhandled promise rejection
-  // that leaves the button looking inert — report it and return an empty result
+  // that leaves the button looking inert, report it and return an empty result
   // so callers skip their success path.
   async function api(body: Record<string, unknown>) {
     let json: { case?: InvestigationCase; error?: string };
@@ -148,7 +148,7 @@ export default function CasesPanel() {
     const j = await api({ action: "create", name: newName });
     if (j.case) { setActiveId(j.case.id); setNewName(""); }
   }
-  // Only drop the case from local state once the server confirms the delete —
+  // Only drop the case from local state once the server confirms the delete
   // otherwise a failed DELETE hides a case that is still on disk, and it
   // reappears on the next refresh.
   async function removeCase(id: string) {
@@ -217,7 +217,7 @@ export default function CasesPanel() {
   }
 
   // Every export button below lives inside `{active && …}`, so the `!active`
-  // guards exist only to narrow the type — they are unreachable at runtime.
+  // guards exist only to narrow the type, they are unreachable at runtime.
   async function exportJson() {
     /* v8 ignore next -- unreachable: only rendered inside `{active && …}` */
     if (!active) return;
@@ -269,7 +269,7 @@ export default function CasesPanel() {
   }
   // Three outcomes, and they must never be conflated: the hash matched
   // (verified), the hash was present but wrong (tampered), or there was no hash
-  // at all (unverifiable — a hand-written or stripped file). Only the first may
+  // at all (unverifiable, a hand-written or stripped file). Only the first may
   // be reported to the analyst as verified; the other two require confirmation.
   async function onImportFile(e: React.ChangeEvent<HTMLInputElement>) {
     /* v8 ignore next -- `files` is never null on an <input type=file>; the `?.` is defensive */
@@ -309,7 +309,7 @@ export default function CasesPanel() {
 
   // The store is sealed (CASE_PASSWORD is set and this browser has no valid
   // unlock cookie). Render ONLY the unlock form: no case list, no wipe button,
-  // no export — a locked panel must not leak the shape of what it protects.
+  // no export, a locked panel must not leak the shape of what it protects.
   if (locked) {
     return (
       <div className="space-y-4 mt-6">
@@ -418,7 +418,7 @@ export default function CasesPanel() {
         )}
       </div>
 
-      {/* Cross-case links — identifiers appearing in more than one case */}
+      {/* Cross-case links, identifiers appearing in more than one case */}
       {correlations.length > 0 && (
         <div className="terminal-card p-4 space-y-2">
           <div className="text-[12px] uppercase tracking-widest text-[var(--hv-cyan)] flex items-center gap-1.5">
@@ -495,7 +495,7 @@ export default function CasesPanel() {
             </div>
           </div>
 
-          {/* Merge — fold another case's identifiers + notes into this one */}
+          {/* Merge, fold another case's identifiers + notes into this one */}
           {cases.length > 1 && (
             <div className="terminal-card p-4 space-y-2">
               <div className="text-[12px] uppercase tracking-widest text-[var(--hv-ink-dim)] flex items-center gap-1.5">
@@ -537,10 +537,10 @@ export default function CasesPanel() {
             <EvidencePanel caseId={active.id} />
           </div>
 
-          {/* AI briefing — composition + on-device read of the notes */}
+          {/* AI briefing, composition + on-device read of the notes */}
           <CaseBriefing caseData={active} />
 
-          {/* Timeline — creation, pinned identifiers, derived links and lookup snapshots */}
+          {/* Timeline, creation, pinned identifiers, derived links and lookup snapshots */}
           {(() => {
             const timeline = caseTimeline(active);
             return (

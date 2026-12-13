@@ -33,7 +33,7 @@ import type {
 
 // Gravatar identifies an account by a hash of its lowercased, trimmed email.
 // The API accepts SHA-256 (its recommended, current form) as well as legacy MD5
-// for both the profile JSON and the avatar endpoint — we use SHA-256.
+// for both the profile JSON and the avatar endpoint, we use SHA-256.
 function gravatarHash(email: string): string {
   return createHash("sha256").update(email).digest("hex");
 }
@@ -41,7 +41,7 @@ function gravatarHash(email: string): string {
 // ── Gravatar ──────────────────────────────────────────────────────────────────
 // Returns a SourceResult like every other source so its health is reported the
 // same way. "No Gravatar for this address" is a successful lookup with
-// `found: false` — distinct from "gravatar.com did not answer".
+// `found: false`, distinct from "gravatar.com did not answer".
 export const EMPTY_GRAVATAR: GravatarProfile = {
   found: false, displayName: null, preferredUsername: null,
   aboutMe: null, currentLocation: null, profileUrl: null,
@@ -57,7 +57,7 @@ async function fetchGravatar(email: string): Promise<SourceResult<GravatarProfil
       signal: AbortSignal.timeout(8000), next: { revalidate: 0 },
     });
     if (!res.ok) {
-      // 404 is Gravatar's "no profile for this hash" — a real answer, not a fault.
+      // 404 is Gravatar's "no profile for this hash", a real answer, not a fault.
       if (res.status === 404) return { ok: true, data: empty };
       return { ok: false, error: `HTTP ${res.status}` };
     }
@@ -183,7 +183,7 @@ async function fetchEmailRep(email: string): Promise<SourceResult<EmailRepData>>
   }
 }
 
-// ── Abstract API — email validation ──────────────────────────────────────────
+// ── Abstract API, email validation ──────────────────────────────────────────
 async function fetchAbstractEmail(email: string): Promise<SourceResult<AbstractEmailData>> {
   const key = await resolveKey("ABSTRACT_API_KEY");
   if (!key) return { ok: false, error: "NOT_CONFIGURED" };
@@ -231,7 +231,7 @@ async function fetchAbstractEmail(email: string): Promise<SourceResult<AbstractE
   }
 }
 
-// ── Hunter.io — email verification ──────────────────────────────────────────
+// ── Hunter.io, email verification ──────────────────────────────────────────
 async function fetchHunter(email: string): Promise<SourceResult<HunterData>> {
   const key = await resolveKey("HUNTER_API_KEY");
   if (!key) return { ok: false, error: "NOT_CONFIGURED" };
@@ -283,7 +283,7 @@ async function fetchHunter(email: string): Promise<SourceResult<HunterData>> {
   }
 }
 
-// ── XposedOrNot — free breach database, no API key ───────────────────────────
+// ── XposedOrNot, free breach database, no API key ───────────────────────────
 
 function normalizePasswordRisk(raw: string | undefined): string {
   switch ((raw ?? "").toLowerCase()) {
@@ -294,7 +294,7 @@ function normalizePasswordRisk(raw: string | undefined): string {
   }
 }
 
-// XON returns xposed_data as a nested category tree — flatten to leaf names.
+// XON returns xposed_data as a nested category tree, flatten to leaf names.
 // The top-level can be either an array of categories OR a single root object.
 function flattenXonDataTypes(xposedData: unknown): string[] {
   const results: string[] = [];
@@ -403,7 +403,7 @@ async function fetchXposedOrNot(email: string): Promise<SourceResult<XposedOrNot
   }
 }
 
-// ── FullContact — real name, employer, social profiles (optional) ─────────────
+// ── FullContact, real name, employer, social profiles (optional) ─────────────
 async function fetchFullContact(email: string): Promise<SourceResult<FullContactData>> {
   const key = await resolveKey("FULLCONTACT_API_KEY");
   if (!key) return { ok: false, error: "NOT_CONFIGURED" };
@@ -481,7 +481,7 @@ async function fetchFullContact(email: string): Promise<SourceResult<FullContact
   }
 }
 
-// ── BreachDirectory — credential hash lookup (RapidAPI, optional) ─────────────
+// ── BreachDirectory, credential hash lookup (RapidAPI, optional) ─────────────
 async function fetchBreachDirectory(email: string): Promise<SourceResult<BreachDirectoryData>> {
   const key = await resolveKey("RAPIDAPI_KEY");
   if (!key) return { ok: false, error: "NOT_CONFIGURED" };
@@ -573,7 +573,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const { results, health } = await settleSources({
     gravatar: fetchGravatar(email),
     // Keyless MX fingerprint over Cloudflare DoH (the shared `dns` source). Names
-    // where the domain's mail lands — corroboration about the domain, never a
+    // where the domain's mail lands, corroboration about the domain, never a
     // claim that this address is valid.
     dns: fetchEmailMx(analysis.domain),
     emailrep: fetchEmailRep(email),
@@ -582,14 +582,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     xon: fetchXposedOrNot(email),
     breachDirectory: fetchBreachDirectory(email),
     fullContact: fetchFullContact(email),
-    // Both keyless. Cavalier needs the search-by-EMAIL endpoint here — the
+    // Both keyless. Cavalier needs the search-by-EMAIL endpoint here, the
     // search-by-username one the phone route uses rejects an address with 400.
     hudsonRock: hudsonRockFor(email, "email"),
     leakCheck: fetchLeakCheck(email, "email"),
-    // ProxyNova COMB — keyless credential-pair exposure, email only. The module
+    // ProxyNova COMB, keyless credential-pair exposure, email only. The module
     // keeps exact-login matches only and masks every password server-side.
     comb: fetchComb(email),
-    // Have I Been Pwned — per-account breaches, optional key. NOT_CONFIGURED
+    // Have I Been Pwned, per-account breaches, optional key. NOT_CONFIGURED
     // without one, so the free union is unaffected; with a key its breaches join
     // the union below and the headline can match HIBP's own count.
     hibp: fetchHibp(email),
@@ -604,7 +604,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     breachCatalog(),
   );
   // A failed COMB call has no data, so `?? null` degrades it to "no COMB
-  // evidence" — assessCredentialExposure then rests on the breach password
+  // evidence", assessCredentialExposure then rests on the breach password
   // count and Hudson Rock's captured credentials, never reading a failure as a
   // clean result. Cavalier's search-by-email captures are exact-match, so they
   // enrich the exposure view without COMB's substring risk.

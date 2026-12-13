@@ -3,8 +3,8 @@
 // The update checker's one job is to answer "is the published version newer
 // than the one running?" without ever guessing. That means a comparison that
 // refuses to decide when it cannot parse both sides: an unrecognisable tag must
-// yield "no update", never a false alarm. This module is pure — no network, no
-// state — so it is trivially testable and shared by the server route and the
+// yield "no update", never a false alarm. This module is pure, no network, no
+// state, so it is trivially testable and shared by the server route and the
 // client badge alike.
 
 /** A parsed semantic version. Prerelease/build metadata is intentionally dropped. */

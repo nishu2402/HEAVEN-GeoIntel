@@ -1,5 +1,5 @@
 #!/bin/bash
-# HEAVEN-GeoIntel — remove the global 'geointel' command, completely.
+# HEAVEN-GeoIntel, remove the global 'geointel' command, completely.
 # Reverses install-global.sh in every install variant:
 #   - /usr/local/bin/geointel binary  (writable OR root-owned via sudo)
 #   - the marker + function block in any shell RC file
@@ -7,7 +7,7 @@
 # Idempotent: safe to run repeatedly.
 #
 # Flags:
-#   --purge-data   ALSO delete .data/ — the case store, audit log, saved API
+#   --purge-data   ALSO delete .data/, the case store, audit log, saved API
 #                  keys and dataset overlays. Opt-in only, and it asks first.
 #   --yes          answer yes to that prompt (for non-interactive use)
 #   --help         print usage and exit
@@ -90,7 +90,7 @@ fi
 
 # ── 2) Strip the function block from every RC file ───────────────────────────
 # Removes EVERY HEAVEN-GeoIntel marker comment, the geointel() function line
-# right after a marker, and any standalone geointel() line — covering old,
+# right after a marker, and any standalone geointel() line, covering old,
 # new, and duplicate installs. Explicit line-by-line loop (no awk rule-order
 # traps). A one-time backup is written before editing.
 for RC in "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile"; do
@@ -128,7 +128,7 @@ done
 # ── 3) Optional: delete the runtime data directory ───────────────────────────
 # Strictly opt-in. Removing the command a user typed is reversible; removing the
 # cases they built an investigation out of is not, so this never happens as a
-# side effect of uninstalling — it has to be asked for, and then confirmed.
+# side effect of uninstalling, it has to be asked for, and then confirmed.
 if [ "$PURGE" -eq 1 ]; then
   echo ""
   if [ ! -d "$DATA_DIR" ]; then
@@ -146,7 +146,7 @@ if [ "$PURGE" -eq 1 ]; then
       printf "    Type 'yes' to delete, anything else to keep it: "
       read -r REPLY_RAW
       # Strip a trailing CR (some terminals/ptys send one) and surrounding
-      # space, then require the whole word — this deletes case files.
+      # space, then require the whole word, this deletes case files.
       REPLY_CLEAN="$(printf '%s' "$REPLY_RAW" | tr -d '\r' | tr '[:upper:]' '[:lower:]' | xargs 2>/dev/null || true)"
       [ "$REPLY_CLEAN" = "yes" ] && ANSWER="y"
     else

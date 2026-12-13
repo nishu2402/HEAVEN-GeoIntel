@@ -79,7 +79,7 @@ export default function WalletResultsDashboard({ data }: Props) {
       </div>
 
       {/* Sanctions screening. Shown for every lookup, including one whose chain
-          the tool cannot read a balance from — the answer is offline. */}
+          the tool cannot read a balance from, the answer is offline. */}
       {data.sanctions && (
         <div className="terminal-card p-4 space-y-2 border"
           style={{ borderColor: data.sanctions.listed ? "#ff4d6d70" : "var(--hv-glass-border)" }}>

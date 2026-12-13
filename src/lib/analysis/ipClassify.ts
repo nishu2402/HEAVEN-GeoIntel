@@ -1,7 +1,7 @@
 // ── Offline IP scope classification (IANA special-purpose registries) ────────
 // Deterministic, zero-API classification of an IP against the IANA IPv4/IPv6
 // Special-Purpose Address Registries (RFC 6890 and friends). This lets the IP
-// lookup answer "this is a private / loopback / CGNAT / documentation address —
+// lookup answer "this is a private / loopback / CGNAT / documentation address
 // not a routable public host" instead of firing geolocation APIs at an address
 // they can never resolve. Pure math + fixed RFC ranges → no false data.
 
@@ -94,7 +94,7 @@ const OUTSIDE_GLOBAL_UNICAST: IpClassification = {
 };
 
 // Addresses are represented as unit arrays (4 octets for IPv4, 8 hextets for
-// IPv6) so prefix matching stays within 32-bit-safe integer math — no BigInt,
+// IPv6) so prefix matching stays within 32-bit-safe integer math, no BigInt,
 // so the ES2017 target is happy.
 function parseV4(ip: string): number[] | null {
   const parts = ip.split(".");

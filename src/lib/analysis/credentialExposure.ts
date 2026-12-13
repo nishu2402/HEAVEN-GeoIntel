@@ -1,11 +1,11 @@
 // ── Credential exposure + password-reuse assessment ──────────────────────────
 //
 // Three independent kinds of evidence say a password leaked:
-//   • the breach union — how many breaches that named this identifier also
+//   • the breach union, how many breaches that named this identifier also
 //     exposed passwords (from the aggregate's per-breach password evidence);
-//   • ProxyNova COMB — actual (masked) email:password pairs for this address,
+//   • ProxyNova COMB, actual (masked) email:password pairs for this address,
 //     matched on the exact login (email only);
-//   • Hudson Rock infostealer logs — passwords a stealer captured off an infected
+//   • Hudson Rock infostealer logs, passwords a stealer captured off an infected
 //     machine, keyed on the exact identifier (email, phone, OR username), already
 //     masked at the source. This is the "different upstream, not COMB" that gives
 //     phone and username modes real credential evidence: it never substring-
@@ -16,7 +16,7 @@
 // verdict. Reuse is the claim a ten-year analyst most wants and the easiest to
 // overstate, so it is claimable ONLY when the visible distinct-password set is
 // small yet the identifier's password was exposed across MORE breaches than
-// that — i.e. the same few passwords span many breached sites. That verdict rests
+// that, i.e. the same few passwords span many breached sites. That verdict rests
 // on COMB's CLEARTEXT distinct count alone: Hudson Rock's passwords arrive masked,
 // and masking can collapse two distinct passwords into one shape, which would bias
 // a distinct-count-driven reuse call toward over-claiming. So stealer captures
@@ -27,19 +27,19 @@ import type { CombExposure, HudsonRockData } from "../types";
 export type ReuseLevel = "none" | "exposed" | "likely";
 
 export interface CredentialExposure {
-  /** Distinct leaked passwords actually seen (COMB) — a floor, never a guess. */
+  /** Distinct leaked passwords actually seen (COMB), a floor, never a guess. */
   distinctPasswords: number;
-  /** Total leaked pairs seen (COMB) — a floor. */
+  /** Total leaked pairs seen (COMB), a floor. */
   pairs: number;
   /** True when COMB truncated its page, so more may exist beyond it. */
   capped: boolean;
-  /** Masked password previews — never a usable secret. */
+  /** Masked password previews, never a usable secret. */
   samples: string[];
   /** Breaches in the union that exposed a password for this identifier. */
   passwordBreaches: number;
   /** Infostealer logs that captured at least one credential for this identifier. */
   stealerLogs: number;
-  /** Distinct passwords captured across those logs (masked at source) — a floor. */
+  /** Distinct passwords captured across those logs (masked at source), a floor. */
   stealerPasswords: number;
   /** True when any leaked-credential evidence exists at all. */
   exposed: boolean;
@@ -51,7 +51,7 @@ export interface CredentialExposure {
 export interface StealerCredentialSummary {
   /** Infostealer logs that captured at least one password for this identifier. */
   logs: number;
-  /** Distinct captured passwords across those logs (masked at source) — a floor. */
+  /** Distinct captured passwords across those logs (masked at source), a floor. */
   distinctPasswords: number;
 }
 
@@ -62,7 +62,7 @@ const NO_STEALER: StealerCredentialSummary = { logs: 0, distinctPasswords: 0 };
  * Distil Hudson Rock's stealer records into a credential summary. Counts only
  * logs that actually captured a password (an infection that surfaced no password
  * is device compromise, reported by the infostealer panel, not password exposure)
- * and the distinct set of those masked passwords — a floor, since masking can
+ * and the distinct set of those masked passwords, a floor, since masking can
  * collapse two real passwords that share a shape, and the record list is capped.
  */
 export function stealerCredentialSummary(
@@ -92,8 +92,8 @@ export function assessReuse(distinctPasswords: number, passwordBreaches: number)
 }
 
 /**
- * Fuse the three evidence kinds — COMB (may be absent), the union's
- * password-breach count, and infostealer captures (default: none) — into one
+ * Fuse the three evidence kinds, COMB (may be absent), the union's
+ * password-breach count, and infostealer captures (default: none), into one
  * view. Any of them flips `exposed`; the strong `reuse` verdict stays keyed on
  * COMB's cleartext distinct count alone (see the module note).
  */

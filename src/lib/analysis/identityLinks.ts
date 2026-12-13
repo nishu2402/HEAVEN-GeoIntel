@@ -11,10 +11,10 @@
 // So a link has to be PROVEN, and there are exactly two kinds of proof this tool
 // can obtain without a key:
 //
-//   self-link — one profile publicly points at the other (a Codeberg website
+//   self-link, one profile publicly points at the other (a Codeberg website
 //               field holding github.com/<their handle>, a bio linking their
 //               Mastodon). The subject asserted the connection themselves.
-//   avatar    — the same photograph is used on both, established by perceptual
+//   avatar, the same photograph is used on both, established by perceptual
 //               hash (see server/avatarHash.ts) and not by filename.
 //
 // Everything else is a candidate. Candidates are still shown, because they are

@@ -7,12 +7,12 @@ import { markAll } from "@/lib/server/sourceHealth";
 import { detectHashKind, buildHashFacts, hashPivots } from "@/lib/analysis/hash";
 import type { HashLookupResponse, SourceProvenance, HashFacts, HashKind } from "@/lib/types";
 
-// ── File-hash / IOC OSINT — free, no API key ─────────────────────────────────
+// ── File-hash / IOC OSINT, free, no API key ─────────────────────────────────
 // One fixed upstream, no SSRF surface:
 //   • CIRCL hashlookup → is this hash KNOWN software (NSRL and friends)?
 // A 404 is a valid negative ("not known-good"), not an outage; only a network
 // failure or 5xx makes the read null. The keyless source can only ever clear a
-// hash as benign — never convict it — so a miss is "unknown", and the malware
+// hash as benign, never convict it, so a miss is "unknown", and the malware
 // verdict engines are offered as pivots. No false-positive surface.
 
 const HASHLOOKUP = "https://hashlookup.circl.lu/lookup";

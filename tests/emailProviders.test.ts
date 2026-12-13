@@ -294,7 +294,7 @@ describe("XposedOrNot (free breach DB)", () => {
   });
 
   it("survives deeply nested / cyclic-looking trees without hanging", async () => {
-    // 30 levels — past the depth guard, so the deepest leaf is not collected.
+    // 30 levels, past the depth guard, so the deepest leaf is not collected.
     let node: Record<string, unknown> = { name: "data_TooDeep" };
     for (let i = 0; i < 30; i++) node = { children: [node] };
     stub([["api.xposedornot.com", resp(200, {
@@ -470,7 +470,7 @@ describe("ProxyNova COMB: masked credential exposure", () => {
   });
 
   it("degrades to breach-only evidence when COMB is rate-limited", async () => {
-    // A failed COMB (no data) must not read as clean — credential exposure then
+    // A failed COMB (no data) must not read as clean, credential exposure then
     // rests on the breach password count alone.
     stub([["api.proxynova.com", resp(429, {})]]);
     const json = (await (await lookup()).json()) as {
@@ -484,7 +484,7 @@ describe("ProxyNova COMB: masked credential exposure", () => {
   });
 
   it("counts Hudson Rock's exact-match infostealer captures as exposure", async () => {
-    // No COMB, no breaches — only a Cavalier search-by-email infection with
+    // No COMB, no breaches, only a Cavalier search-by-email infection with
     // masked captured passwords. It's an exact-identifier match, so it enriches
     // the exposure view where COMB (email-substring) has nothing.
     stub([["cavalier.hudsonrock.com", resp(200, {

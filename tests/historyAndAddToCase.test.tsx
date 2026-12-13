@@ -112,7 +112,7 @@ describe("<AddToCase> edge paths", () => {
     render(<AddToCase entities={[{ kind: "ip", value: "8.8.8.8" }]} />);
     fireEvent.click(screen.getByRole("button", { name: /add to case/i }));
     await screen.findByRole("menuitem", { name: /alpha/i });
-    // close via the invisible click-catcher, then reopen — the list is cached
+    // close via the invisible click-catcher, then reopen, the list is cached
     fireEvent.click(document.querySelector('button[aria-hidden="true"]')!);
     fireEvent.click(screen.getByRole("button", { name: /add to case/i }));
     await screen.findByRole("menuitem", { name: /alpha/i });
@@ -176,7 +176,7 @@ describe("<AddToCase> edge paths", () => {
     });
     render(<AddToCase entities={[{ kind: "ip", value: "8.8.8.8" }]} />);
     fireEvent.click(screen.getByRole("button", { name: /add to case/i }));
-    // cases is still null (GET pending) — create anyway
+    // cases is still null (GET pending), create anyway
     const input = await screen.findByLabelText(/new case name/i);
     fireEvent.change(input, { target: { value: "Fresh" } });
     fireEvent.click(screen.getByRole("button", { name: /create case and pin/i }));

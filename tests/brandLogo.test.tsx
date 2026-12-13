@@ -138,7 +138,7 @@ describe("<LogoLockup>", () => {
     const wordmark = container.querySelector(".hidden")!;
     expect(wordmark.textContent).toBe("HEAVEN-GeoIntel");
     expect(wordmark.className).toContain("md:inline");
-    // The mark itself must survive — it is the whole point of a compact lockup.
+    // The mark itself must survive, it is the whole point of a compact lockup.
     expect(container.querySelector("svg")!.getAttribute("class")).toContain("shrink-0");
   });
 });

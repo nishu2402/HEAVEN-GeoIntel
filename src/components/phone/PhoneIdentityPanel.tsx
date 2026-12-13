@@ -54,7 +54,7 @@ export default function PhoneIdentityPanel({ data, onUsernameSweep, onEmailLooku
     employment.length > 0 || ipqsEmails.length > 0;
 
   if (!hasAnyIdentity) {
-    // No identity data was resolved — present an action center instead of an
+    // No identity data was resolved, present an action center instead of an
     // empty wall.  Each link is a free, no-login lookup that genuinely accepts
     // the phone number in the URL and returns owner information.
     return (
@@ -187,7 +187,7 @@ export default function PhoneIdentityPanel({ data, onUsernameSweep, onEmailLooku
         </div>
       )}
 
-      {/* Linked emails — merge FullContact + IPQS associated emails, dedup */}
+      {/* Linked emails, merge FullContact + IPQS associated emails, dedup */}
       {(otherEmails.length > 0 || ipqsEmails.length > 0) && (
         <div className="border-t border-[#00ff41]/10 pt-3">
           <div className="text-[12px] uppercase tracking-widest text-[#00ff41]/54 mb-1.5 flex items-center gap-1">

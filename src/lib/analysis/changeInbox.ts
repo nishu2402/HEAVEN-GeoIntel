@@ -2,7 +2,7 @@
 //
 // Monitoring stopped at a manual re-run: the snapshot history knew a breach
 // count had grown, and nothing ever told anybody. The roadmap parked alerting
-// because delivery needs a key — but delivery is the optional half. An inbox
+// because delivery needs a key, but delivery is the optional half. An inbox
 // inside the tool needs no key at all, and it is what an analyst with twelve
 // open cases actually wants: one list, newest first, of every fact that moved
 // since they last marked it read.
@@ -52,7 +52,7 @@ function snapshotsByIdentifier(snapshots: CaseSnapshot[]): Map<string, CaseSnaps
  * Every fact that moved across every case, newest first.
  *
  * A baseline (one snapshot, nothing to compare) is counted but never reported
- * as a change — "first observation" and "no change" are different statements,
+ * as a change, "first observation" and "no change" are different statements,
  * and the panel says which.
  */
 export function buildInbox(cases: InvestigationCase[]): Inbox {

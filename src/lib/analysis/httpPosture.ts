@@ -230,7 +230,7 @@ export function findDisclosures(headers: HeaderMap): { header: string; value: st
  * cookie's own Expires attribute contains a comma ("Expires=Wed, 09 Jun 2027").
  * Splitting on every comma therefore shreds a perfectly normal cookie into
  * fragments and reports each as flagless. Splitting only where a comma is
- * followed by `token=` — the start of a new cookie pair — keeps Expires intact.
+ * followed by `token=`, the start of a new cookie pair, keeps Expires intact.
  */
 export function analyzeCookies(setCookie: string | null): CookieFinding[] {
   if (!setCookie) return [];
@@ -318,7 +318,7 @@ export function fingerprintTech(headers: HeaderMap, bodyPrefix: string): TechFin
   const found = new Map<string, TechFingerprint>();
   const add = (t: TechFingerprint) => {
     // First evidence wins, except that a later hit carrying a version upgrades
-    // an earlier versionless one — the version is the part a pentester acts on.
+    // an earlier versionless one, the version is the part a pentester acts on.
     const prev = found.get(t.name);
     if (!prev || (!prev.version && t.version)) found.set(t.name, t);
   };

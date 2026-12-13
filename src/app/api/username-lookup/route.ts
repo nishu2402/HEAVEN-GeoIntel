@@ -25,10 +25,10 @@ import { mapLimit, hostKey } from "@/lib/server/concurrency";
 import { fanoutConcurrency } from "@/lib/server/config";
 import type { UsernameLookupResponse, UsernameHit, UsernameHitStatus, SocialProfile } from "@/lib/types";
 
-// ── Rich profile providers — keyless public JSON APIs ────────────────────────
+// ── Rich profile providers, keyless public JSON APIs ────────────────────────
 // Five sites expose a structured, no-key endpoint, so we upgrade them from a
 // bare found/notfound probe to a real profile card (name / karma / repos / join
-// date). All parsing is done by pure normalisers in analysis/usernameProfiles —
+// date). All parsing is done by pure normalisers in analysis/usernameProfiles
 // here we only fetch. A non-2xx / blocked / malformed response yields `null`
 // (no profile), never a false claim.
 
@@ -77,7 +77,7 @@ async function fetchBluesky(username: string): Promise<SocialProfile | null> {
 }
 
 async function fetchMastodon(username: string): Promise<SocialProfile | null> {
-  // mastodon.social only — see normalizeMastodon on why one instance is the
+  // mastodon.social only, see normalizeMastodon on why one instance is the
   // honest scope for a fediverse handle.
   const r = await fetchJson<unknown>(
     `https://mastodon.social/api/v1/accounts/lookup?acct=${encodeURIComponent(username)}`,
@@ -110,7 +110,7 @@ async function fetchLichess(username: string): Promise<SocialProfile | null> {
   return r.ok ? normalizeLichess(r.data) : null;
 }
 
-// ── Username OSINT — free, no API key ────────────────────────────────────────
+// ── Username OSINT, free, no API key ────────────────────────────────────────
 // Checks a username against the sweep catalog in parallel (server-side, so no
 // CORS), alongside 9 rich API providers. Classifies each as found / notfound /
 // unknown using either HTTP status or a "user not found" body marker.
@@ -127,9 +127,9 @@ async function checkSite(
   const profile = (site.profile ?? site.url).replace("{u}", username);
   const base: UsernameHit = { site: site.name, category: site.category, url: profile, status: "unknown" };
 
-  // "manual" sites can't be verified by a server-side probe — either a JS SPA /
+  // "manual" sites can't be verified by a server-side probe, either a JS SPA /
   // bot-wall that returns HTTP 200 for everyone, or an anti-bot challenge that
-  // 403s our keyless fetch. Don't fetch — never claim found/notfound, just hand
+  // 403s our keyless fetch. Don't fetch, never claim found/notfound, just hand
   // the analyst a link. Also skips those dead requests. See usernameSites.ts.
   if (site.check === "manual") {
     return { ...base, status: "manual" };
@@ -217,10 +217,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     () => true
   );
 
-  // Breach exposure for the handle itself — keyless, and it starts alongside the
+  // Breach exposure for the handle itself, keyless, and it starts alongside the
   // sweep rather than after it so it costs no extra wall time.
   const leakJob = timedValue("leakCheck", fetchLeakCheck(username, "username"), (r) => r.ok);
-  // Infostealer exposure for the handle — Cavalier's search-by-username accepts
+  // Infostealer exposure for the handle, Cavalier's search-by-username accepts
   // a bare handle, so a username can be tied to malware infections keylessly.
   const hrJob = timedValue("hudsonRock", hudsonRockFor(username, "identifier"), (r) => r.ok);
 
@@ -285,10 +285,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   // Catalog-enriched union for the handle. Username has one keyless breach index
   // (LeakCheck), but the offline HIBP catalog still fills its bare breach names
-  // with data classes and record counts — the same unified view as the other
+  // with data classes and record counts, the same unified view as the other
   // modes, just narrower until more username breach sources are wired.
   // COMB is email-only, so a handle's credential evidence comes from the breach
-  // password count plus Hudson Rock's infostealer captures — Cavalier's
+  // password count plus Hudson Rock's infostealer captures, Cavalier's
   // search-by-username matches the handle exactly, so those masked passwords are
   // real exposure evidence for this identifier, not a fuzzy hit.
   const breachAggregate = aggregateBreaches({ leakCheck: leak.value }, breachCatalog());
@@ -315,7 +315,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     avatars.provenance,
   ]);
 
-  // `checked` counts only sites we could actually auto-verify — manual sites are
+  // `checked` counts only sites we could actually auto-verify, manual sites are
   // excluded from the denominator so the presence percentage isn't diluted by
   // sites we never claimed to check. They're reported separately as `manual`.
   const manual = hits.filter((h) => h.status === "manual").length;

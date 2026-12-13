@@ -1,5 +1,5 @@
 // Free, no-API-key intelligence derived from a phone number's structure.
-// These functions never call an external API — they only inspect the digits
+// These functions never call an external API, they only inspect the digits
 // and known regional ranges. Everything here works offline.
 
 import type { PhoneAnalysis } from "./phoneAnalysis";
@@ -8,7 +8,7 @@ import type { PhoneAnalysis } from "./phoneAnalysis";
 // Numbers in these blocks are almost always allocated to VOIP / cloud
 // providers, so we can flag them without an API.
 const VOIP_HINTS: { match: (digits: string) => boolean; provider: string }[] = [
-  // US Google Voice — typically ported, but common prefixes that ARE GV blocks
+  // US Google Voice, typically ported, but common prefixes that ARE GV blocks
   { match: (d) => /^1(669|820|934|878|332|689|351|947|614|762)/.test(d), provider: "Likely VOIP / cloud-allocated US block" },
   // US toll-free
   { match: (d) => /^1(800|833|844|855|866|877|888)/.test(d), provider: "US toll-free" },
@@ -62,7 +62,7 @@ export function deriveOfflineReputation(analysis: PhoneAnalysis): OfflineReputat
 
   // India carrier group hint. `subscriberNumber` is now the national
   // significant number, so the trunk "0" this used to strip by hand is already
-  // gone — see the derivation in phoneAnalysis.
+  // gone, see the derivation in phoneAnalysis.
   if (analysis.country === "IN" && analysis.subscriberNumber) {
     const group = INDIA_MOBILE_GROUPS.find((g) => g.prefix.test(analysis.subscriberNumber));
     if (group) {
@@ -80,7 +80,7 @@ export function deriveOfflineReputation(analysis: PhoneAnalysis): OfflineReputat
     }
   }
 
-  // Confidence — based on what offline analysis can confirm
+  // Confidence, based on what offline analysis can confirm
   let confidence: OfflineReputation["confidence"] = "medium";
   if (analysis.isValid && (analysis.npaInfo || analysis.country)) confidence = "high";
   if (!analysis.isValid || !analysis.country) confidence = "low";

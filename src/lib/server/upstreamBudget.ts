@@ -9,7 +9,7 @@
 // giving server errors". The failure escalates on its own:
 //
 //   1. A run of IP lookups crosses 45/min. ip-api starts answering 429.
-//   2. Every IP lookup now fails — the route treated the geo source as
+//   2. Every IP lookup now fails, the route treated the geo source as
 //      mandatory, so Shodan and GreyNoise answering changed nothing.
 //   3. The analyst does what anyone does with a failing button: presses it
 //      again. ip-api's documented response to sustained over-limit traffic is
@@ -38,9 +38,9 @@ interface Budget {
 const budgets = new Map<string, Budget>();
 
 /**
- * How close to the limit we stop. The provider's count and ours drift — a
+ * How close to the limit we stop. The provider's count and ours drift, a
  * retry, another process, or a second browser all spend from the same per-IP
- * pool — so the last couple of requests are left unspent rather than gambled.
+ * pool, so the last couple of requests are left unspent rather than gambled.
  */
 const RESERVE = 2;
 
@@ -77,7 +77,7 @@ export function retryAfter(provider: string, now: number = Date.now()): number |
  * Record what a provider reported about its own quota.
  *
  * `remaining` and `ttlSeconds` come straight off the response headers, so both
- * are strings of unknown quality — a provider that changes its header format,
+ * are strings of unknown quality, a provider that changes its header format,
  * or a proxy that strips it, must not be able to corrupt the budget. Anything
  * unparseable is ignored, which returns us to the previous behaviour (call it
  * and see) rather than to a wrong answer.
@@ -136,9 +136,9 @@ const EPOCH_THRESHOLD = 1_000_000_000;
 /**
  * Never hold a source down for longer than this, whatever its headers claim.
  *
- * The two conventions are indistinguishable without a heuristic — ip-api's
+ * The two conventions are indistinguishable without a heuristic, ip-api's
  * `X-Ttl` counts seconds down, GreyNoise's `x-ratelimit-reset` is an epoch
- * timestamp — and reading one as the other is how a live source got parked for
+ * timestamp, and reading one as the other is how a live source got parked for
  * 56 years in testing. The heuristic above handles the normal cases; this is
  * the backstop, because the cost of being wrong is asymmetric. Retrying an
  * hour early costs one 429 that is already handled; retrying a week late means
@@ -172,7 +172,7 @@ const QUOTA_HEADERS = [
 const DEFAULT_BACKOFF_SECONDS = 60;
 
 /**
- * `fetchJson` that respects — and learns — the provider's rate limit.
+ * `fetchJson` that respects, and learns, the provider's rate limit.
  *
  * A source that has already told us it is out of budget is not called at all;
  * the caller gets a synthetic 429 result that reads like any other failure, so

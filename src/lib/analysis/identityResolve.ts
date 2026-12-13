@@ -76,7 +76,7 @@ type Signal = { value: string; source: string };
  * Comparison key for a claimed value.
  *
  * Punctuation is dropped, along with case and spacing. Measured on `bagder`:
- * GitHub says "Daniel Stenberg" and Mastodon says "daniel:// stenberg://" —
+ * GitHub says "Daniel Stenberg" and Mastodon says "daniel:// stenberg://"
  * the same name in the owner's own styling. Treating those as two values made
  * the pair read as a contradiction and cost the identity 15 points of
  * confidence, on evidence that actually pointed the other way.
@@ -101,7 +101,7 @@ function pickBest(items: Signal[]): ResolvedField | null {
     else groups.set(key, { value: it.value.trim(), sources: new Set([it.source.toLowerCase()]) });
   }
   // Map preserves insertion order, so a strict `>` keeps the FIRST value that
-  // reaches the maximum agreement — ties break by first appearance for free.
+  // reaches the maximum agreement, ties break by first appearance for free.
   let best: { value: string; sources: Set<string> } | null = null;
   for (const g of groups.values()) {
     if (!best || g.sources.size > best.sources.size) best = g;
@@ -160,7 +160,7 @@ export function resolveIdentity(id: IdentitySignals, proofs: LinkProof[] = []): 
   ];
   const clusters = linkedClusters(platforms, proofs);
 
-  // The subject cluster: the largest proven group, or — when nothing is proven —
+  // The subject cluster: the largest proven group, or, when nothing is proven
   // the single platform behind the most-agreed name.
   const largest = clusters[0] ?? [];
   let subject: string[];

@@ -1,4 +1,4 @@
-// Shared lookup-mode registry — single source of truth for the tab switcher,
+// Shared lookup-mode registry, single source of truth for the tab switcher,
 // command palette, and auto-detection.
 
 import { detectChain } from "../analysis/wallet";

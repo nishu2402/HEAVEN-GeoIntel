@@ -28,7 +28,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 describe("<BootSequence>", () => {
   it("renders every boot line, styling the ready line and the spacer distinctly", () => {
     const { container } = render(<BootSequence onDone={() => {}} />);
-    // Asserted against the version module, not a literal — a release bump must
+    // Asserted against the version module, not a literal, a release bump must
     // not have to remember this file.
     expect(screen.getByText(new RegExp(`HEAVEN-GeoIntel v${APP_VERSION}`))).toBeTruthy();
     expect(screen.getByText(/SYSTEM READY/).className).toMatch(/glow-green/);

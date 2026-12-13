@@ -9,14 +9,14 @@ import { useUpdateCheck } from "@/lib/update/updateStore";
  * "New version available", the way a professional tool shows it.
  *
  * This is the header control. It reads the shared update check (see
- * `updateStore`) — the very same result the top-of-page banner reads, so the two
- * can never disagree — and, if a newer release exists, lights an amber dot on the
+ * `updateStore`), the very same result the top-of-page banner reads, so the two
+ * can never disagree, and, if a newer release exists, lights an amber dot on the
  * button. Opening it shows the installed and latest versions with a link to the
  * release, and a "Check for updates" button that forces a fresh check.
  *
  * The store caches the last answer in localStorage for six hours and caps the
  * app at one GitHub call an hour regardless, so the badge is present the instant
- * the page loads. The component only ever reflects what the endpoint returned —
+ * the page loads. The component only ever reflects what the endpoint returned
  * it shows an update only when one genuinely exists.
  */
 

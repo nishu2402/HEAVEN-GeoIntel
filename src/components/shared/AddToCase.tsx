@@ -30,7 +30,7 @@ interface Props {
   edges?: EdgeInput[];
   /**
    * Comparable fingerprint of this lookup. Posting it returns what moved since
-   * the last time the same identifier was pinned to the same case — the
+   * the last time the same identifier was pinned to the same case, the
    * "re-run and show me what changed" loop.
    */
   snapshot?: { kind: EntityKind; value: string; facts: Facts; fromCache?: boolean };
@@ -102,7 +102,7 @@ export default function AddToCase({ entities, edges, snapshot, evidence }: Props
     setTimeout(() => { setAdded(null); setDiff(null); }, 6000);
   }
 
-  // Sequential awaits — the case store is a single JSON file; parallel writes race.
+  // Sequential awaits, the case store is a single JSON file; parallel writes race.
   async function pinAll(id: string) {
     for (const e of toPin) await post({ action: "addEntity", id, kind: e.kind, value: e.value });
 
@@ -169,7 +169,7 @@ export default function AddToCase({ entities, edges, snapshot, evidence }: Props
         onClick={toggle}
         aria-haspopup="menu"
         aria-expanded={open}
-        // This button sits between result panels, on the page background — so it
+        // This button sits between result panels, on the page background, so it
         // uses the --hv-*-page tokens. With --hv-ink-dim / --hv-glass-border it
         // measured 1.9:1 text and 1.0:1 border on the light theme's paper, i.e.
         // an invisible control on a fully-rendered result.

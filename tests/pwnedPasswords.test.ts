@@ -6,7 +6,7 @@ import {
 
 afterEach(() => vi.unstubAllGlobals());
 
-// SHA-1("password") — the canonical Pwned Passwords example.
+// SHA-1("password"), the canonical Pwned Passwords example.
 const PW_SHA1 = "5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8";
 const PW_PREFIX = "5BAA6";
 const PW_SUFFIX = "1E4C9B93F3F0682250B6CF8331B7EE68FD8";

@@ -15,7 +15,7 @@ import {
 } from "@/lib/ai/analyst";
 
 /**
- * AI ANALYST — the optional, opt-in language-model narration (Phase 3).
+ * AI ANALYST, the optional, opt-in language-model narration (Phase 3).
  *
  * Everything it needs is done in this panel. On open it asks the server what can
  * actually run here (/api/ai-analyst): whether a local Ollama server is up and

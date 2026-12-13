@@ -1,5 +1,5 @@
 // ── Session link graph persistence (client, localStorage) ────────────────────
-// The Session Link Graph is built up as you run lookups — each result seeds it
+// The Session Link Graph is built up as you run lookups, each result seeds it
 // with the identifiers it derived. Persisting it here means a page reload (or
 // returning later in the same browser) keeps the web of identifiers you've
 // gathered instead of resetting to a blank canvas. Purely client-side and
@@ -40,7 +40,7 @@ export function saveSessionGraph(entities: GraphEntity[]): void {
     const clean = entities.filter(isEntity).slice(0, MAX).map((e) => ({ kind: e.kind, value: e.value }));
     localStorage.setItem(KEY, JSON.stringify(clean));
   } catch {
-    /* private mode / quota — persistence is best-effort */
+    /* private mode / quota, persistence is best-effort */
   }
 }
 

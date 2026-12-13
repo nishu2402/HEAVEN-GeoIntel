@@ -12,7 +12,7 @@
 //
 // These tests derive each number from the real source and require every document
 // that states it to quote the live value. When the catalog or the snapshot is
-// next refreshed, the matching prose must be updated in the same change — which
+// next refreshed, the matching prose must be updated in the same change, which
 // is exactly what this is here to force.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

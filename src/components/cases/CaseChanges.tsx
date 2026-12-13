@@ -17,7 +17,7 @@ const KIND_COLOR: Record<EntityKind, string> = {
 const fmt = (at: number) => new Date(at).toLocaleString();
 
 /**
- * "What changed since last time" — the read-out of the case's snapshot history.
+ * "What changed since last time", the read-out of the case's snapshot history.
  *
  * Each identifier's snapshots are compared consecutively, so a breach count
  * that grew, a subdomain that appeared, or a port that opened shows up as a

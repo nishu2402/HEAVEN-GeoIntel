@@ -75,7 +75,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (denied) return denied;
 
   // The locker stores an artifact of up to MAX_EVIDENCE_BYTES, so this route
-  // reads past the default ceiling — see bodyLimits.ts.
+  // reads past the default ceiling, see bodyLimits.ts.
   const parsed = await parseBody(req, evidenceBody, LARGE_MAX_BODY_BYTES);
   if (!parsed.ok) return NextResponse.json(parsed.problem, { status: parsed.status ?? 400, headers: rl.headers });
   const body = parsed.data;

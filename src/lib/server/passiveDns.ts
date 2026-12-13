@@ -81,7 +81,7 @@ function isoDay(ms: number | undefined): string | null {
 /**
  * The anonymous tier sometimes answers with DEGRADED rows: every
  * `firstSeenTimestamp` and `lastSeenTimestamp` zeroed, and every `rrtype`
- * flattened to "a" — including rows whose answer is plainly an IPv6 address or
+ * flattened to "a", including rows whose answer is plainly an IPv6 address or
  * a hostname. Measured on wordpress.org: `limit=50` and `limit=100` returned
  * full rows, while `limit=25` and `limit=200` came back flattened, from the
  * same client seconds apart. It is a property of the response, not of the
@@ -104,7 +104,7 @@ function typeFromAnswer(answer: string): string | null {
 
 /**
  * Passive-DNS history for a domain or an IP. Returns null when the source did
- * not answer — never an empty result, which would read as "this name has no
+ * not answer, never an empty result, which would read as "this name has no
  * history".
  */
 export async function fetchPassiveDns(
@@ -154,7 +154,7 @@ export async function fetchPassiveDns(
           : ((r.rrtype ?? "").toUpperCase() || "UNKNOWN"),
         answer: r.answer,
         // The explicit first/last-seen fields when the source sends them,
-        // otherwise its own row create/update stamps — which, measured against a
+        // otherwise its own row create/update stamps, which, measured against a
         // full response for the same pairs, matched the explicit values exactly.
         firstSeen: isoDay(r.firstSeenTimestamp) ?? isoDay(r.createdTimestamp),
         lastSeen: isoDay(r.lastSeenTimestamp) ?? isoDay(r.lastUpdatedTimestamp),

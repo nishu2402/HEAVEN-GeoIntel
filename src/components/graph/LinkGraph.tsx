@@ -14,7 +14,7 @@ export interface GraphEntity { kind: EntityKind; value: string; }
 export interface GraphLink {
   from: GraphEntity;
   to: GraphEntity;
-  /** Shown on hover — which source produced the link. */
+  /** Shown on hover, which source produced the link. */
   reason: string;
 }
 
@@ -24,7 +24,7 @@ interface Props {
    * Derived relationships to draw BETWEEN nodes. Without these the graph is a
    * plain star (every identifier spoked off the case), which shows membership
    * but not derivation. With them it shows what was actually inferred from
-   * what — links whose ends are both present are drawn; the rest are ignored.
+   * what, links whose ends are both present are drawn; the rest are ignored.
    */
   links?: GraphLink[];
   title?: string;
@@ -109,7 +109,7 @@ export default function LinkGraph({ entities, links, title = "INVESTIGATION GRAP
     return out;
   }, [links, entities]);
 
-  // ── edit helpers (all go through onChange — controlled) ────────────────────
+  // ── edit helpers (all go through onChange, controlled) ────────────────────
   const isDup = (cand: GraphEntity, skip = -1) =>
     entities.some((x, i) => i !== skip && x.kind === cand.kind && x.value.toLowerCase() === cand.value.trim().toLowerCase());
 
@@ -255,7 +255,7 @@ export default function LinkGraph({ entities, links, title = "INVESTIGATION GRAP
             </radialGradient>
           </defs>
 
-          {/* membership spokes — every identifier belongs to this case */}
+          {/* membership spokes, every identifier belongs to this case */}
           {nodes.map((n, i) => (
             <line key={`e-${i}`} x1={cx} y1={cy} x2={n.x} y2={n.y}
               stroke={n.color} strokeWidth={hover === i || selected === i ? 2.5 : 1.2}
@@ -266,7 +266,7 @@ export default function LinkGraph({ entities, links, title = "INVESTIGATION GRAP
               } />
           ))}
 
-          {/* derived links — what the tool actually inferred from what */}
+          {/* derived links, what the tool actually inferred from what */}
           {derived.map((d, i) => {
             const a = nodes[d.a], b = nodes[d.b];
             const lit = hover === d.a || hover === d.b || selected === d.a || selected === d.b;

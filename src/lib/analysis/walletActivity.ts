@@ -7,7 +7,7 @@
 //
 // The honesty constraint here is the SAMPLE. mempool.space returns the most
 // recent page of transactions, not the whole history, so "first seen" cannot be
-// derived from it — only "oldest in this page". Every field below says which it
+// derived from it, only "oldest in this page". Every field below says which it
 // is, and `capped` marks when the wallet has more history than we looked at.
 // Calling a sampled minimum "first activity" would be a fabricated fact.
 

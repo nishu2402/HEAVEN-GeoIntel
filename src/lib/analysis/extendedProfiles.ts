@@ -1,4 +1,4 @@
-// ── Extended username breadth (WhatsMyName overlay) — pure link building ──────
+// ── Extended username breadth (WhatsMyName overlay), pure link building ──────
 //
 // Turns a handle into grouped "open to verify" launch links for the sites that
 // NOTHING can check automatically: entries WhatsMyName itself marks invalid, and

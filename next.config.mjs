@@ -11,7 +11,7 @@ const IMG_ALLOWED = [
   "https://pbs.twimg.com",
   "https://lh3.googleusercontent.com",
   "https://avatars.githubusercontent.com",
-  // GitLab avatars (username-lookup rich profiles) — Gravatar-backed or self-hosted
+  // GitLab avatars (username-lookup rich profiles), Gravatar-backed or self-hosted
   "https://gitlab.com",
   "https://assets.gitlab-static.net",
   // FullContact serves avatars from its CDN
@@ -29,16 +29,16 @@ const IMG_ALLOWED = [
 ].join(" ");
 
 // CSP has to adapt to how the app is actually served. This tool runs over plain
-// HTTP by default — on localhost AND on a LAN IP (phone access via scripts/
+// HTTP by default, on localhost AND on a LAN IP (phone access via scripts/
 // start.sh). Two directives that are normally "good hardening" actively BREAK
 // that setup, each leaving the page stuck on its `[ LOADING… ]` fallback:
 //
-//  1. `connect-src 'self'` — in DEV, turbopack/Fast Refresh opens an HMR
+//  1. `connect-src 'self'`, in DEV, turbopack/Fast Refresh opens an HMR
 //     WebSocket. Safari (unlike Chrome) does NOT treat same-origin `ws://` as
 //     covered by 'self', so it blocks the socket and the client never hydrates.
 //     → In dev we widen connect-src to allow ws:/wss:.
 //
-//  2. `upgrade-insecure-requests` — only meaningful when the page is served over
+//  2. `upgrade-insecure-requests`, only meaningful when the page is served over
 //     HTTPS. Over plain HTTP it rewrites EVERY same-origin asset from http:// to
 //     https://; with no TLS server those requests fail and the JS chunks never
 //     load. localhost gets a browser carve-out so it limps along, but a LAN IP
@@ -58,7 +58,7 @@ const cspDirectives = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   `img-src 'self' ${IMG_ALLOWED}`,
-  // Browser only calls our own origin — every third-party fetch is proxied
+  // Browser only calls our own origin, every third-party fetch is proxied
   // through /api/* on the server. 'self' is sufficient in production; dev also
   // needs the HMR websocket (ws:/wss:), which Safari won't allow via 'self'.
   isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
@@ -75,7 +75,7 @@ if (httpsDeploy) {
 const CSP = cspDirectives.join("; ");
 
 // `output: "standalone"` emits a self-contained .next/standalone/server.js with
-// only the modules the app actually reaches — a release artifact someone can
+// only the modules the app actually reaches, a release artifact someone can
 // download and run with plain `node`, no npm install. It is OFF by default and
 // gated behind an env var rather than switched on globally, because the
 // Dockerfile deliberately copies a normal build (see its header comment) and the
@@ -97,20 +97,20 @@ const nextConfig = {
   ...(standalone ? { output: "standalone" } : {}),
   // Next 16's `next dev` blocks cross-origin requests to dev internals (HMR,
   // /_next/*). This ONLY affects DEV mode AND only when the browser's Origin
-  // differs from the host you loaded — i.e. it never bites when you open the
+  // differs from the host you loaded, i.e. it never bites when you open the
   // exact dev URL directly. Next's matcher matches DNS subdomains, NOT raw IP
-  // octets, so "192.168.*" can't match "192.168.0.5" — wildcards on IPs are
+  // octets, so "192.168.*" can't match "192.168.0.5", wildcards on IPs are
   // useless. For LAN access we run PRODUCTION mode (scripts/start.sh), which has
   // no such block. This list just smooths over loopback hostnames in dev.
   allowedDevOrigins: ["localhost", "127.0.0.1", "*.local"],
   images: {
     // The app renders plain <img> tags (never next/image), so disable the
-    // built-in Image Optimizer entirely — removes the /_next/image endpoint
+    // built-in Image Optimizer entirely, removes the /_next/image endpoint
     // and its DoS / unbounded-cache attack surface (defense in depth).
     unoptimized: true,
     remotePatterns: [],
   },
-  // Disable the "X-Powered-By: Next.js" banner — small fingerprint reduction.
+  // Disable the "X-Powered-By: Next.js" banner, small fingerprint reduction.
   poweredByHeader: false,
   // Don't ship source maps to the browser in production (smaller + less leak).
   productionBrowserSourceMaps: false,
@@ -136,12 +136,12 @@ const nextConfig = {
             : []),
         ],
       },
-      // Lookup, case and AI routes — never indexed, never cached, never
+      // Lookup, case and AI routes, never indexed, never cached, never
       // embeddable. We intentionally do NOT send an Access-Control-Allow-Origin
       // header here: omitting it means browsers enforce same-origin by default
       // and block cross-site reads. ("same-origin" is NOT a valid ACAO value, so
       // sending it would be a no-op at best and a malformed duplicate header
-      // when a route also sets its own — e.g. the public /api/docs spec.)
+      // when a route also sets its own, e.g. the public /api/docs spec.)
       //
       // One list, not one hand-copied block per route: the copies covered the
       // first seven routes and silently missed wallet, hash, pwned-password and

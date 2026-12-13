@@ -6,7 +6,7 @@
 //
 // Link rot cannot be detected without sending a request, so nothing in the
 // repo can catch it. An audit of v2.1.0 found seven pivot targets that had
-// quietly died — www.peekyou.com stopped resolving in DNS entirely,
+// quietly died, www.peekyou.com stopped resolving in DNS entirely,
 // hashkiller.io was returning a Cloudflare 522, and NumLookup, BeenVerified,
 // Spokeo, IPQS and EmailRep had all moved or retired the per-identifier path
 // the tool was building. The test suite saw none of it: to a type checker and
@@ -25,7 +25,7 @@
 //     are in fact `free`.
 //   • ZabaSearch answered a scripted request perfectly well, and a browser
 //     showed it inventing an owner ("Kincannon Lindsay Sales", age 44) for
-//     415-555-2671 — a number Radaris correctly reports as having no record.
+//     415-555-2671, a number Radaris correctly reports as having no record.
 //     A 200 here says a page was served, never that the page is truthful.
 // Open the URL in a browser before changing an access tier. This script tells
 // you WHERE to look; it does not tell you what you will find.
@@ -43,7 +43,7 @@
 //             moment...", "Confirm you're human"). Expected on a `captcha`-tier
 //             link; on one tagged `free`, the tier is wrong.
 //   BLOCKED   a hard refusal with no challenge offered ("Sorry, you have been
-//             blocked" — Cloudflare's 1020 shape). A real browser is turned away
+//             blocked", Cloudflare's 1020 shape). A real browser is turned away
 //             too, so this is NOT the same as WALLED and the link belongs in the
 //             `blocked` tier. Verified in a browser against TruePeopleSearch,
 //             FastPeopleSearch, USPhoneBook and PeekYou, all of which refused a
@@ -57,7 +57,7 @@
 // A 404 is not automatically DEAD: several of these sites answer "no records for
 // that identifier" with a 404 (800notes does), and a username site 404s for any
 // handle that simply has no account there. So a uniform 404 is reported as
-// NO-RECORD — ambiguous, needing a human to check one handle that does exist —
+// NO-RECORD, ambiguous, needing a human to check one handle that does exist
 // rather than DEAD. The first run of this script called about.me, Dribbble and
 // Wattpad dead on that evidence; all three turned out to have correct URLs and
 // simply no account for the probe handles. Reporting those as broken would have
@@ -75,19 +75,19 @@ const RETRY_DELAY_MS = 1500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Severity rank, lower is worse. Sorts the report and, on a retry, decides which
-// of two verdicts to keep (the kinder one — a link that recovers was not broken).
+// of two verdicts to keep (the kinder one, a link that recovers was not broken).
 const SEVERITY = { DEAD: 0, DOWN: 1, UNREACHABLE: 2, "NO-RECORD": 3, BLOCKED: 4, WALLED: 5, RATELIMIT: 6, OK: 7 };
 
 // Verdicts that are commonly transient rather than real rot: a DNS lookup
 // throttled under load (this run makes ~1600 of them), a datacenter 5xx, a
 // momentary reset or rate-limit. Every one of these gets a second, confirming
-// probe before the report believes it — the single biggest source of false
+// probe before the report believes it, the single biggest source of false
 // DEAD/DOWN issues is a CI datacenter IP being throttled on the first look, and
 // a genuinely dead host stays dead on the retry.
 const RETRY_STATES = new Set(["DEAD", "DOWN", "UNREACHABLE", "RATELIMIT"]);
 
 // Substituted into every URL template. Two identifiers per kind: one that the
-// site is very likely to hold a record for, one arbitrary — a template is only
+// site is very likely to hold a record for, one arbitrary, a template is only
 // reported DEAD when neither resolves.
 const SUBSTITUTIONS = {
   "${enc}": ["%2B18002662278", "%2B14155552671"],
@@ -100,7 +100,7 @@ const SUBSTITUTIONS = {
   // Two username placeholders exist in the tree: usernameSites.ts uses {u},
   // extendedUsernameSites.ts uses {account} (filled at runtime with the
   // URL-encoded handle). Both must be substituted, or the ~700 extended-site
-  // templates get probed with a literal "{account}" in the host/path — which
+  // templates get probed with a literal "{account}" in the host/path, which
   // NXDOMAINs or 404s wholesale and floods the report with false DEAD/NO-RECORD.
   "{u}": ["torvalds", "jack"],
   "{account}": ["torvalds", "jack"],
@@ -113,7 +113,7 @@ function urlsIn(source) {
   const found = new Set();
   for (const m of source.matchAll(/https?:\/\/[^\s`"'<>)]+/g)) {
     const url = m[0].replace(/[.,;]+$/, "");
-    // Skip badge/CI/doc URLs — they are not analyst-facing pivots.
+    // Skip badge/CI/doc URLs, they are not analyst-facing pivots.
     if (/shields\.io|capsule-render|readme-typing-svg|w3\.org|schema\.org/.test(url)) continue;
     found.add(url);
   }
@@ -129,7 +129,7 @@ function expand(template) {
     }
     variants[i] = url;
   }
-  // A template with a hole we do not know how to fill is unusable — say so
+  // A template with a hole we do not know how to fill is unusable, say so
   // rather than probing a URL with a literal "${…}", "{u}" or "{account}" in it.
   if (variants.some((u) => /\$\{|\{u\}|\{account\}/.test(u))) return null;
   return [...new Set(variants)];
@@ -168,7 +168,7 @@ function verdict(results) {
   if (results.some((r) => r.status >= 200 && r.status < 400)) return "OK";
   if (results.every((r) => r.status >= 500)) return "DOWN";
   // Every probe 404'd. That means either the path is wrong or neither probe
-  // identifier has a record — indistinguishable from here, so say so.
+  // identifier has a record, indistinguishable from here, so say so.
   if (results.every((r) => r.status === 404)) return "NO-RECORD";
   return "OK";
 }
@@ -179,7 +179,7 @@ function verdict(results) {
  * Every verdict below is a conversation between one address and a hundred
  * sites, and BLOCKED is as much a fact about the address as about the site. Two
  * runs from different countries disagree, and without this line the reports
- * they print are indistinguishable — so the report says where it stood, and a
+ * they print are indistinguishable, so the report says where it stood, and a
  * future disagreement becomes evidence instead of a mystery.
  *
  * Only the network's class and country are read, never the address. ip-api is
@@ -270,7 +270,7 @@ async function main() {
   // DOWN is deliberately NOT a failure: measured against a browser, a scripted
   // 5xx here is usually a live site answering "no account for this handle" with
   // a 500 instead of a 404 (chatovka.net and soup.io both serve 200 at the root
-  // while 5xx-ing the probe handle), or a datacenter IP being refused — the same
+  // while 5xx-ing the probe handle), or a datacenter IP being refused, the same
   // ambiguity as NO-RECORD and WALLED, which already do not fail. It is still
   // printed above and saved in the artifact for a human to review; it just does
   // not gate. That keeps the weekly run from filing an issue over links that are

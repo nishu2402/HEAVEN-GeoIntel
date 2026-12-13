@@ -52,7 +52,7 @@ describe("dataDir", () => {
 // vitest.config.ts points HV_DATA_DIR at a throwaway directory precisely so a
 // test run cannot touch the developer's cases, keys or audit log. Thirty-six
 // route suites then set their own temp dir and DELETED the variable in
-// teardown, which does not restore that default — it unsets it. Route handlers
+// teardown, which does not restore that default, it unsets it. Route handlers
 // fire their audit write and never await it, so a write that landed after
 // teardown resolved ./.data and appended to the real audit log: a measured 40
 // junk entries in one run. Teardown restores SUITE_DATA_DIR instead.

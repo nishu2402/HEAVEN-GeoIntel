@@ -1,6 +1,6 @@
 // ── Visual-effects setting (client, localStorage) ───────────────────────────
 // Controls the heavy decorative animations (Canvas "matrix rain", etc.). Default
-// is ON, but OFF automatically when the OS requests reduced motion — unless the
+// is ON, but OFF automatically when the OS requests reduced motion, unless the
 // user has explicitly overridden it with the header toggle. Honouring this makes
 // the tool comfortable on low-end phones and for motion-sensitive users.
 

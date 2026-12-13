@@ -6,7 +6,7 @@
 // need the mailbox before anything else can happen.
 //
 // The honesty rule this module lives under: these are CANDIDATES, never
-// findings. Nothing here verifies that an address exists — SMTP callback
+// findings. Nothing here verifies that an address exists, SMTP callback
 // verification is unreliable (catch-all domains answer yes to everything,
 // greylisting answers no to everything) and noisy against a live target. The
 // output is a list to test elsewhere, and the UI must say so.

@@ -50,7 +50,7 @@ beforeEach(() => {
   URL.revokeObjectURL = vi.fn();
 });
 
-describe("File metadata panel — images", () => {
+describe("File metadata panel: images", () => {
   it("surfaces GPS, camera, capture, hashes and entropy from a JPEG", async () => {
     render(<ImageExifPanel />);
     drop(fakeFile(jpegWithGps(), "photo.jpg", "image/jpeg", 2_000_000));
@@ -137,7 +137,7 @@ describe("File metadata panel — images", () => {
   });
 });
 
-describe("File metadata panel — documents, media and other files", () => {
+describe("File metadata panel: documents, media and other files", () => {
   it("extracts grouped, sensitive fields from a PDF (no image sections)", async () => {
     render(<ImageExifPanel />);
     drop(fakeFile(PDF, "leak.pdf", "application/pdf"));
@@ -195,7 +195,7 @@ describe("File metadata panel — documents, media and other files", () => {
   });
 });
 
-describe("File metadata panel — input handling", () => {
+describe("File metadata panel: input handling", () => {
   it("rejects a file over the size ceiling", async () => {
     render(<ImageExifPanel />);
     drop(fakeFile(jpegWithGps(), "huge.jpg", "image/jpeg", 101 * 1024 * 1024));

@@ -99,7 +99,7 @@ async function frameCard(page, needle) {
 
 // The sticky header is translucent (55% alpha), so on a scrolled shot the card
 // behind it bleeds through as faint text. Force it opaque with the same hue right
-// before the capture — visually identical over the dark page, but nothing shows
+// before the capture, visually identical over the dark page, but nothing shows
 // through. Harmless on the unscrolled shots.
 async function opaqueHeader(page) {
   await page.evaluate(() => {
@@ -119,7 +119,7 @@ async function hideDevOverlay(page) {
 }
 
 // frameCard returns false when a panel has been renamed, and a silent false
-// leaves the page at scroll 0 — which is how the lead shot ended up showing an
+// leaves the page at scroll 0, which is how the lead shot ended up showing an
 // empty input box instead of a result. Every caller goes through this instead:
 // it takes the alternatives in order and throws when none of them exist, so a
 // renamed panel breaks the capture run rather than the README.
@@ -164,7 +164,7 @@ async function shot(file, { url, setup }) {
   console.log(`  ✓ ${file}`);
 }
 
-// 1. Phone dashboard — lead with the result card itself: the number, its
+// 1. Phone dashboard, lead with the result card itself: the number, its
 //    validity, the abuse/exposure scores, and the at-a-glance grid under it.
 await shot("phone-results.png", {
   url: PHONE,
@@ -173,7 +173,7 @@ await shot("phone-results.png", {
   },
 });
 
-// 2. OSINT pivot matrix — the categorised reverse-lookup / messaging / search links.
+// 2. OSINT pivot matrix, the categorised reverse-lookup / messaging / search links.
 await shot("osint-pivots.png", {
   url: PHONE,
   setup: async (page) => {
@@ -181,7 +181,7 @@ await shot("osint-pivots.png", {
   },
 });
 
-// 3. Breach + infostealer — the unified breach view over the free one-click lookups.
+// 3. Breach + infostealer, the unified breach view over the free one-click lookups.
 await shot("breach-intel.png", {
   url: PHONE,
   setup: async (page) => {
@@ -189,7 +189,7 @@ await shot("breach-intel.png", {
   },
 });
 
-// 4. Number intelligence — the offline anatomy / country breakdown for the number.
+// 4. Number intelligence, the offline anatomy / country breakdown for the number.
 await shot("number-intel.png", {
   url: PHONE,
   setup: async (page) => {
@@ -197,7 +197,7 @@ await shot("number-intel.png", {
   },
 });
 
-// 5. AI Analysis — the explainable, grounded risk read-out and the optional,
+// 5. AI Analysis, the explainable, grounded risk read-out and the optional,
 //    opt-in AI Analyst below it. Computed locally, so it renders offline.
 await shot("ai-analysis.png", {
   url: PHONE,
@@ -206,7 +206,7 @@ await shot("ai-analysis.png", {
   },
 });
 
-// 6. Command palette — one keystroke to reach any of the eleven modes.
+// 6. Command palette, one keystroke to reach any of the eleven modes.
 await shot("command-palette.png", {
   url: "/",
   setup: async (page) => {
@@ -218,7 +218,7 @@ await shot("command-palette.png", {
   },
 });
 
-// 7. Bulk mode — triage a batch of numbers in one pass, then export the table.
+// 7. Bulk mode, triage a batch of numbers in one pass, then export the table.
 //    A bulk run does the real per-row lookup, so this one waits for the table
 //    to fill rather than guessing at a duration.
 await shot("bulk-mode.png", {

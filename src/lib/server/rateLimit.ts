@@ -7,7 +7,7 @@ const CLEANUP_INTERVAL_MS = 5 * 60_000; // clean stale buckets every 5 min
 /**
  * First-party cookie carrying an opaque random per-browser id, set by
  * `src/proxy.ts`. It exists ONLY to give each browser its own rate-limit
- * bucket — it holds no identity, is never read by client JS (HttpOnly), and is
+ * bucket, it holds no identity, is never read by client JS (HttpOnly), and is
  * never logged or sent anywhere.
  */
 export const CLIENT_ID_COOKIE = "hv_rl";
@@ -16,7 +16,7 @@ export const CLIENT_ID_COOKIE = "hv_rl";
 // 4 KB cookie per request would grow the bucket Map without limit.
 const CLIENT_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 
-/** Read one cookie straight off the header — works with any duck-typed request. */
+/** Read one cookie straight off the header, works with any duck-typed request. */
 function cookieValue(req: NextRequest, name: string): string | undefined {
   const header = req.headers.get("cookie");
   if (!header) return undefined;
@@ -39,7 +39,7 @@ function cookieValue(req: NextRequest, name: string): string | undefined {
  *     operator opts in (i.e. there really is a proxy stripping/setting them).
  *  2. The `hv_rl` cookie → one bucket per browser. Clearing it grants a fresh
  *     bucket, which is why a global ceiling also applies (see checkRateLimit).
- *  3. Otherwise a single shared bucket — non-browser clients (curl, scripts).
+ *  3. Otherwise a single shared bucket, non-browser clients (curl, scripts).
  */
 export function getClientKey(req: NextRequest): string {
   if (process.env.TRUST_PROXY === "1") {
@@ -85,7 +85,7 @@ export interface RateLimitVerdict {
   /** The limit that was applied (per-client, or the global ceiling). */
   limit: number;
   windowMs: number;
-  /** Seconds until the binding window resets — the value for Retry-After. */
+  /** Seconds until the binding window resets, the value for Retry-After. */
   retryAfter: number;
   /** Which limit is currently binding. */
   scope: "client" | "global";
@@ -130,7 +130,7 @@ export function checkRateLimit(key: string, now: number = Date.now()): RateLimit
 
   const global = hit(GLOBAL_KEY, globalMax, windowMs, now);
   if (!global) {
-    // Refund the client charge — the request never ran, so it should not count
+    // Refund the client charge, the request never ran, so it should not count
     // against this browser's own allowance.
     client.count -= 1;
     const bucket = buckets.get(GLOBAL_KEY)!;
@@ -226,7 +226,7 @@ function isInternal(req: NextRequest): boolean {
   // The byte lengths are compared first because `timingSafeEqual` THROWS on a
   // mismatch, and a multi-byte header would otherwise turn a wrong guess into a
   // 500. Leaking "your header was the wrong length" is not a secret worth
-  // keeping — the token's length is a constant.
+  // keeping, the token's length is a constant.
   const sentBytes = Buffer.from(sent, "utf8");
   return sentBytes.length === internalTokenBytes.length
     && timingSafeEqual(sentBytes, internalTokenBytes);

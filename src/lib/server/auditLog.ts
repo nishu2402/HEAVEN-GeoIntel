@@ -1,6 +1,6 @@
 // ── Append-only audit log ────────────────────────────────────────────────────
 // Accountability for an OSINT tool: record THAT a lookup happened, when, of what
-// type, and a salted hash of the target — never the raw identifier by default,
+// type, and a salted hash of the target, never the raw identifier by default,
 // so the log itself isn't a fresh pile of PII. Set AUDIT_PLAINTEXT=1 to store
 // the raw value instead (e.g. a regulated environment that requires it).
 //
@@ -8,7 +8,7 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { dataDir } from "./dataDir";
 
 // Resolved lazily per call (like caseStore/keyStore) so an operator can relocate
@@ -18,8 +18,8 @@ const auditFile = () => path.join(dataDir(), "audit.log");
  * One retained previous generation. Rotation is what keeps this file bounded:
  * every guarded route appends a row, and a 500-row bulk job appends 500 of
  * them, so an append-only log with no ceiling grows for as long as the server
- * runs. Two generations keep roughly 8-16 MB of history — months of ordinary
- * use — and bound what `readAudit` has to read to find the newest rows.
+ * runs. Two generations keep roughly 8-16 MB of history, months of ordinary
+ * use, and bound what `readAudit` has to read to find the newest rows.
  */
 const rotatedFile = () => `${auditFile()}.1`;
 const MAX_AUDIT_BYTES = 8 * 1024 * 1024;
@@ -32,21 +32,24 @@ async function rotateIfFull(file: string): Promise<void> {
     const rotated = rotatedFile();
     await fs.rename(file, rotated);
     // `rename` carries the old file's permission bits across, and the append
-    // below only sets mode 0600 when it CREATES a file — which is why the
+    // below only sets mode 0600 when it CREATES a file, which is why the
     // append path also chmods. The archive holds exactly the same targets as
     // the live log, so it gets the same treatment: a log that pre-existed with
     // looser bits must not hand those bits to its own archive.
     /* v8 ignore next -- chmod is best-effort hardening, as on the append path */
     await fs.chmod(rotated, 0o600).catch(() => {});
   } catch {
-    /* no log yet, or another append won the rename — either way keep logging */
+    /* no log yet, or another append won the rename, either way keep logging */
   }
 }
 
-// Per-process random salt so hashes aren't trivially reversible via a rainbow
+// Per-process salt from a CSPRNG so hashes aren't reversible via a rainbow
 // table of common phone/email values, while equal targets still collide within
-// a run (useful for spotting repeats).
-const SALT = createHash("sha256").update(String(process.pid) + ":" + Date.now()).digest("hex").slice(0, 16);
+// a run (useful for spotting repeats). randomBytes rather than a pid+timestamp
+// digest: the earliest log line pins the start time and the pid space is tiny,
+// so a derived salt would be guessable against the low-entropy targets (phone
+// numbers, common emails) it is meant to protect.
+const SALT = randomBytes(16).toString("hex");
 
 function tag(target: string): string {
   if (process.env.AUDIT_PLAINTEXT === "1") return target;
@@ -88,7 +91,7 @@ async function linesOf(file: string): Promise<string[]> {
  * Read the most recent N entries (newest last). Returns [] if no log yet.
  *
  * The previous generation is consulted only when the current one holds fewer
- * than `limit` rows, which is exactly the window just after a rotation — so a
+ * than `limit` rows, which is exactly the window just after a rotation, so a
  * rollover does not make recent history briefly disappear.
  */
 export async function readAudit(limit = 200): Promise<AuditEntry[]> {

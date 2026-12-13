@@ -9,7 +9,7 @@ import { useRateLimit, restoreRateLimit, clientCookie, SUITE_DATA_DIR } from "./
 // End-to-end handler test for the email lookup. Gravatar and XposedOrNot are
 // keyless and hit on every request, so both are stubbed in every case. EmailRep
 // needs a key (its keyless tier is a permanent 429), so it stays NOT_CONFIGURED
-// unless EMAILREP_API_KEY is set — just like the other keyed sources.
+// unless EMAILREP_API_KEY is set, just like the other keyed sources.
 // TRUST_PROXY=1 + a unique client IP isolates the rate-limit bucket; HV_DATA_DIR
 // points the audit + key store at a temp dir.
 
@@ -40,7 +40,7 @@ const emailrepBenign = resp(200, {
   details: { deliverable: true, valid_mx: true, free_provider: true },
 });
 const xonEmpty = resp(404, {}, false);
-// Keyless MX over Cloudflare DoH — the shared `dns` source, now also read by
+// Keyless MX over Cloudflare DoH, the shared `dns` source, now also read by
 // email mode to fingerprint the mail provider.
 const mxGoogle = resp(200, { Answer: [
   { name: "gmail.com", type: 15, TTL: 300, data: "5 gmail-smtp-in.l.google.com." },
@@ -120,7 +120,7 @@ describe("POST /api/email-lookup: offline happy path (no paid keys)", () => {
     expect(json.gravatar.displayName).toBe("Test User");
     expect(json.gravatar.accounts[0].shortname).toBe("github");
 
-    // XposedOrNot empty; keyed sources (incl. EmailRep — keyless tier is a
+    // XposedOrNot empty; keyed sources (incl. EmailRep, keyless tier is a
     // permanent 429) reported NOT_CONFIGURED without a doomed request.
     expect(json.xon.ok).toBe(true);
     expect(json.xon.data.breachCount).toBe(0);

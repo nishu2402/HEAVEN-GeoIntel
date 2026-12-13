@@ -2,18 +2,18 @@
 //
 // The old single "threat score" answered two different questions with one
 // number, and got both wrong in the same breath. Measured live: the White House
-// switchboard, +1 202 456 1111, scored 20 / MODERATE — entirely because a public
+// switchboard, +1 202 456 1111, scored 20 / MODERATE, entirely because a public
 // breach index holds 11 records mentioning it. A published number appearing in a
 // marketing dump is EXPOSURE. It is not a claim that the line is dangerous, and
 // an analyst triaging by that bar was reading a threat that did not exist.
 //
 // So the two are separated at the source:
 //
-//   exposure — what is already out there about this identifier: breach records,
+//   exposure, what is already out there about this identifier: breach records,
 //              credential dumps, infostealer captures. The subject is the
 //              victim. High exposure is a reason to warn someone, not to
 //              distrust them.
-//   abuse    — signals that the identifier itself behaves badly or is
+//   abuse, signals that the identifier itself behaves badly or is
 //              structurally risky: a fraud score, a recent-abuse flag, a
 //              blacklisting, premium-rate billing. The subject is the actor.
 //

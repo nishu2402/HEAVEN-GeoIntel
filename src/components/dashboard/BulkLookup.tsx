@@ -44,8 +44,8 @@ export function toCsv(rows: BulkRow[]): string {
  * Bulk triage across every mode.
  *
  * The old panel ran offline phone analysis over at most 25 numbers. This queues
- * a real job — the same lookups, the same sources, the same provenance as a
- * single-target run — and streams rows in as they land, because 200 domains is
+ * a real job, the same lookups, the same sources, the same provenance as a
+ * single-target run, and streams rows in as they land, because 200 domains is
  * minutes of work and a request that long would simply time out.
  */
 export default function BulkLookup() {

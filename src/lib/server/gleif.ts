@@ -2,12 +2,12 @@
 //
 // Every other source here describes infrastructure: who hosts the name, what it
 // resolves to, which certificates exist. None of them answer the first question
-// in due-diligence work — is there a real registered company behind this, and
+// in due-diligence work, is there a real registered company behind this, and
 // where is it incorporated? GLEIF publishes the global LEI register as a keyless
 // JSON:API, which is the corporate half the tool had none of.
 //
 // It is queried by a name somebody else already verified: the RDAP registrant
-// organisation, or — since post-GDPR RDAP redacts that for most gTLDs — the
+// organisation, or, since post-GDPR RDAP redacts that for most gTLDs, the
 // organisation a CA vetted when it issued an OV/EV certificate. paypal.com
 // publishes no registrant org, and its certificate says "PayPal, Inc.", which
 // resolves to LEI LBQ3CAGQB6M55WHL3G85 and Delaware company number 3014267.
@@ -34,7 +34,7 @@ export interface LeiRecord {
   headquartersAddress: string | null;
   /** Company number in its home register, when published. */
   registeredAs: string | null;
-  /** ACTIVE / INACTIVE — whether the entity itself still exists. */
+  /** ACTIVE / INACTIVE, whether the entity itself still exists. */
   entityStatus: string | null;
   /**
    * True when the register's legal name matches the query exactly, ignoring
@@ -120,7 +120,7 @@ export interface LeiOutcome {
   /**
    * Hits the register reports for the query. Its legalName filter is a WORD
    * match, so this counts names sharing ANY word with the query and is not a
-   * count of candidate companies — read it with `LeiRecord.exact`.
+   * count of candidate companies, read it with `LeiRecord.exact`.
    */
   total: number;
   /** The organisation name the query was built from. */
@@ -131,7 +131,7 @@ export interface LeiOutcome {
 
 /**
  * Look up legal entities by name. Returns null when the source did not answer,
- * and an empty `records` array when it answered and held nothing — those are
+ * and an empty `records` array when it answered and held nothing, those are
  * different findings and the panel says so.
  */
 export async function fetchLei(

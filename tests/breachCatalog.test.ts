@@ -193,7 +193,7 @@ describe("breachCatalog + snapshot", () => {
   it("describes a notable institutional breach the credential catalogs omit", () => {
     // Capital One's 2019 breach is a large institutional incident carried by the
     // Wikipedia notable tier. Enrichment resolves it (record count) whether it is
-    // served from the notable tier or, later, the rich tier — never fabricated.
+    // served from the notable tier or, later, the rich tier, never fabricated.
     const hit = breachCatalog().lookup(breachKey("Capital One", null));
     expect(hit).toBeTruthy();
     expect(hit?.records).toBeGreaterThan(1_000_000);
@@ -216,7 +216,7 @@ describe("toNotableList", () => {
     // largest first; the 10-record tie breaks alphabetically; null counts sink,
     // and the two of them order by name between themselves
     expect(out.map((b) => b.name)).toEqual(["Big", "Alpha", "Small", "NoCountA", "NoCountZ"]);
-    // shape carries only name/records/date — no domain, no data classes leak in
+    // shape carries only name/records/date, no domain, no data classes leak in
     expect(out[0]).toEqual({ name: "Big", records: 1000, date: "2019" });
     expect(out[4]).toEqual({ name: "NoCountZ", records: null, date: null });
   });

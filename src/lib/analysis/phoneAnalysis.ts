@@ -112,7 +112,7 @@ const COUNTRY_TZ: Record<string, string> = {
   LY: "Africa/Tripoli", SN: "Africa/Dakar", CI: "Africa/Abidjan",
   CM: "Africa/Douala", AO: "Africa/Luanda", MZ: "Africa/Maputo",
   ZW: "Africa/Harare", ZM: "Africa/Lusaka", MG: "Indian/Antananarivo",
-  // UK dependencies — share +44 calling code, same timezone as London
+  // UK dependencies, share +44 calling code, same timezone as London
   GG: "Europe/London", JE: "Europe/London", IM: "Europe/London",
   // Additional territories
   GI: "Europe/Gibraltar", MT: "Europe/Malta",
@@ -263,7 +263,7 @@ const TZ_UTC: Record<string, string> = {
   "America/Nassau": "UTC-5 / UTC-4 (EDT)",       // Bahamas
   "America/Grand_Turk": "UTC-5 / UTC-4 (EDT)",   // Turks & Caicos: EST/EDT since 2018
   "America/Cayman": "UTC-5",
-  // Eastern-Caribbean AST zones — no DST
+  // Eastern-Caribbean AST zones, no DST
   "America/Anguilla": "UTC-4",
   "America/Antigua": "UTC-4",
   "America/Dominica": "UTC-4",
@@ -275,7 +275,7 @@ const TZ_UTC: Record<string, string> = {
   "America/St_Thomas": "UTC-4",                  // US Virgin Islands
   "America/Tortola": "UTC-4",                    // British Virgin Islands
   "America/Lower_Princes": "UTC-4",              // Sint Maarten
-  // Pacific NANP territories — no DST
+  // Pacific NANP territories, no DST
   "Pacific/Guam": "UTC+10",
   "Pacific/Saipan": "UTC+10",                    // Northern Mariana Islands
   "Pacific/Pago_Pago": "UTC-11",                 // American Samoa
@@ -297,7 +297,7 @@ function getCountryDisplayName(code: string): string {
   } catch {
     // Intl.DisplayNames.of only throws on a structurally invalid region subtag;
     // every caller passes a libphonenumber-derived ISO-3166 code, so this is
-    // unreachable in practice — kept as a defensive fallback.
+    // unreachable in practice, kept as a defensive fallback.
     /* v8 ignore next */
     return code;
   }
@@ -348,7 +348,7 @@ export function analyzePhoneNumber(raw: string): PhoneAnalysis | null {
   const type = parsed.getType() ?? null;
   const typeStr = type ?? "UNKNOWN";
 
-  // The NATIONAL format keeps the trunk prefix a caller dials domestically —
+  // The NATIONAL format keeps the trunk prefix a caller dials domestically
   // India's leading "0" (098765 43210), Germany's "0", Russia's "8". That digit
   // is dialling syntax, not part of the number, and treating it as one poisoned
   // everything downstream: `+919876543210` reported "11 digits · expected 10",
@@ -367,9 +367,9 @@ export function analyzePhoneNumber(raw: string): PhoneAnalysis | null {
   // country default, which would otherwise show Eastern for the whole US/CA.
   const { timezones, utcOffsets } = npaTimezone(npaInfo) ?? getTimezonesForCountry(country);
 
-  // Area code extraction — US/CA ONLY, backed by the real NPA database.
+  // Area code extraction, US/CA ONLY, backed by the real NPA database.
   // Other countries use variable-length area codes (DE: 2-5 digits, GB
-  // landline vs mobile, etc.) — a fixed-width slice produces fabricated
+  // landline vs mobile, etc.), a fixed-width slice produces fabricated
   // data. Per the no-false-positives rule, extract nothing rather than guess.
   let areaCode: string | null = null;
   let subscriberNumber = nationalDigits;
@@ -422,7 +422,7 @@ export function analyzePhoneNumber(raw: string): PhoneAnalysis | null {
     timezones,
     utcOffsets,
 
-    // NXX — the central-office code — is digits 4–6 of a 10-digit North
+    // NXX, the central-office code, is digits 4-6 of a 10-digit North
     // American number, i.e. the first three of the subscriber portion. It is a
     // NANP concept: deriving it everywhere printed "Central office (NXX): 098"
     // for an Indian number, which is a NANP label on a non-NANP number and

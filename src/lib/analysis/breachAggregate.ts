@@ -15,7 +15,7 @@
 //
 // Accuracy discipline (the project's no-false-positives rule):
 //   • A source that failed or was rate-limited contributes nothing. Its absence
-//     never reads as "clean" — the caller still shows that source's own error.
+//     never reads as "clean", the caller still shows that source's own error.
 //   • Data classes are attributed per breach ONLY when a source reports them per
 //     breach. XposedOrNot does; LeakCheck reports one field set aggregated over
 //     all its matches, so those fields raise the aggregate-level flags but are
@@ -97,7 +97,7 @@ export interface BreachAggregate {
   /** Earliest / latest dated breach (YYYY... strings), or null. */
   firstBreach: string | null;
   lastBreach: string | null;
-  /** Dated breaches bucketed by calendar year, oldest first — for the timeline. */
+  /** Dated breaches bucketed by calendar year, oldest first, for the timeline. */
   timeline: { year: string; count: number }[];
   /** How many breaches the vendored catalog enriched (0 when no catalog given). */
   enrichedCount: number;
@@ -192,9 +192,9 @@ export function canonicalDataClass(raw: string): string {
   if (!k) return "";
   if (NON_DATA_CLASSES.has(k)) return "";
   if (DATA_CLASS_CANON[k]) return DATA_CLASS_CANON[k];
-  // Unknown token. A value that already reads as a label — it has a space or a
+  // Unknown token. A value that already reads as a label, it has a space or a
   // capital, as XposedOrNot's and HIBP's sentence-case names do ("Spoken
-  // languages") — is kept verbatim. A bare lower-case key, which is how
+  // languages"), is kept verbatim. A bare lower-case key, which is how
   // LeakCheck reports a field we have no mapping for ("title", "origin"), is
   // turned into a clean sentence-case label instead of a raw database column.
   // This never invents a data class: the token keeps its own name, just tidied.
@@ -294,7 +294,7 @@ export function aggregateBreaches(
     for (const c of classes) found.dataClasses.add(c);
   };
 
-  // XposedOrNot — the richest source: per-breach data classes, dates, records.
+  // XposedOrNot, the richest source: per-breach data classes, dates, records.
   const xon = sources.xon;
   if (xon?.ok && xon.data) {
     answered.add(PROVIDER.xon);
@@ -307,7 +307,7 @@ export function aggregateBreaches(
     }
   }
 
-  // HIBP — the widest per-account source (optional key): per-breach data classes,
+  // HIBP, the widest per-account source (optional key): per-breach data classes,
   // dates, records and a verified flag, exactly the shape XposedOrNot provides.
   // A "Passwords" data class is password evidence for that breach.
   const hibp = sources.hibp;
@@ -320,7 +320,7 @@ export function aggregateBreaches(
     }
   }
 
-  // LeakCheck — names and dates per breach; fields only in aggregate, so they
+  // LeakCheck, names and dates per breach; fields only in aggregate, so they
   // raise the set-level flag but are not attributed to any single breach.
   const lc = sources.leakCheck;
   if (lc?.ok && lc.data) {
@@ -334,7 +334,7 @@ export function aggregateBreaches(
     for (const f of lcFields) unionExtra.add(f);
   }
 
-  // BreachDirectory — named credential sources; a hit is password evidence.
+  // BreachDirectory, named credential sources; a hit is password evidence.
   const bd = sources.breachDirectory;
   if (bd?.ok && bd.data) {
     answered.add(PROVIDER.breachDirectory);
@@ -345,7 +345,7 @@ export function aggregateBreaches(
     }
   }
 
-  // Enrichment — the vendored breach catalog fills in what a source named but
+  // Enrichment, the vendored breach catalog fills in what a source named but
   // did not describe. It runs AFTER dedup, on the merged buckets, so a single
   // catalog hit enriches a breach no matter which sources reported it. It never
   // adds a bucket (a breach the catalog knows but no source returned is not this

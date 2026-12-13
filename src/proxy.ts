@@ -97,8 +97,8 @@ export function isOwnHost(host: string | null): boolean {
  * the same path, and reading past the end of a string yields NaN, which `| 0`
  * turns into a 0 that still costs an iteration.
  *
- * It is not constant-time in the secret's length — nothing written in JavaScript
- * strings can be — and it does not need to be: the gate below is an optional,
+ * It is not constant-time in the secret's length, nothing written in JavaScript
+ * strings can be, and it does not need to be: the gate below is an optional,
  * single-user, self-hosted lock, and a length is not the secret.
  */
 function safeEqual(a: string, b: string): boolean {
@@ -112,7 +112,7 @@ function safeEqual(a: string, b: string): boolean {
  * Pass the request through, minting the rate-limit client id if this browser
  * doesn't have one yet.
  *
- * The value is opaque and random — it identifies a BUCKET, not a person. It
+ * The value is opaque and random, it identifies a BUCKET, not a person. It
  * carries no lookup history, is HttpOnly (invisible to page JS), SameSite=Lax,
  * and is never logged or transmitted off the box. Without it every browser on
  * the LAN shares one bucket and throttles the others.
@@ -154,7 +154,7 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
 
   // Early-out on an oversized body, so the runtime never buffers one it is only
   // going to throw away. This can only read Content-Length, which a client
-  // chooses whether to send, so it is the courtesy check — `parseBody` counts
+  // chooses whether to send, so it is the courtesy check, `parseBody` counts
   // the bytes themselves and is the gate that actually holds. The ceiling is
   // per-route: a flat one rejected every evidence capture over 512 KB, which is
   // an eighth of the artifact the locker says it stores. See bodyLimits.ts.
@@ -176,7 +176,7 @@ export async function proxy(req: NextRequest): Promise<NextResponse> {
       if (idx !== -1) {
         const u = decoded.slice(0, idx);
         const p = decoded.slice(idx + 1);
-        // Evaluate BOTH comparisons before combining — a plain `&&` short-circuits,
+        // Evaluate BOTH comparisons before combining, a plain `&&` short-circuits,
         // so a wrong username would skip the password check and response timing
         // could reveal that the username alone was correct.
         const okUser = safeEqual(u, user);

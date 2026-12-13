@@ -5,8 +5,8 @@
 // announced prefix (netblock) covers the address, and how many prefixes the
 // owning ASN announces (a rough size of the operator's footprint).
 //
-// Parsing lives here, apart from the fetch, so every shape the API can return —
-// including the malformed and the empty — is unit-tested directly rather than
+// Parsing lives here, apart from the fetch, so every shape the API can return
+// including the malformed and the empty, is unit-tested directly rather than
 // through the route. Each parser takes `unknown` and extracts defensively: a
 // surprising payload yields null, never a throw and never a fabricated value.
 

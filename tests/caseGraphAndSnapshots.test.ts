@@ -10,7 +10,7 @@ import type { CaseEdge, InvestigationCase } from "@/lib/types";
 import { SUITE_DATA_DIR } from "./testUtils";
 
 // Phase 3.4/3.5/4.8: the persisted graph, the snapshot/diff loop, and the
-// optional case lock — driven through both the store and the HTTP layer.
+// optional case lock, driven through both the store and the HTTP layer.
 
 let dir: string;
 beforeAll(() => {
@@ -205,7 +205,7 @@ describe("merge and import keep the graph and history", () => {
     });
     expect(c.edges).toHaveLength(1);
     expect(c.edges![0].addedAt).toBe(5);
-    // Sorted chronologically — the diff engine depends on that order.
+    // Sorted chronologically, the diff engine depends on that order.
     expect(c.snapshots!.map((s) => s.takenAt)).toEqual([10, 20]);
   });
 

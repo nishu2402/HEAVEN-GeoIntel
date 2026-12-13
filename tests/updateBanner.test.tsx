@@ -9,7 +9,7 @@ import type { UpdateInfo } from "@/lib/update/semver";
 
 // The top banner is driven by the same shared check as the header button, so
 // these tests assert two things: it reflects that check faithfully (a bar only
-// for a real, tagged newer release), and it is a good citizen about dismissal —
+// for a real, tagged newer release), and it is a good citizen about dismissal
 // remembered per version, resilient to a blocked store, and firing no second
 // request when it mounts alongside the header control.
 
@@ -91,7 +91,7 @@ describe("<UpdateBanner>", () => {
 
   it("keeps the bar dismissed across a reload (a fresh mount)", async () => {
     // Dismiss, then simulate a full page reload: the component unmounts and the
-    // in-memory store is rebuilt from scratch, but localStorage survives — as it
+    // in-memory store is rebuilt from scratch, but localStorage survives, as it
     // does across a real refresh. The bar must not come back for the same version.
     stubFetch(info());
     render(<UpdateBanner />);
@@ -120,7 +120,7 @@ describe("<UpdateBanner>", () => {
 
   it("still shows after dismissing an older version, then returns for the newer one", async () => {
     localStorage.setItem(DISMISS_KEY, "v1.0.0"); // dismissed a prior release
-    stubFetch(info()); // latest is v99.0.0 — a newer one than was dismissed
+    stubFetch(info()); // latest is v99.0.0, a newer one than was dismissed
     render(<UpdateBanner />);
     await flush();
     expect(bar()).toBeTruthy();

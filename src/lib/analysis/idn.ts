@@ -8,7 +8,7 @@
 // the tool must serve first.
 //
 // So a host is normalised ONCE, here, to its ASCII (A-label) form via the
-// platform's own UTS-46 implementation in `URL` — the same table browsers use to
+// platform's own UTS-46 implementation in `URL`, the same table browsers use to
 // decide what a name resolves to, rather than a hand-rolled mapping. The reverse
 // direction matters for reading: `xn--80ak6aa92e.com` tells an analyst nothing,
 // `аpple.com` tells them everything, so `toUnicodeHost` decodes the A-labels for
@@ -179,7 +179,7 @@ export function toAsciiLabel(label: string): string | null {
 // ── Email addresses ──────────────────────────────────────────────────────────
 
 export interface NormalizedEmail {
-  /** The address with its domain in ASCII form — what every upstream is given. */
+  /** The address with its domain in ASCII form, what every upstream is given. */
   email: string;
   local: string;
   /** ASCII (A-label) domain. */

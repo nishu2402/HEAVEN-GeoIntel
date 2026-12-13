@@ -52,7 +52,7 @@ function downloadJson(data: LookupResponse) {
   URL.revokeObjectURL(url);
 }
 
-// ── Inline score bars — mirrors the email panel so phone & email look consistent
+// ── Inline score bars, mirrors the email panel so phone & email look consistent
 /**
  * Why a number scored nothing. A 0 with no explanation reads as "checked and
  * clean", which is the opposite of the truth here: the breach and infostealer
@@ -303,16 +303,16 @@ export default function ResultsDashboard({ data, onUsernameSweep, onEmailLookup 
         </div>
       </div>
 
-      {/* ── AT A GLANCE — quick answers ─────────────────────────────────────── */}
+      {/* ── AT A GLANCE, quick answers ─────────────────────────────────────── */}
       <GlanceCard tiles={glanceTiles} />
 
-      {/* ── Section rail — docks to the top of the viewport for the whole scroll ── */}
+      {/* ── Section rail, docks to the top of the viewport for the whole scroll ── */}
       <SectionRail items={JUMP} />
 
       {/* ── IDENTITY (FullContact + CNAM + free-lookup action center) ───────── */}
       <section id="sec-identity" className="hv-anchor"><PanelErrorBoundary label="Identity"><PhoneIdentityPanel data={data} onUsernameSweep={onUsernameSweep} onEmailLookup={onEmailLookup} /></PanelErrorBoundary></section>
 
-      {/* ── UNIFIED BREACH VIEW — every breach source merged, deduplicated ── */}
+      {/* ── UNIFIED BREACH VIEW, every breach source merged, deduplicated ── */}
       <section id="sec-breach-all" className="hv-anchor space-y-4"><PanelErrorBoundary label="Unified breach view">
         <BreachAggregatePanel aggregate={breachAgg} subject="phone number" />
         <CredentialExposurePanel exposure={credExposure} subject="phone number" />
@@ -327,13 +327,13 @@ export default function ResultsDashboard({ data, onUsernameSweep, onEmailLookup 
         />
       </PanelErrorBoundary></section>
 
-      {/* ── INFOSTEALER MALWARE (Hudson Rock — free, always-on) ─────────────── */}
+      {/* ── INFOSTEALER MALWARE (Hudson Rock, free, always-on) ─────────────── */}
       <section id="sec-infostealer" className="hv-anchor"><PanelErrorBoundary label="Hudson Rock infostealer"><InfostealerPanel source={data.sources.hudsonRock} subject="phone number" /></PanelErrorBoundary></section>
 
-      {/* ── PUBLIC BREACH INDEX (LeakCheck — free, always-on) ───────────────── */}
+      {/* ── PUBLIC BREACH INDEX (LeakCheck, free, always-on) ───────────────── */}
       <section id="sec-leakcheck" className="hv-anchor"><PanelErrorBoundary label="LeakCheck breach index"><LeakCheckPanel source={data.sources.leakCheck} subject="phone number" /></PanelErrorBoundary></section>
 
-      {/* ── Pentester intelligence — core value of the tool ─────────────────── */}
+      {/* ── Pentester intelligence, core value of the tool ─────────────────── */}
       <section id="sec-pentest" className="hv-anchor"><PanelErrorBoundary label="Pentester intelligence"><PentesterPanel data={data} /></PanelErrorBoundary></section>
 
       {/* ── Consolidated metadata: location + anatomy ───────────────────────── */}
@@ -361,7 +361,7 @@ export default function ResultsDashboard({ data, onUsernameSweep, onEmailLookup 
       {/* ── Number permutations ─────────────────────────────────────────────── */}
       <PanelErrorBoundary label="Number permutations"><NumberPermutations data={data} /></PanelErrorBoundary>
 
-      {/* ── OSINT pivots — the single, deduplicated set of external links ─────── */}
+      {/* ── OSINT pivots, the single, deduplicated set of external links ─────── */}
       <section id="sec-pivots" className="hv-anchor"><PanelErrorBoundary label="OSINT pivots"><OsintPivots e164={input.e164} national={input.national} country={input.country} /></PanelErrorBoundary></section>
 
       {/* ── Raw source data ─────────────────────────────────────────────────── */}

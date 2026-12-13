@@ -238,7 +238,7 @@ describe("changeNotify", () => {
 // `JSON.stringify(v, null, 2)` pays indentation per line, so its output grows
 // with nesting depth: a body that fits the route's 4 MB ceiling serialised to
 // 436 MB at depth 100, and past depth ~500 it exceeded V8's maximum string
-// length and threw a RangeError — a 500 where a 413 was intended. The shape is
+// length and threw a RangeError, a 500 where a 413 was intended. The shape is
 // bounded before anything is serialised.
 describe("captureEvidence: payload shape", () => {
   /** n nested arrays around one value. */

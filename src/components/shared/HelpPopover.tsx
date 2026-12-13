@@ -7,7 +7,7 @@ const MODE_HELP: [string, string][] = [
   ["📡 Phone", "Carrier · line type · breach · infostealer · identity · pivots"],
   ["✉ Email", "Breach databases · reputation · identity · deliverability"],
   // The site count is asserted against USERNAME_SITES.length in
-  // tests/usernameSites.test.ts — the catalog is server-side, so it is written
+  // tests/usernameSites.test.ts, the catalog is server-side, so it is written
   // out here rather than imported, which would ship the whole thing to the
   // browser for one number.
   ["@ Username", "Where a handle is registered: 38 sites, no false positives, plus a 600+ site overlay"],

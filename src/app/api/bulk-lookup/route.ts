@@ -26,8 +26,8 @@ import {
 //
 // This endpoint used to run offline phone analysis over at most 25 numbers and
 // nothing else, so triaging a list of 200 domains meant 200 manual lookups. It
-// now queues a job that runs the REAL lookup for each row — every mode, the
-// same validation, the same sources, the same provenance — and the client polls
+// now queues a job that runs the REAL lookup for each row, every mode, the
+// same validation, the same sources, the same provenance, and the client polls
 // it. See lib/server/bulkJobs.ts for why that is safe for the upstream quotas.
 
 /** Rows whose mode could not be determined are reported, never guessed at. */
@@ -41,7 +41,7 @@ interface Prepared {
  *
  * Checked before the row is queued, using the same validators the single-target
  * routes use. A row that cannot possibly be looked up should not spend a slot
- * in the job and come back as a 400 two minutes later — it should be reported
+ * in the job and come back as a 400 two minutes later, it should be reported
  * as skipped, with the reason, straight away.
  */
 export function plausible(mode: BulkMode, value: string): boolean {
@@ -66,7 +66,7 @@ export function prepareRows(items: string[], mode: string | undefined): Prepared
     const value = raw.trim();
     if (!value) continue;
     // `auto` classifies each row on its own, so one paste can mix domains and
-    // emails — which is what a spreadsheet column usually holds.
+    // emails, which is what a spreadsheet column usually holds.
     const resolved = mode && mode !== "auto" ? mode : detectMode(value);
     if (!BULK_MODES.includes(resolved as BulkMode)) {
       skipped.push({ input: value, reason: `no bulk lookup for mode "${resolved}"` });

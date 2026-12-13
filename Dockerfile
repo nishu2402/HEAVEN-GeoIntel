@@ -1,6 +1,6 @@
-# ── HEAVEN-GeoIntel — multi-stage Dockerfile ─────────────────────────────────
+# ── HEAVEN-GeoIntel, multi-stage Dockerfile ─────────────────────────────────
 # Produces a production image of the Next.js app (~205 MB compressed, ~1 GB on
-# disk — it ships the full node_modules; switching next.config.mjs to
+# disk, it ships the full node_modules; switching next.config.mjs to
 # `output: "standalone"` is the lever if that needs to come down). The image
 # runs as a non-root user, reads optional API keys from environment variables
 # at runtime, and exposes port 3000.
@@ -9,7 +9,7 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./
-# devDependencies are required here — the builder stage runs `next build`.
+# devDependencies are required here, the builder stage runs `next build`.
 # (This was `--omit=dev=false`, which npm rejects as invalid config and ignores.)
 RUN npm ci --no-audit --no-fund --include=dev
 

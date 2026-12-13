@@ -8,7 +8,7 @@ import type { DomainLookupResponse } from "@/lib/types";
  * the name used to resolve to, what is exposed on the addresses it resolves to
  * now, and which registered company is behind it.
  *
- * They live in one file because they share a shape — a heading, a table, and a
+ * They live in one file because they share a shape, a heading, a table, and a
  * scope note saying what the numbers do NOT mean. That last part is the point of
  * each panel: a subdomain count is meaningless without its coverage basis, and a
  * passive-DNS page is a sample of a larger history.

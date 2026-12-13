@@ -9,7 +9,7 @@ import { fetchJson } from "@/lib/server/fetchSafe";
 // The bug this module fixes: ip-api.com's free tier is 45 requests per minute
 // per source IP, and 2.0.1 ignored the `X-Rl` / `X-Ttl` headers it received on
 // every single response. Cross the limit and every IP lookup failed; keep
-// pressing the button — which is what people do — and ip-api bans the source IP
+// pressing the button, which is what people do, and ip-api bans the source IP
 // for an hour. The quota was in our hands the whole time.
 //
 // These tests drive the clock explicitly rather than sleeping: the behaviour
@@ -56,7 +56,7 @@ describe("a provider that publishes its quota", () => {
   });
 
   it("keeps a reserve rather than spending the provider's last request", () => {
-    // Our tally and theirs drift — a retry, a second browser tab, another
+    // Our tally and theirs drift, a retry, a second browser tab, another
     // process on the same IP. The last couple are left unspent instead of
     // gambled on the counts agreeing.
     record("p", "3", "60", 0);
@@ -109,7 +109,7 @@ describe("a provider that publishes its quota", () => {
     // The two conventions in the wild are indistinguishable by type: ip-api's
     // `X-Ttl` counts seconds down, GreyNoise's `x-ratelimit-reset` is epoch
     // seconds. Read the second as the first and a live source is parked for
-    // decades — which is exactly what happened against the real API.
+    // decades, which is exactly what happened against the real API.
     const now = 1_786_409_405_000;             // ms
     record("gn", "0", 1_786_409_405 + 300, now); // "resets 5 minutes from now"
     expect(retryAfter("gn", now)).toBe(300);
@@ -135,7 +135,7 @@ describe("a provider that publishes its quota", () => {
 
   it("accepts numbers as readily as header strings", () => {
     // Headers arrive as strings, but nothing about the budget is header-shaped
-    // — a caller with a parsed number should not have to stringify it first.
+    // a caller with a parsed number should not have to stringify it first.
     record("p", 1, 60, 0);
     expect(canSpend("p", 0)).toBe(false);
     record("p", 40, 60, 0);

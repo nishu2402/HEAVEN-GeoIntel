@@ -24,7 +24,7 @@ import { SUITE_DATA_DIR } from "./testUtils";
 // which is the difference between "an area code changed" being a rebuild and
 // being a file drop. The rules that matter: an overlay wins over bundled data,
 // a removal is honoured, and a malformed overlay is IGNORED rather than
-// breaking the tool or — worse — producing a bogus username "found".
+// breaking the tool or, worse, producing a bogus username "found".
 
 let dir: string;
 beforeEach(() => {

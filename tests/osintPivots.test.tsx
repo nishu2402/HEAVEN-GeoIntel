@@ -94,7 +94,7 @@ describe("<OsintPivots>", () => {
     const href = (label: string) => screen.getByText(label).closest("a")!.getAttribute("href");
     expect(href("NumLookup")).toBe("https://www.numlookup.com/?q=14155552671");
     expect(href("IPQS Phone")).toBe("https://www.ipqualityscore.com/free-phone-number-lookup");
-    // radaris.com/p/{n} silently served the marketing homepage — no lookup ran,
+    // radaris.com/p/{n} silently served the marketing homepage, no lookup ran,
     // and nothing about the response said so. /phone/{n} redirects to a
     // state-specific results page and reports "No Records Found" honestly.
     expect(href("Radaris")).toBe("https://radaris.com/phone/14155552671");
@@ -105,7 +105,7 @@ describe("<OsintPivots>", () => {
   it("hides hard-blocked sources by default and shows them behind the filter", () => {
     // Verified in a real browser, not by a script: TruePeopleSearch,
     // FastPeopleSearch, USPhoneBook and PeekYou answer a genuine Chrome session
-    // with Cloudflare's "Sorry, you have been blocked" — no challenge is
+    // with Cloudflare's "Sorry, you have been blocked", no challenge is
     // offered, so unlike a CAPTCHA row there is nothing the analyst can solve.
     render(<OsintPivots e164="+14155552671" national="4155552671" />);
     for (const label of ["TruePeopleSearch", "FastPeopleSearch", "USPhoneBook", "PeekYou"]) {
@@ -119,7 +119,7 @@ describe("<OsintPivots>", () => {
     // The four sites refused a residential line outside the US, which rules out
     // the datacenter explanation and leaves the visitor's country untested. A
     // badge that hid that would be asserting a property of the site the tool has
-    // no evidence for — and this is the one moment it matters, because the row
+    // no evidence for, and this is the one moment it matters, because the row
     // is only on screen at all because somebody went looking for it.
     render(<OsintPivots e164="+14155552671" national="4155552671" />);
     fireEvent.click(screen.getByRole("button", { name: /blocked/i }));

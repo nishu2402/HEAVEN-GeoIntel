@@ -7,7 +7,7 @@ import {
 import { checkPasswordPwned, type PwnedCheck } from "@/lib/analysis/pwnedPasswords";
 
 /**
- * "Has this password ever leaked?" — a keyless, privacy-preserving check against
+ * "Has this password ever leaked?", a keyless, privacy-preserving check against
  * Have I Been Pwned's Pwned Passwords range API. The password is hashed with
  * SHA-1 in this tab; only the first five hex characters of that hash are sent
  * (relayed through the tool's own server), and the match happens locally. The

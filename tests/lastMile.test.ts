@@ -109,7 +109,7 @@ describe("the job runner's remaining paths", () => {
     });
     // Waited on by condition, never by a fixed sleep. The whole job is 60ms of
     // work, so a loaded runner that stalls this test between two turns would
-    // otherwise cancel a job that had already started every row — the same
+    // otherwise cancel a job that had already started every row, the same
     // shape of flake that failed the v3.1.0 release gate.
     for (let i = 0; i < 400 && started.length === 0; i++) await new Promise((r) => setTimeout(r, 5));
     cancelJob(job.id);

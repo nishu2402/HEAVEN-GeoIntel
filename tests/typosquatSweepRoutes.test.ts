@@ -38,7 +38,7 @@ const dohAnswer = (type: number, data: string) => ({
  * The DoH question a mocked fetch was handed, read out of the query string.
  *
  * Not `url.includes("wordpres.com")`: a look-alike domain can sit anywhere in a
- * URL — in a path, in another parameter, as a prefix of a longer host — and a
+ * URL, in a path, in another parameter, as a prefix of a longer host, and a
  * mock that answers on a substring is answering a different question from the
  * one the code asked (CodeQL js/incomplete-url-substring-sanitization).
  */

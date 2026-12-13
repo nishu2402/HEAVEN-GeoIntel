@@ -4,7 +4,7 @@
 // model finds in the analyst's own notes. It reuses the Phase 2 model to extract
 // any identifiers the notes mention and to label their topic, so a case that has
 // grown large gets a one-glance summary. Pure and grounded: it counts what is
-// already pinned and reads only the notes already written — it asserts nothing
+// already pinned and reads only the notes already written, it asserts nothing
 // new about any subject.
 
 import type { EntityKind, InvestigationCase } from "../types";

@@ -37,7 +37,7 @@ export default function NotableBreachesPanel() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Lazy-load the reference the first time the panel opens — a data-fetching side
+  // Lazy-load the reference the first time the panel opens, a data-fetching side
   // effect. refresh() sets loading synchronously (what the rule flags), but
   // fetch-on-open is exactly what an effect is for.
   // eslint-disable-next-line react-hooks/set-state-in-effect

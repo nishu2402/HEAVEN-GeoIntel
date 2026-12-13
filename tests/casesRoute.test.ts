@@ -22,7 +22,7 @@ afterAll(() => {
 });
 beforeEach(async () => { await deleteAllCases(); });
 
-/** A GET request object — the handler reads cookies off it for the case lock. */
+/** A GET request object, the handler reads cookies off it for the case lock. */
 const getReq = () => new NextRequest("http://localhost/api/cases");
 
 const req = (body: unknown, method = "POST") =>

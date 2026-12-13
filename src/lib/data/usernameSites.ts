@@ -7,16 +7,16 @@ import { overlayList, overlayRemovals } from "./overlay";
 //                     `absence` (a string only present on "user not found" pages).
 // Server-side fetch (no CORS limits). High-signal, scrape-tolerant sites only.
 
-// "status" — exists if the profile URL returns 200, free if 404.
-// "body"   — exists if 200 AND the response body lacks an `absence` marker.
-// "manual" — existence CANNOT be determined server-side, for either reason:
+// "status", exists if the profile URL returns 200, free if 404.
+// "body", exists if 200 AND the response body lacks an `absence` marker.
+// "manual", existence CANNOT be determined server-side, for either reason:
 //            (a) a JS-rendered SPA / bot-wall that returns HTTP 200 for everyone,
 //                so a status probe would false-positive on every username, or
 //            (b) an anti-bot challenge (Cloudflare / Anubis / Fastly WAF) that
 //                blocks our keyless server-side fetch with a 403/interstitial for
 //                real AND fake users alike, so a status probe only ever yields
 //                "unknown" noise.
-//            Either way we NEVER auto-claim found/notfound — we hand the analyst
+//            Either way we NEVER auto-claim found/notfound, we hand the analyst
 //            an "open to verify" link. Every classification here was chosen from
 //            live probes of a known-real handle vs. a known-nonexistent one.
 export type CheckMethod = "status" | "body" | "manual";
@@ -26,7 +26,7 @@ export type UsernameCategory =
 export interface UsernameSite {
   name: string;
   category: UsernameCategory;
-  /** URL template — {u} is replaced with the username (already encoded). */
+  /** URL template, {u} is replaced with the username (already encoded). */
   url: string;
   /** Public profile URL shown to the user (same as url unless a prettier form exists). */
   profile?: string;
@@ -43,7 +43,7 @@ export interface UsernameSite {
 }
 
 // NOTE: GitHub, GitLab, Codeberg, Hacker News, Reddit, Bluesky, Mastodon,
-// Chess.com and Lichess are NOT in this sweep catalog — they each expose a
+// Chess.com and Lichess are NOT in this sweep catalog, they each expose a
 // keyless public JSON API, so the route verifies them as rich "SocialProfile"
 // providers (real name / karma / repos / join date) instead of a bare
 // found/notfound probe. See analysis/usernameProfiles.ts.
@@ -51,11 +51,11 @@ export interface UsernameSite {
 // Chess.com, Lichess and Mastodon were plain status rows until their APIs were
 // measured against 4 known-real and 4 known-absent handles each (4/4 and 0/4).
 // A row that answers "exists" is worth less than one that answers with a join
-// date, a location and — for Chess.com — the account's own Twitch URL, so they
+// date, a location and, for Chess.com, the account's own Twitch URL, so they
 // were promoted rather than left as a second opinion on themselves.
 // Bluesky moved here from `manual`: bsky.app is client-rendered, so a status
 // probe returns 200 for everyone and a title-marker body probe was measured
-// misclassifying real accounts — but the AT Protocol appview answers exactly.
+// misclassifying real accounts, but the AT Protocol appview answers exactly.
 export const USERNAME_SITES: UsernameSite[] = [
   // ── Developer ──
   { name: "Replit",        category: "developer",    url: "https://replit.com/@{u}",                check: "manual" },
@@ -66,7 +66,7 @@ export const USERNAME_SITES: UsernameSite[] = [
   // which a status-check would misreport as "found" for every username.
   // npm (npmjs.com) and CodePen sit behind an anti-bot
   // challenge that 403s our keyless server-side fetch for real AND fake users
-  // alike — a status probe there only ever yields "unknown", so they are `manual`
+  // alike, a status probe there only ever yields "unknown", so they are `manual`
   // (open-to-verify links) rather than a wall of unverified rows.
   { name: "npm",           category: "developer",    url: "https://www.npmjs.com/~{u}",             check: "manual" },
   { name: "CodePen",       category: "developer",    url: "https://codepen.io/{u}",                 check: "manual" },
@@ -100,7 +100,7 @@ export const USERNAME_SITES: UsernameSite[] = [
   { name: "Flickr",        category: "creative",     url: "https://www.flickr.com/people/{u}",      check: "status" },
   { name: "Vimeo",         category: "creative",     url: "https://vimeo.com/{u}",                  check: "status" },
   // medium.com/@{u} is Cloudflare-walled to server fetches, but the public RSS
-  // feed is not and returns a clean 200 (exists) / 404 (free) — so we probe the
+  // feed is not and returns a clean 200 (exists) / 404 (free), so we probe the
   // feed and show the analyst the pretty profile URL.
   { name: "Medium",        category: "creative",     url: "https://medium.com/feed/@{u}", profile: "https://medium.com/@{u}", check: "status" },
   { name: "Patreon",       category: "creative",     url: "https://www.patreon.com/{u}",            check: "status" },
@@ -123,7 +123,7 @@ export const USERNAME_SITES: UsernameSite[] = [
   { name: "Wattpad",       category: "forum",        url: "https://www.wattpad.com/user/{u}",       check: "status" },
   { name: "Last.fm",       category: "creative",     url: "https://www.last.fm/user/{u}",           check: "manual" },
   { name: "Trello",        category: "professional", url: "https://api.trello.com/1/members/{u}", profile: "https://trello.com/{u}",                 check: "status" },
-  // NOTE: GitHub Sponsors was removed — github.com/sponsors/{u} 302-redirects to
+  // NOTE: GitHub Sponsors was removed, github.com/sponsors/{u} 302-redirects to
   // the plain github.com/{u} profile for ANY existing GitHub user, so it fired on
   // every GitHub account as a misleading "found" that just duplicates the rich
   // GitHub profile card (see analysis/usernameProfiles.ts).

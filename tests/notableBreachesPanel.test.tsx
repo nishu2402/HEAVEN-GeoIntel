@@ -90,7 +90,7 @@ describe("<NotableBreachesPanel>", () => {
     fireEvent.click(document.querySelector(".bg-black\\/75")!.parentElement!);
     expect(screen.queryByText("Aadhaar")).toBeNull();
 
-    // still only one call — the list is cached across open/close
+    // still only one call, the list is cached across open/close
     expect((fetch as ReturnType<typeof vi.fn>).mock.calls.filter((c) => String(c[0]).startsWith("/api/notable-breaches"))).toHaveLength(1);
   });
 

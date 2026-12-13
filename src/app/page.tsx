@@ -57,7 +57,7 @@ const HistorySidebar = dynamic(() => import("@/components/dashboard/HistorySideb
 
 // Mode-specific panels are code-split out of the initial client bundle. A first-
 // run visitor lands on phone mode, but statically importing every mode's panel
-// pulls each one — and its heavy, mode-only dependencies — into the first payload
+// pulls each one, and its heavy, mode-only dependencies, into the first payload
 // the browser must download, parse and hydrate before the page is interactive:
 // the whole file-metadata engine (imageGray + exif + meta/*), the on-device ML
 // text weights (AiTextIntel), the crypto lab, the case report/doc system, and the
@@ -123,7 +123,7 @@ function ExampleChips({ items, onPick }: { items: string[]; onPick: (v: string) 
 // First-run orientation: a single dismissible card that points a brand-new
 // visitor at the few things worth knowing, then never shows again. Kept
 // deliberately light (one card, no multi-step spotlight overlay) so it guides
-// without getting in the way of the affordances that already exist — the boot
+// without getting in the way of the affordances that already exist, the boot
 // splash, the example chips, the ⌘K hint, and Help.
 function WelcomeTour({ onDismiss }: { onDismiss: () => void }) {
   const steps = [
@@ -172,7 +172,7 @@ function PageContent() {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("phone");
   // MUST start false on BOTH server and first client render (the server has no
-  // localStorage) — reading the flag here would cause a hydration mismatch. The
+  // localStorage), reading the flag here would cause a hydration mismatch. The
   // mount effect below flips it to true immediately for returning visitors, so
   // the boot animation is skipped after the first run (no full replay).
   const [booted, setBooted] = useState(false);
@@ -214,7 +214,7 @@ function PageContent() {
 
   // First-run orientation card. Defaults to hidden and is switched on from an
   // effect after mount (never during SSR, where there is no localStorage) so the
-  // server and first client render agree — the same hydration-safe pattern the
+  // server and first client render agree, the same hydration-safe pattern the
   // boot flag uses.
   const [showTour, setShowTour] = useState(false);
   const dismissTour = useCallback(() => {
@@ -222,7 +222,7 @@ function PageContent() {
     try { localStorage.setItem(TOUR_KEY, "1"); } catch { /* ignore */ }
   }, []);
 
-  // Session graph — every successful lookup seeds it with the primary identifier
+  // Session graph, every successful lookup seeds it with the primary identifier
   // AND the identifiers that result derived (a domain's IPs, an IP's reverse host,
   // an email's domain, …), so the graph fills with real relationships as you work.
   // It also survives a reload: hydrated from localStorage on mount and persisted
@@ -244,7 +244,7 @@ function PageContent() {
   }, []);
 
   // Hydrate the session graph from localStorage once on mount. Kept out of the
-  // initial useState (the server has no localStorage — reading it there would
+  // initial useState (the server has no localStorage, reading it there would
   // cause an SSR/first-render hydration mismatch). Merge, don't replace: a
   // deep-link lookup may have already added nodes before this effect runs.
   useEffect(() => {
@@ -265,7 +265,7 @@ function PageContent() {
     // run once on mount
   }, []);
 
-  // Persist the session graph on every change — but only after hydration, so the
+  // Persist the session graph on every change, but only after hydration, so the
   // initial empty state can never clobber a previously saved graph.
   useEffect(() => {
     if (!graphHydrated) return;
@@ -339,7 +339,7 @@ function PageContent() {
   // for a bare ?q= so older phone share links still work).
   //
   // The mode is restored even with no `q`. Bulk, Graph and Cases take no single
-  // query, so a link copied from one of those screens carries only ?mode=… —
+  // query, so a link copied from one of those screens carries only ?mode=…
   // and used to open on Phone, which made "COPY LINK" misleading on exactly the
   // three screens an analyst is most likely to be sharing with a colleague.
   const runDeep = useCallback(() => {
@@ -393,7 +393,7 @@ function PageContent() {
     try {
       if (localStorage.getItem(BOOTED_KEY) === "1") {
         // Returning visitor: skip the boot animation and run any deep link. This
-        // is a one-shot mount side effect, not derivable state — the rule flags
+        // is a one-shot mount side effect, not derivable state, the rule flags
         // the setBooted here, but the effect is the correct tool.
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setBooted(true);
@@ -428,7 +428,7 @@ function PageContent() {
     else if (m === "hash") void runHash(value);
   }, [runLookup, runEmail, runUsername, runIp, runDomain, runWallet, runHash]);
 
-  // Re-run the last dispatched lookup — the action behind the error card's RETRY
+  // Re-run the last dispatched lookup, the action behind the error card's RETRY
   // button, so a transient upstream failure is one click to recover from.
   const retryLast = useCallback(() => {
     if (lastRun) onQuickLookup(lastRun.mode, lastRun.value);
@@ -445,7 +445,7 @@ function PageContent() {
     else if (mode === "hash") { setHashStatus("idle"); setHashErr(""); }
   }, [mode]);
 
-  // Keyboard shortcuts: 1–8 switch mode, "/" focuses the input. Ignored while the
+  // Keyboard shortcuts: 1-8 switch mode, "/" focuses the input. Ignored while the
   // user is typing or holding a modifier (so ⌘K and normal input still work).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -470,7 +470,7 @@ function PageContent() {
       <MatrixRain />
 
       <div className="relative z-10 min-h-screen flex flex-col">
-        {/* Update bar — full width across the very top, shown only when a genuine
+        {/* Update bar, full width across the very top, shown only when a genuine
             newer release exists (same shared check as the header button). */}
         <UpdateBanner />
 
@@ -540,8 +540,8 @@ function PageContent() {
           {!isBooting && showTour && <WelcomeTour onDismiss={dismissTour} />}
 
           {/* relative z-10 on the input card: lift it above the sibling cards below
-              it (History, results) so the country dropdown — trapped in this card's
-              backdrop-filter stacking context — overlays them instead of being
+              it (History, results) so the country dropdown, trapped in this card's
+              backdrop-filter stacking context, overlays them instead of being
               painted under. Stays below the sticky header (z-20). */}
           {!isBooting && (
             <div className="terminal-card holo p-4 sm:p-5 mb-4 space-y-4 relative z-10">
@@ -635,17 +635,17 @@ function PageContent() {
             </div>
           )}
 
-          {/* History — phone mode only */}
+          {/* History, phone mode only */}
           {!isBooting && mode === "phone" && (
             <div className="mb-4"><HistorySidebar onSelect={runLookup} currentE164={currentE164} /></div>
           )}
 
-          {/* Email header trace — always available in email mode (no lookup needed) */}
+          {/* Email header trace, always available in email mode (no lookup needed) */}
           {!isBooting && mode === "email" && (
             <div className="mb-4"><PanelErrorBoundary label="Header trace"><EmailHeaderTracePanel onIpLookup={(ip) => { setMode("ip"); void runIp(ip); }} /></PanelErrorBoundary></div>
           )}
 
-          {/* Crypto workbench — always available in hash mode (no lookup needed):
+          {/* Crypto workbench, always available in hash mode (no lookup needed):
               hash, encode and encrypt/decrypt any text locally, alongside the
               digest-reputation lookup above. */}
           {!isBooting && mode === "hash" && (
@@ -697,7 +697,7 @@ function PageContent() {
             </div>
           )}
 
-          {/* Results — each can pin its primary + derived identifiers to a case in one click */}
+          {/* Results, each can pin its primary + derived identifiers to a case in one click */}
           {mode === "phone"    && phoneStatus === "done" && phoneResult && <PanelErrorBoundary label="Phone results"><div className="mt-6 flex justify-end"><AddToCase entities={entitiesFromPhone(phoneResult)} evidence={{ mode: "phone", identifier: phoneResult.input.e164, payload: phoneResult }} edges={edgesFromPivots({ kind: "phone", value: phoneResult.input.e164 }, pivotsFromPhone(phoneResult))} snapshot={{ kind: "phone", value: phoneResult.input.e164, facts: factsFromPhone(phoneResult), fromCache: phoneResult.cachedAt !== undefined }} /></div><ResultsDashboard data={phoneResult} onUsernameSweep={(h) => { setMode("username"); void runUsername(h); }} onEmailLookup={(e) => { setMode("email"); void runEmail(e); }} /><div className="mt-4"><AutoPivots pivots={pivotsFromPhone(phoneResult)} onRun={onQuickLookup} /></div><div className="mt-4"><AiAnalysisPanel input={{ kind: "phone", data: phoneResult }} /></div></PanelErrorBoundary>}
           {mode === "email"    && emailStatus === "done" && emailResult && <PanelErrorBoundary label="Email results"><div className="mt-6 flex justify-end"><AddToCase entities={entitiesFromEmail(emailResult)} evidence={{ mode: "email", identifier: emailResult.email, payload: emailResult }} edges={edgesFromPivots({ kind: "email", value: emailResult.email }, pivotsFromEmail(emailResult))} snapshot={{ kind: "email", value: emailResult.email, facts: factsFromEmail(emailResult), fromCache: emailResult.cachedAt !== undefined }} /></div><EmailResultsDashboard data={emailResult} onUsernameSweep={(h) => { setMode("username"); void runUsername(h); }} /><div className="mt-4"><AutoPivots pivots={pivotsFromEmail(emailResult)} onRun={onQuickLookup} /></div><div className="mt-4"><AiAnalysisPanel input={{ kind: "email", data: emailResult }} /></div></PanelErrorBoundary>}
           {mode === "username" && userStatus === "done"  && userResult  && <PanelErrorBoundary label="Username results"><div className="mt-6 flex justify-end"><AddToCase entities={entitiesFromUsername(userResult)} evidence={{ mode: "username", identifier: userResult.username, payload: userResult }} edges={edgesFromPivots({ kind: "username", value: userResult.username }, pivotsFromUsername(userResult))} snapshot={{ kind: "username", value: userResult.username, facts: factsFromUsername(userResult), fromCache: userResult.cachedAt !== undefined }} /></div><UsernameResultsDashboard data={userResult} /><div className="mt-4"><AutoPivots pivots={pivotsFromUsername(userResult)} onRun={onQuickLookup} /></div><div className="mt-4"><AiAnalysisPanel input={{ kind: "username", data: userResult }} /></div></PanelErrorBoundary>}

@@ -75,8 +75,8 @@ export const aiAnalystBody = z.object({
 // ── Rejections that say what is wrong ────────────────────────────────────────
 //
 // Every 400 from a lookup route used to read `{"error":"Invalid request body"}`
-// and nothing else. Posting `{"phone":"+12024561111"}` to the phone endpoint —
-// whose field is `number` — got that, and the caller had no way to tell a
+// and nothing else. Posting `{"phone":"+12024561111"}` to the phone endpoint
+// whose field is `number`, got that, and the caller had no way to tell a
 // misspelled field from a rejected value. So a rejection now names the field and
 // says what it expected, which is the difference between a usable API and one
 // you debug by reading the source.
@@ -102,7 +102,7 @@ export type CappedBody =
  * Read and parse a JSON body, refusing at `limit` bytes.
  *
  * The bytes are counted as they arrive, which is the only check a client cannot
- * opt out of — see bodyLimits.ts for what a chunked request does to the
+ * opt out of, see bodyLimits.ts for what a chunked request does to the
  * Content-Length check upstream.
  *
  * A request with no `body` stream falls back to the runtime's own `json()`:
@@ -204,7 +204,7 @@ export async function parseBody<T>(
 }
 
 // ── IP validation ────────────────────────────────────────────────────────────
-// Node's built-in resolver is fully RFC-correct — it accepts compressed IPv6
+// Node's built-in resolver is fully RFC-correct, it accepts compressed IPv6
 // (hex groups on BOTH sides of "::", e.g. 2606:4700:4700::1111) that a naive
 // regex misses, and rejects malformed input. Returns 4, 6, or 0.
 

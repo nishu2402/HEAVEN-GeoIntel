@@ -35,7 +35,7 @@ export function detectHash(hash: string): HashInfo {
 
   const h = hash.trim();
 
-  // MySQL 4.1+  *<40 uppercase hex>  — must be checked BEFORE the generic "*"
+  // MySQL 4.1+  *<40 uppercase hex>, must be checked BEFORE the generic "*"
   // partial-plaintext test below, which would otherwise swallow it (a leading
   // "*" + 40 hex is an unambiguous MySQL hash, not a masked password).
   if (/^\*[0-9A-F]{40}$/.test(h)) {
@@ -49,7 +49,7 @@ export function detectHash(hash: string): HashInfo {
     };
   }
 
-  // Partial password (e.g. "p****d") — not a hash at all
+  // Partial password (e.g. "p****d"), not a hash at all
   if (h.includes("*")) {
     return {
       algorithm: "Partial Plaintext",
@@ -145,10 +145,10 @@ export function detectHash(hash: string): HashInfo {
     };
   }
 
-  // NTLM — 32 hex chars, but we can check for known NTLM signatures
-  // (We can't distinguish MD5 from NTLM by length alone — flag both)
+  // NTLM, 32 hex chars, but we can check for known NTLM signatures
+  // (We can't distinguish MD5 from NTLM by length alone, flag both)
 
-  // Pure hex string — classify by length
+  // Pure hex string, classify by length
   if (/^[0-9a-f]+$/i.test(h)) {
     switch (h.length) {
       case 32:

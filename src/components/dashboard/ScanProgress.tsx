@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import type { Mode } from "@/lib/client/modes";
 
 // Honest progress for a running lookup. The client can't know per-source progress
-// (the server fans out in parallel), so we DON'T fake an "X of N" counter — we
+// (the server fans out in parallel), so we DON'T fake an "X of N" counter, we
 // show what's being queried + an elapsed timer + an indeterminate bar, so a slow
 // lookup feels alive instead of frozen. No fabricated numbers.
 const LABEL: Partial<Record<Mode, string>> = {
@@ -37,7 +37,7 @@ export default function ScanProgress({ mode }: { mode: Mode }) {
         </div>
         <span className="text-[11px] font-mono text-[var(--hv-ink-dim)] shrink-0 tabular-nums">{elapsed}s</span>
       </div>
-      {/* Indeterminate sweep — honest "still working", not a fake percentage */}
+      {/* Indeterminate sweep, honest "still working", not a fake percentage */}
       <div className="w-full h-1 bg-[var(--hv-glass-border)] rounded overflow-hidden">
         <div className="h-full w-1/3 rounded hv-scan-sweep" style={{ background: "linear-gradient(90deg,transparent,var(--hv-cyan),transparent)" }} />
       </div>

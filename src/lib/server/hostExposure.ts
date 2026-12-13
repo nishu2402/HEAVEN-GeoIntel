@@ -2,13 +2,13 @@
 //
 // Shodan's InternetDB and GreyNoise's Community endpoint both answer about one
 // address without a key. They lived inline in the IP route, which meant domain
-// mode resolved an A record and then said nothing about it — the tool knew how
+// mode resolved an A record and then said nothing about it, the tool knew how
 // to ask "what is exposed on this host?" and never asked it about the hosts it
 // had just discovered itself. One module now backs both modes.
 //
 // Neither source gets a second opinion: if InternetDB is down, those fields are
 // honestly empty and the source strip says so. `null` here always means "not
-// learned", never "none" — a host with no open ports and a host we could not ask
+// learned", never "none", a host with no open ports and a host we could not ask
 // about must not render the same way.
 
 import { fetchBudgeted } from "./upstreamBudget";
@@ -54,7 +54,7 @@ export const EMPTY_EXPOSURE: HostExposure = {
   isTor: null, isVpn: null, isProxy: null,
 };
 
-/** True when anything at all was learned — the "partial result is still a result" test. */
+/** True when anything at all was learned, the "partial result is still a result" test. */
 export function hasExposure(e: HostExposure): boolean {
   return e.ports !== null || e.vulns !== null || e.hostnames !== null || e.tags !== null || e.greyNoise !== null;
 }
@@ -64,7 +64,7 @@ export function hasExposure(e: HostExposure): boolean {
  * answer contributes nulls and a provenance row saying why.
  *
  * GreyNoise answers 404 for an address it has never observed, which is a real
- * answer ("not seen scanning") rather than a failure — so 404 counts as ok.
+ * answer ("not seen scanning") rather than a failure, so 404 counts as ok.
  *
  * GreyNoise's community endpoint only knows IPv4. Asked about an IPv6 address
  * it answers 400 "Request is not a valid routable IPv4 address", which every

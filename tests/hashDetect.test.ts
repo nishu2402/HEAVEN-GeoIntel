@@ -5,7 +5,7 @@ import {
   CRACK_DIFFICULTY_COLOR,
 } from "@/lib/analysis/hashDetect";
 
-// Locks hash-type identification — a wrong algorithm label is a false verdict.
+// Locks hash-type identification, a wrong algorithm label is a false verdict.
 // Includes the regression guard for the MySQL 4.1 bug: a "*"+40-hex string was
 // swallowed by the generic partial-plaintext ("*") branch and mislabelled.
 

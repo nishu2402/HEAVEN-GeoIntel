@@ -4,13 +4,13 @@
 // on arbitrary pasted or extracted text, entirely in-process with no network and
 // no API key:
 //
-//   1. entity extraction  — pull the identifiers a text already contains
+//   1. entity extraction, pull the identifiers a text already contains
 //      (emails, IPs, domains, URLs, crypto wallets, file hashes, E.164 phones,
 //      @handles), each verbatim from the input and shape-validated.
-//   2. text classification — a small bag-of-words model with checked-in weights
+//   2. text classification, a small bag-of-words model with checked-in weights
 //      that labels the topic (credentials, network, financial, threat, personal)
 //      so an analyst can triage a wall of pasted text at a glance.
-//   3. language identification — script + stopword profiles, also bundled.
+//   3. language identification, script + stopword profiles, also bundled.
 //
 // The founding rule of the whole AI layer holds here without exception: nothing
 // is invented. Every extracted entity is a substring of the input that passed a
@@ -41,7 +41,7 @@ export interface MlEntity {
 // The common public suffixes a bare token must end in to be read as a domain.
 // This is the precision guard: without it "report.pdf" or "config.yaml" would be
 // extracted as domains. Emails and URLs carry their own unambiguous host, so
-// they are NOT gated on this set — only free-standing tokens are.
+// they are NOT gated on this set, only free-standing tokens are.
 const COMMON_TLDS = new Set([
   "com", "net", "org", "io", "co", "gov", "edu", "mil", "int", "info", "biz",
   "app", "dev", "xyz", "online", "site", "tech", "cloud", "ai", "me", "tv",
@@ -92,7 +92,7 @@ interface Pattern {
  * EMAIL_RE and DOMAIN_RE both open with an unanchored, greedy character class,
  * so a backtracking engine restarts them at every position inside a run and the
  * cost grows with the SQUARE of that run's length. Measured on this machine:
- * 100 KB of "a." repeated took 14.6 s, 200 KB took 58.8 s — and extraction runs
+ * 100 KB of "a." repeated took 14.6 s, 200 KB took 58.8 s, and extraction runs
  * synchronously on every keystroke of the text panel, so one pasted base64 blob
  * froze the tab. Text with whitespace in it was never affected (200 KB of a
  * realistic dump: 104 ms), which is what makes bounding the RUN rather than the
@@ -100,7 +100,7 @@ interface Pattern {
  *
  * Nothing real is lost. The longest value either pattern can legitimately
  * produce is an address (254 bytes, RFC 5321) or a hostname (253, RFC 1035), so
- * a run this long holds no email or domain worth reporting — and any it did
+ * a run this long holds no email or domain worth reporting, and any it did
  * contain would come back with the surrounding blob glued onto its front, since
  * the local-part class would happily eat it.
  */
@@ -196,13 +196,13 @@ export interface TextClassification {
   category: TextCategory;
   /** Share of total weight the winner holds, in [0,1]. 0 when neutral. */
   confidence: number;
-  /** Every non-zero category, strongest first — the explainability trail. */
+  /** Every non-zero category, strongest first, the explainability trail. */
   scores: CategoryScore[];
 }
 
 // The bundled "model": the words that vote for each topic. Weights are small
 // integers reflecting how strongly a term implies its category. This is a
-// deliberately legible Naive-Bayes-shaped table, not a black box — an analyst
+// deliberately legible Naive-Bayes-shaped table, not a black box, an analyst
 // can read exactly why a paste was labelled the way it was.
 const KEYWORD_WEIGHTS: Record<Exclude<TextCategory, "neutral">, Record<string, number>> = {
   credentials: {
@@ -210,7 +210,7 @@ const KEYWORD_WEIGHTS: Record<Exclude<TextCategory, "neutral">, Record<string, n
     credentials: 3, hash: 1, combo: 3, dump: 2, leak: 2, plaintext: 3,
     bcrypt: 2, md5: 1, sha1: 1, cracked: 2, hashcat: 3, wordlist: 2,
     // A breach is where leaked credentials come from, so the term votes here too
-    // (it also votes for `threat` below) — a word may belong to several topics.
+    // (it also votes for `threat` below), a word may belong to several topics.
     breach: 1,
   },
   network: {
@@ -253,7 +253,7 @@ function tokenize(text: string): string[] {
 
 /**
  * Label the topic of a block of text. Pure. When no keyword fires the result is
- * `neutral` with confidence 0 — the model never forces a category onto text that
+ * `neutral` with confidence 0, the model never forces a category onto text that
  * gave it no evidence.
  */
 export function classifyText(text: string): TextClassification {

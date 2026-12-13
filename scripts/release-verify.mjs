@@ -7,7 +7,7 @@
  * `tests/versionSync.test.ts` holds every file in the repo to `APP_VERSION`.
  * What it cannot see is git: a tag is created outside the working tree, so a
  * perfectly consistent tree can still be published under a tag that points at
- * the commit BEFORE the version bump. That has happened twice in this repo —
+ * the commit BEFORE the version bump. That has happened twice in this repo
  * v2.0.0 landed on the commit before its own doc fixes, and v2.0.1 on a commit
  * still declaring 2.0.0 and still carrying the vulnerable lockfile it claimed
  * to fix. Nobody notices, because everything on disk looks right.
@@ -15,7 +15,7 @@
  * So this checks the tag itself: what does `git show <tag>:...` actually
  * contain? Run it after tagging and before writing the release notes.
  *
- * Plain Node, no imports from src/ — it must run on any Node the project
+ * Plain Node, no imports from src/, it must run on any Node the project
  * supports, and it must work when the checkout is mid-release.
  */
 
@@ -105,7 +105,7 @@ if (tagged) {
 //
 // Not a check, deliberately: this is meant to be run BEFORE pushing, so an
 // unpushed tag is the expected state and must not fail. It decides the closing
-// message instead — what remains, in the exact commands that do it.
+// message instead, what remains, in the exact commands that do it.
 const remote = (() => {
   // One network call, capped: a pre-flight must not hang because a laptop is
   // on a captive-portal wifi.
@@ -203,7 +203,7 @@ if (failed > 0) {
 } else if (remote === null) {
   // Every other branch below is a claim about origin. Without origin, the only
   // honest thing to say is that the tree is ready and the release state is
-  // unknown — stating "not published" here would be the same unbacked verdict
+  // unknown, stating "not published" here would be the same unbacked verdict
   // this section exists to stop printing.
   console.log(`\nReady. Could not reach origin, so whether ${tag} is already released is unknown:\n`);
   console.log(`    git ls-remote origin refs/tags/${tag}\n`);

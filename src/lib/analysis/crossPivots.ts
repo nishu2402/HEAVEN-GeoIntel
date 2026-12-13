@@ -6,7 +6,7 @@
 // The receiving API re-validates, so these err toward "offer the pivot"; they
 // only suppress the clearly-useless cases (bad shapes, PTR arpa zones).
 
-/** Loose IPv4/IPv6 shape check — the IP-lookup API re-validates strictly. */
+/** Loose IPv4/IPv6 shape check, the IP-lookup API re-validates strictly. */
 function looksLikeIp(v: string): boolean {
   if (/^(\d{1,3}\.){3}\d{1,3}$/.test(v)) {
     return v.split(".").every((o) => {

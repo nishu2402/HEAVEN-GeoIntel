@@ -16,7 +16,7 @@ const fmt = (ms: number) => new Date(ms).toLocaleString();
  *
  * Monitoring used to stop at a manual re-run: the snapshot history knew a
  * breach count had grown and nothing ever said so. This is the read-out, and it
- * needs no delivery channel to be useful — a webhook (CHANGE_WEBHOOK_URL) is
+ * needs no delivery channel to be useful, a webhook (CHANGE_WEBHOOK_URL) is
  * the optional half.
  *
  * A first observation is counted as a baseline, never rendered as a change:

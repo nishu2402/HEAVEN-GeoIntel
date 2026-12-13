@@ -1,8 +1,8 @@
 // ── Result → case entities ───────────────────────────────────────────────────
 // One-click "turn this lookup into a linked case". Each extractor pulls the
-// primary identifier PLUS the high-signal identifiers a result already derived —
+// primary identifier PLUS the high-signal identifiers a result already derived
 // a domain's resolved IPs, an IP's reverse host, an email's domain, a username's
-// confirmed profile handles — so pinning a single result seeds the case graph
+// confirmed profile handles, so pinning a single result seeds the case graph
 // with real edges. Pure + deterministic; the primary is always element 0, the
 // rest are "related". Deduped (kind + lowercased value); noisy/low-signal data
 // (e.g. a domain's long subdomain list) is deliberately left out.
@@ -53,7 +53,7 @@ export function entitiesFromEmail(d: EmailLookupResponse): ExtractedEntity[] {
 export function entitiesFromUsername(d: UsernameLookupResponse): ExtractedEntity[] {
   return dedupe([
     { kind: "username", value: d.username },
-    // Confirmed API profiles — the handle can differ in case/spelling from the query.
+    // Confirmed API profiles, the handle can differ in case/spelling from the query.
     ...d.profiles.map((p) => ({ kind: "username" as const, value: p.handle })),
   ]);
 }

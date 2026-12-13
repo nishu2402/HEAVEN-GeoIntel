@@ -10,7 +10,7 @@ import { useUpdateCheck } from "@/lib/update/updateStore";
  * It reads the same shared check the header button reads, so the two are always
  * in agreement, and it appears only when that check reports a genuine newer
  * release. Dismiss is remembered per version: closing the bar for v3.1.0 hides
- * it until a still-newer release ships, at which point it returns — the analyst
+ * it until a still-newer release ships, at which point it returns, the analyst
  * is told about the next update, not nagged about the one they already saw.
  */
 

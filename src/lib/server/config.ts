@@ -1,7 +1,7 @@
 // ── Runtime configuration ────────────────────────────────────────────────────
 // Every operational knob that used to be a compile-time constant lives here and
 // reads from the environment, with the historical hardcoded value as its
-// default. Nothing changes behaviour out of the box — but an operator can now
+// default. Nothing changes behaviour out of the box, but an operator can now
 // tune limits, TTLs and timeouts for a real investigation without editing
 // TypeScript and rebuilding.
 //
@@ -46,7 +46,7 @@ export interface RateLimitConfig {
 export function rateLimitConfig(): RateLimitConfig {
   return {
     // 10/min (the pre-1.4 value) throttled a single multi-pivot investigation.
-    // 60/min is one lookup per second sustained — comfortable for a human,
+    // 60/min is one lookup per second sustained, comfortable for a human,
     // still far below what would exhaust a free upstream tier.
     max: intFromEnv("RATE_LIMIT_MAX", 60, 1, 100_000),
     windowMs: intFromEnv("RATE_LIMIT_WINDOW_MS", MINUTE, 1_000, 60 * MINUTE),
@@ -81,7 +81,7 @@ export function emailCacheConfig(): CacheConfig {
  * Shorter by default than phone or email (1 h vs 24 h) because an IP's
  * *exposure* is the volatile part of the answer: a host's open ports and
  * GreyNoise classification can change within a day, while a phone number's
- * carrier and country do not. Long enough to cover a working session — which
+ * carrier and country do not. Long enough to cover a working session, which
  * is what protects ip-api.com's 45-requests-per-minute budget from a repeated
  * lookup, a page refresh, or a shared result link being opened again.
  */

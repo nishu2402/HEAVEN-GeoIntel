@@ -94,7 +94,7 @@ describe("OFAC sanctioned addresses", () => {
   });
 
   it("matches a listed address and names the designated entity", () => {
-    // A real listing from the snapshot, looked up the way the route does —
+    // A real listing from the snapshot, looked up the way the route does
     // including with the case flipped, since an EIP-55 variant of an address is
     // the same address.
     const sample = sanctionsFor("123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX");

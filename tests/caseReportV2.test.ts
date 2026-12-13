@@ -5,8 +5,8 @@ import {
 } from "@/lib/analysis/caseReport";
 import type { InvestigationCase } from "@/lib/types";
 
-// Phase 4.7: the export is now "everything the case knows" — identifiers, the
-// derived graph, and the change history — under schema v2, while v1 reports
+// Phase 4.7: the export is now "everything the case knows", identifiers, the
+// derived graph, and the change history, under schema v2, while v1 reports
 // exported before the change must still verify as untampered.
 
 const base: InvestigationCase = {
@@ -178,7 +178,7 @@ describe("import verification across schema versions", () => {
     expect(check.case!.edges).toHaveLength(2);
     expect(check.case!.snapshots).toHaveLength(3);
     // The hash covers the CANONICAL payload, so junk that doesn't survive
-    // sanitisation leaves it matching — correct about the case, but silent
+    // sanitisation leaves it matching, correct about the case, but silent
     // about the file. `dropped` is what makes the edit visible.
     expect(check.tampered).toBe(false);
     expect(check.dropped).toBe(7);

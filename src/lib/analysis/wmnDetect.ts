@@ -43,7 +43,7 @@ export function needsBody(site: WmnContract): boolean {
 }
 
 /**
- * Classify one probe. `body` may be a prefix of the response — the markers are
+ * Classify one probe. `body` may be a prefix of the response, the markers are
  * near the top of the document in practice, and an unbounded read would let one
  * site stall a sweep.
  *

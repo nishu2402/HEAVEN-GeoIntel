@@ -1,14 +1,14 @@
-// ── Perceptual avatar hashing — pure dHash + cross-platform correlation ──────
+// ── Perceptual avatar hashing, pure dHash + cross-platform correlation ──────
 //
 // When the same person reuses one profile photo across platforms, the images are
-// often re-encoded, resized or lightly cropped — so a byte hash won't match, but
+// often re-encoded, resized or lightly cropped, so a byte hash won't match, but
 // a PERCEPTUAL hash will. dHash (difference hash) captures the gradient
 // structure of an image in 64 bits; two versions of the same photo stay within a
 // few bits of each other, while unrelated photos are far apart.
 //
 // This module is pure: it works on already-grayscaled pixels, so it is fully
 // unit-tested. Turning an <img> into those pixels (canvas draw + getImageData)
-// is browser glue that lives in the panel — and it is best-effort, because a
+// is browser glue that lives in the panel, and it is best-effort, because a
 // cross-origin avatar whose host sends no CORS header taints the canvas and
 // cannot be read. A correlation is only ever asserted from a real perceptual
 // match, never guessed, so an unreadable avatar simply drops out.
@@ -62,7 +62,7 @@ export interface AvatarCluster {
 
 /**
  * Cluster avatars whose perceptual hashes are within `maxDistance` bits, keeping
- * only clusters that span at least two DISTINCT platforms — the signal that
+ * only clusters that span at least two DISTINCT platforms, the signal that
  * matters ("the same photo on GitHub and GitLab"). Single-linkage union-find.
  */
 export function correlateAvatars(items: HashedAvatar[], maxDistance = 8): AvatarCluster[] {

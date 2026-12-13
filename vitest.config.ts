@@ -18,15 +18,15 @@ export default defineConfig({
     // Hard guard: route handlers write through HV_DATA_DIR (audit log, cases,
     // API keys). Without a default here, any test that exercises a route
     // WITHOUT setting its own temp dir writes into the developer's real ./.data
-    // — silently polluting their cases and audit log. Point the whole run at a
+    // silently polluting their cases and audit log. Point the whole run at a
     // throwaway directory; suites that need isolation still set their own.
     env: { HV_DATA_DIR: path.resolve(import.meta.dirname, ".vitest-data") },
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
       // Everything that ships is gated at 100%: the pure logic layer, every
-      // route handler, the proxy, and — since the last component was brought
-      // under it — the whole component tree.
+      // route handler, the proxy, and, since the last component was brought
+      // under it, the whole component tree.
       //
       // Components used to be listed here one file at a time, which is a list
       // that silently omits whatever nobody remembered to add: a new panel with
@@ -38,7 +38,7 @@ export default defineConfig({
         "src/lib/**/*.ts",
         // The highest-risk code in the repo: every outbound fetch lives in a
         // route handler, and the CSRF + auth gate lives in proxy.ts. These were
-        // outside the gate until 1.4 — tests existed, but nothing enforced that
+        // outside the gate until 1.4, tests existed, but nothing enforced that
         // they covered the error paths.
         "src/app/api/**/route.ts",
         "src/proxy.ts",

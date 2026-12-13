@@ -1,4 +1,4 @@
-// ── Anomaly detection — cross-field combinations worth a callout ─────────────
+// ── Anomaly detection, cross-field combinations worth a callout ─────────────
 //
 // A single signal is a fact; an anomaly is a COMBINATION of facts whose joint
 // meaning is greater than either alone (a password both breached and captured by

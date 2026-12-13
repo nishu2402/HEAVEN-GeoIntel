@@ -1,4 +1,4 @@
-// ── Explainable risk model — a logistic scorer over the signal features ──────
+// ── Explainable risk model, a logistic scorer over the signal features ──────
 //
 // This is deliberately a linear-logistic model with hand-set, checked-in
 // coefficients rather than a black box: score = sigmoid(bias + Σ wᵢ·intensityᵢ),
@@ -8,7 +8,7 @@
 // future trained model can replace the constants without touching a caller.
 //
 // Pure and deterministic: same signals in, same assessment out. It invents no
-// data — it only weighs the signals signals.ts already grounded in real fields.
+// data, it only weighs the signals signals.ts already grounded in real fields.
 
 import type { Signal, SignalCategory } from "./signals";
 

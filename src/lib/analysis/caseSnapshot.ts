@@ -1,13 +1,13 @@
 // ── Case snapshots + diffing ─────────────────────────────────────────────────
 //
-// "Re-run this case and show me what changed" — the thing that turns a one-shot
+// "Re-run this case and show me what changed", the thing that turns a one-shot
 // lookup console into monitoring. A breach count that grew, a subdomain that
 // appeared, a port that opened: those are the events an analyst cares about,
 // and none of them were observable before.
 //
 // A snapshot is deliberately NOT the whole response. Storing full results would
 // balloon the case file and keep PII on disk forever. Instead each summariser
-// reduces a lookup to a handful of scalar `facts` — the values worth watching —
+// reduces a lookup to a handful of scalar `facts`, the values worth watching
 // which is all a diff needs and is cheap to keep.
 //
 // Everything here is pure: no clock, no network. The caller supplies `takenAt`.
@@ -37,10 +37,10 @@ export interface SnapshotDiff {
   /** When the snapshot we compared against was taken; null on the first one. */
   previousAt: number | null;
   currentAt: number;
-  /** True when this is the first snapshot — nothing to compare, not "no change". */
+  /** True when this is the first snapshot, nothing to compare, not "no change". */
   baseline: boolean;
   changes: FactChange[];
-  /** True when either side came from the result cache — see CaseSnapshot. */
+  /** True when either side came from the result cache, see CaseSnapshot. */
   cacheInvolved: boolean;
 }
 
@@ -166,7 +166,7 @@ export function factsFromDomain(d: DomainLookupResponse): Facts {
 
 /**
  * Compare two fact bags. Union of both key sets, so a fact that APPEARS and one
- * that DISAPPEARS are both reported — a source going dark is itself a finding.
+ * that DISAPPEARS are both reported, a source going dark is itself a finding.
  */
 export function diffFacts(prev: Facts, next: Facts): FactChange[] {
   const keys = Array.from(new Set([...Object.keys(prev), ...Object.keys(next)])).sort();
@@ -181,7 +181,7 @@ export function diffFacts(prev: Facts, next: Facts): FactChange[] {
 
 /**
  * Diff a new snapshot against the most recent earlier one for the SAME
- * identifier. `history` may hold snapshots for many identifiers — only matching
+ * identifier. `history` may hold snapshots for many identifiers, only matching
  * kind+value (case-insensitive) are considered.
  */
 export function diffSnapshot(history: CaseSnapshot[], next: CaseSnapshot): SnapshotDiff {
@@ -210,7 +210,7 @@ export function appendSnapshot(history: CaseSnapshot[], next: CaseSnapshot, keep
   const mine = history.filter((s) => `${s.kind}:${s.value.toLowerCase()}` === key);
 
   // `keep` counts the incoming snapshot, so with keep=5 and 5 already stored we
-  // drop exactly one — the oldest.
+  // drop exactly one, the oldest.
   const dropCount = Math.max(0, mine.length + 1 - keep);
   const dropped = new Set(mine.slice(0, dropCount));
 

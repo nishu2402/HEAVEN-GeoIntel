@@ -4,13 +4,13 @@
 //
 //   `src/proxy.ts`  rejects early on Content-Length. Cheap, and it spares the
 //                   runtime from buffering a body it is only going to throw
-//                   away — but a client picks whether to send that header at
+//                   away, but a client picks whether to send that header at
 //                   all, so this is a courtesy, not a gate.
 //   `parseBody`     counts the bytes as they arrive. This is the real gate.
 //                   Measured against the built server before it existed: a
 //                   `Transfer-Encoding: chunked` POST carries no Content-Length,
 //                   walked straight past the proxy, and was buffered whole up to
-//                   somewhere between 8 and 16 MB — about thirty times the
+//                   somewhere between 8 and 16 MB, about thirty times the
 //                   documented cap, from an unauthenticated caller.
 //
 // The default is deliberately small; the largest ordinary request is a bulk job

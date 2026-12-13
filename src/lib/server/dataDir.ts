@@ -2,7 +2,7 @@ import path from "node:path";
 
 // ── Where all file-backed state lives ────────────────────────────────────────
 // One definition shared by the audit log, the case store, the key store and the
-// dataset overlays — they previously each carried their own copy of this line,
+// dataset overlays, they previously each carried their own copy of this line,
 // so a change to the resolution rule had to be made in four places.
 //
 // Resolved lazily on every call, never captured at module load, so an operator

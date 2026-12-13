@@ -7,7 +7,7 @@ import QrCodePanel from "@/components/osint/QrCodePanel";
 import type { CountryIntel } from "@/lib/data/countryIntel";
 import type { LookupResponse } from "@/lib/types";
 
-// `qrcode` draws to a real canvas, which jsdom has no backend for — swap it for
+// `qrcode` draws to a real canvas, which jsdom has no backend for, swap it for
 // a promise we control so both the ready and the failure path are exercised.
 const toCanvas = vi.fn();
 vi.mock("qrcode", () => ({ default: { toCanvas: (...a: unknown[]) => toCanvas(...a) } }));

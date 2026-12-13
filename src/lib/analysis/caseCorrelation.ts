@@ -1,7 +1,7 @@
 // ── Cross-case entity correlation ────────────────────────────────────────────
 // The investigation-platform view of the case store: which identifiers show up
 // in more than one case. This is the "have I seen this before?" signal an
-// analyst wants — a phone/email/IP that links three separate investigations is
+// analyst wants, a phone/email/IP that links three separate investigations is
 // worth surfacing. Pure, offline, deterministic over the existing case data.
 
 import type { InvestigationCase, EntityKind } from "../types";
@@ -16,7 +16,7 @@ export interface CorrelatedEntity {
   value: string;
   /** The cases this entity appears in (>= 2), sorted by case name. */
   cases: CaseRef[];
-  /** Number of distinct cases — always >= 2. */
+  /** Number of distinct cases, always >= 2. */
   count: number;
 }
 

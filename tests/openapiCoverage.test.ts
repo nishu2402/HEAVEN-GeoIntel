@@ -7,8 +7,8 @@ import { SOURCES, SOURCES_BY_ID, sourceName, sourcesForMode } from "@/lib/source
 
 // The structural guarantee behind the generated spec: walk the App Router API
 // directory, extract every exported HTTP method, and require the registry to
-// match it EXACTLY. Adding a route without documenting it — or documenting one
-// that no longer exists — fails here rather than silently shipping a spec that
+// match it EXACTLY. Adding a route without documenting it, or documenting one
+// that no longer exists, fails here rather than silently shipping a spec that
 // lies about the API.
 
 const API_DIR = path.join(process.cwd(), "src/app/api");
@@ -122,8 +122,8 @@ describe("source manifest", () => {
       "Shodan InternetDB", "GreyNoise Community", "dns", "whois", "subdomains", "http", "wayback",
       "Mnemonic PDNS", "HackerTarget reverse IP", "GLEIF LEI",
     ]);
-    // Phone is the mode with the most keyed sources. Keyless it now runs two —
-    // Hudson Rock and LeakCheck — which is the whole point of Phase 3.2.
+    // Phone is the mode with the most keyed sources. Keyless it now runs two
+    // Hudson Rock and LeakCheck, which is the whole point of Phase 3.2.
     const phone = sourcesForMode("phone");
     expect(phone.map((s) => s.id)).toContain("hudsonRock");
     expect(phone.filter((s) => s.tier === "free").map((s) => s.id)).toEqual(["hudsonRock", "leakCheck"]);

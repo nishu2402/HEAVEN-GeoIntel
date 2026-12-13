@@ -72,7 +72,7 @@ export default function SourceTabs({ sources }: Props) {
             <div className="border border-t-0 border-[#00ff41]/20 bg-[#050505] p-4">
               {src.error === "NOT_CONFIGURED" ? (
                 <div className="text-center py-6">
-                  {/* Was #555 / #333 on #050505 — 2.7:1 and 1.6:1. The env-var
+                  {/* Was #555 / #333 on #050505-2.7:1 and 1.6:1. The env-var
                       name is the one thing an analyst needs to read here. */}
                   <div className="text-[var(--hv-muted-ink)] text-xs uppercase tracking-widest mb-1">NOT CONFIGURED</div>
                   <div className="text-[var(--hv-muted-ink)] text-xs font-mono">Set {SOURCE_ENV_HINT[key]} in .env.local</div>

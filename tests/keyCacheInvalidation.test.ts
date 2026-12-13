@@ -57,7 +57,7 @@ describe("adding or removing an API key invalidates cached results", () => {
     seedCaches();
     const before = cacheStats();
 
-    // Not in the allow-list, and an empty value — neither changes the key set.
+    // Not in the allow-list, and an empty value, neither changes the key set.
     expect(await setKey("NOT_A_REAL_KEY", "x")).toBe(false);
     expect(await setKey("IPQS_API_KEY", "   ")).toBe(false);
     expect(await clearKey("NOT_A_REAL_KEY")).toBe(false);
@@ -67,7 +67,7 @@ describe("adding or removing an API key invalidates cached results", () => {
 
   it("still invalidates when clearing a key that was never set", async () => {
     seedCaches();
-    // The name is valid but absent — the store is a no-op, yet dropping the
+    // The name is valid but absent, the store is a no-op, yet dropping the
     // caches is harmless and keeps the rule simple: valid mutation ⇒ invalidate.
     expect(await clearKey("HUNTER_API_KEY")).toBe(true);
     expect(cacheStats()).toEqual({ phone: 0, email: 0, ip: 0 });

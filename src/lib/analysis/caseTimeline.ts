@@ -3,7 +3,7 @@
 // when each identifier was pinned, when a relationship between two identifiers
 // was derived, and when a lookup was snapshotted for later diffing. Pure
 // derivation of the case's existing timestamps (createdAt · entity.addedAt ·
-// edge.addedAt · snapshot.takenAt) — no new state, no clock reads.
+// edge.addedAt · snapshot.takenAt), no new state, no clock reads.
 
 import type { InvestigationCase, EntityKind } from "../types";
 
@@ -11,7 +11,7 @@ export interface TimelineEvent {
   /** Epoch ms. */
   at: number;
   type: "created" | "entity" | "edge" | "snapshot";
-  /** Human label — "Case created", an identifier value, or "from → to". */
+  /** Human label, "Case created", an identifier value, or "from → to". */
   label: string;
   /** Present for `entity` and `snapshot`: the identifier kind (drives the dot colour). */
   entityKind?: EntityKind;

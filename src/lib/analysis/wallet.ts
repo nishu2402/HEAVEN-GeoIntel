@@ -1,10 +1,10 @@
-// ── Crypto wallet OSINT — pure address logic + response parsing ──────────────
+// ── Crypto wallet OSINT, pure address logic + response parsing ──────────────
 //
 // Detects the chain of a wallet address and turns keyless explorer responses
 // (mempool.space for Bitcoin, a public Ethereum JSON-RPC for Ethereum) into
 // analyst-facing balances and activity. Everything here is deterministic and
 // unit-tested; the network calls live in the route. Values are factual reads
-// off the public ledger, so there is no false-positive surface — an address
+// off the public ledger, so there is no false-positive surface, an address
 // either has a balance and a transaction history or it does not.
 //
 // ENS resolution (the on-chain namehash → resolver → addr/name dance) lives in

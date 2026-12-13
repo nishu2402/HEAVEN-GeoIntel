@@ -5,11 +5,11 @@ import { parseBody, pwnedPrefixBody } from "@/lib/server/validation";
 import { fetchPwnedRange } from "@/lib/server/pwnedRange";
 import { normalizePrefix } from "@/lib/analysis/pwnedPasswords";
 
-// ── Pwned Passwords range relay — keyless, k-anonymity ────────────────────────
+// ── Pwned Passwords range relay, keyless, k-anonymity ────────────────────────
 // The browser hashes the password locally and posts only the first 5 hex chars
 // of the SHA-1. This forwards that prefix to Have I Been Pwned's range endpoint
 // and returns the raw suffix list; the browser matches the suffix itself. The
-// password and its full hash never reach this server — only the prefix, which
+// password and its full hash never reach this server, only the prefix, which
 // maps to hundreds of candidates, so no single password is identifiable here.
 // What we audit is that same prefix: never a password, never PII.
 

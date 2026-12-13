@@ -5,7 +5,7 @@
 //
 //   • As identity evidence they are worthless, and worse than worthless when
 //     presented as a fact. A live lookup surfaced
-//     `mastodon.social/avatars/original/missing.png` as the subject's avatar —
+//     `mastodon.social/avatars/original/missing.png` as the subject's avatar
 //     that is the platform's own placeholder, shown for every account without a
 //     picture.
 //   • In a perceptual comparison they are actively misleading: two accounts that

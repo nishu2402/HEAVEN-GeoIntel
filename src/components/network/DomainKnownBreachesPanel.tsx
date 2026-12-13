@@ -13,7 +13,7 @@ const HOT = new Set(["Passwords", "Social security numbers", "Dates of birth", "
 
 /**
  * Breaches the offline HIBP catalog records for a domain. Renders nothing when
- * the catalog has none — domain mode is already dense, and a "no known breaches"
+ * the catalog has none, domain mode is already dense, and a "no known breaches"
  * box would read as reassurance the catalog cannot honestly give (it lists only
  * publicly catalogued breaches, not everything that ever happened to a domain).
  * The footer states plainly that this describes the domain, not its users today.

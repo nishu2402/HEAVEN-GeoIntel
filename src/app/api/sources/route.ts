@@ -6,7 +6,7 @@ import { cacheStats } from "@/lib/server/cache";
 import { rateLimitConfig, phoneCacheConfig, emailCacheConfig } from "@/lib/server/config";
 
 // Reports which data sources are active, which optional API keys are configured
-// (and HOW — added in the app vs. via .env), and what each source actually did
+// (and HOW, added in the app vs. via .env), and what each source actually did
 // the last time it was called. Never returns key values.
 //
 // The source list is DERIVED from src/lib/sources/manifest.ts rather than
@@ -24,7 +24,7 @@ interface SourceInfo {
   unlocks: string;
   modes: string[];
   signup?: string;
-  /** What happened on the most recent call — absent until the source is used. */
+  /** What happened on the most recent call, absent until the source is used. */
   lastSeen?: {
     ok: boolean;
     ms: number;

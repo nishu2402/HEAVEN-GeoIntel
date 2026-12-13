@@ -15,7 +15,7 @@ const Ctx = createContext<ThemeCtx>({ theme: "dark", mounted: false, toggle: () 
 const KEY = "heaven-geointel-theme";
 const THEME_EVENT = "hv-theme-changed";
 
-// The source of truth is the <html data-theme> attribute — set pre-paint by the
+// The source of truth is the <html data-theme> attribute, set pre-paint by the
 // anti-flash <head> script from localStorage. We read it through
 // useSyncExternalStore so the first client render matches the server-rendered
 // "dark" default (getServerSnapshot), then React swaps in the real theme after

@@ -1,5 +1,5 @@
 #!/bin/bash
-# HEAVEN-GeoIntel — register the global 'geointel' command.
+# HEAVEN-GeoIntel, register the global 'geointel' command.
 # Preference order: shell-function in RC file (no sudo) → /usr/local/bin if writable.
 set -e
 
@@ -31,7 +31,7 @@ echo "────────────────────────�
 echo "  Project: $PROJECT_DIR"
 echo ""
 
-# 1) /usr/local/bin if writable without sudo (cleanest — works in every shell)
+# 1) /usr/local/bin if writable without sudo (cleanest, works in every shell)
 if [ -w "/usr/local/bin" ]; then
   cat > "$INSTALL_PATH" <<SCRIPT
 #!/bin/bash

@@ -239,7 +239,7 @@ describe("<ResultsDashboard>", () => {
     const onUsernameSweep = vi.fn();
     const onEmailLookup = vi.fn();
     render(<ResultsDashboard data={lookup()} onUsernameSweep={onUsernameSweep} onEmailLookup={onEmailLookup} />);
-    // the stub echoes its prop keys — confirms both handlers were forwarded
+    // the stub echoes its prop keys, confirms both handlers were forwarded
     expect(screen.getByTestId("PhoneIdentity").textContent).toMatch(/onUsernameSweep/);
     expect(screen.getByTestId("PhoneIdentity").textContent).toMatch(/onEmailLookup/);
   });

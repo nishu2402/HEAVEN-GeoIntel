@@ -21,8 +21,8 @@ import type { EntityKind, InvestigationCase } from "@/lib/types";
 // DELETE ?all=1                → wipe ALL cases + audit log (delete my data)
 //
 // When CASE_PASSWORD is set, every route below except the `unlock` action
-// requires a valid unlock cookie (see lib/server/caseLock). Unset — the default
-// — leaves behaviour exactly as it was.
+// requires a valid unlock cookie (see lib/server/caseLock). Unset, the default
+// leaves behaviour exactly as it was.
 
 const KINDS: EntityKind[] = ["phone", "email", "username", "ip", "domain", "wallet", "hash"];
 
@@ -87,7 +87,7 @@ interface CaseAction {
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   // `import` carries a whole exported case, so this route reads past the default
-  // ceiling — and the count happens on the bytes, because a chunked request
+  // ceiling, and the count happens on the bytes, because a chunked request
   // brings no Content-Length for the proxy to have checked. See bodyLimits.ts.
   const read = await readJsonCapped(req, LARGE_MAX_BODY_BYTES);
   if (!read.ok) {
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
   const body = read.json as CaseAction;
 
-  // `unlock` is the one action that must work while locked — it is how you stop
+  // `unlock` is the one action that must work while locked, it is how you stop
   // being locked. Everything else goes through the guard.
   if (body.action === "unlock") {
     const secret = casePassword();

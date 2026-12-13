@@ -5,7 +5,7 @@
 // (mlSignals, the panel, the case briefing) depends ONLY on this interface and
 // its output types, never on how the inference is produced.
 //
-// The default binding is the keyless, bundled-weights model in textAnalysis.ts —
+// The default binding is the keyless, bundled-weights model in textAnalysis.ts
 // it needs no network and no key, so the app ships a working ML capability out
 // of the box. The port is the extension point: a heavier backend (a quantised
 // Transformers.js / ONNX model dropped into the app) can implement the same

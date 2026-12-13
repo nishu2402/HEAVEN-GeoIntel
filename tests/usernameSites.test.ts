@@ -23,14 +23,14 @@ describe("usernameSites catalog", () => {
   it("sites we cannot verify server-side are 'manual' (never auto-claimed)", () => {
     // Two reasons a site is manual, both verified with live probes of a real vs.
     // a nonexistent handle:
-    //   (a) a JS SPA / bot-wall that returns HTTP 200 for EVERYONE — a status
+    //   (a) a JS SPA / bot-wall that returns HTTP 200 for EVERYONE, a status
     //       check there would be a guaranteed false positive; and
     //   (b) an anti-bot challenge (Cloudflare/Anubis/Fastly) that 403s our
-    //       keyless server fetch for real and fake users alike — a status check
+    //       keyless server fetch for real and fake users alike, a status check
     //       there only ever yields "unknown" noise.
     //
     // Re-measured across 8 known-real and 6 known-absent handles rather than a
-    // single pair — which is what kept Kaggle, Last.fm and Telegram here.
+    // single pair, which is what kept Kaggle, Last.fm and Telegram here.
     // Kaggle returns 200 for absent handles too (false positives); Last.fm and
     // Telegram misreport real accounts as missing (false negatives). One
     // sample each had made all three look promotable.
@@ -58,12 +58,12 @@ describe("usernameSites catalog", () => {
       "Roblox", "itch.io", "Tumblr", "Keybase", "Linktree",
       "Buy Me a Coffee", "Wattpad",
       // Promoted out of `manual`: twitter.com answers a server-side GET with a
-      // clean 200/404 split — 8/8 real handles found, 6/6 absent handles not
+      // clean 200/404 split, 8/8 real handles found, 6/6 absent handles not
       // found, no false positives in either direction.
       "X / Twitter",
       // Trello was `manual` because trello.com/{u} is a client-rendered SPA that
       // answers 200 for everyone. api.trello.com/1/members/{u} is keyless and
-      // splits cleanly, so the sweep probes the API and shows the pretty URL —
+      // splits cleanly, so the sweep probes the API and shows the pretty URL
       // the same arrangement Medium already uses for its RSS feed.
       "Trello",
     ]) {

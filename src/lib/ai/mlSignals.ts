@@ -3,13 +3,13 @@
 // The bridge between the on-device text model (inference.ts) and the rest of the
 // app. It does two pure things:
 //
-//   1. insightsToEntities — map the extracted identifiers onto the five graph
+//   1. insightsToEntities, map the extracted identifiers onto the five graph
 //      entity kinds, so a paste of raw text seeds the session graph / a case the
 //      same way a finished lookup does. URL and email entities also contribute
 //      their host as a domain, because the host is the pivotable identifier.
 //      Wallets and hashes are surfaced in the panel but are not graph kinds, so
 //      they are intentionally not mapped here.
-//   2. summarizeInsights — a few grounded sentences describing what the model
+//   2. summarizeInsights, a few grounded sentences describing what the model
 //      found, never claiming more than the counts and the labelled topic.
 //
 // Both are deterministic and invent nothing: every entity is one the extractor

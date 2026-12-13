@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { isValidIp, ipVersion } from "@/lib/server/validation";
 
 // Regression guard for the IPv6 bug: the old hand-rolled regex rejected any
-// compressed address with hex groups on BOTH sides of "::" — which is how nearly
+// compressed address with hex groups on BOTH sides of "::", which is how nearly
 // every real IPv6 address is written, including the app's own placeholder. These
 // must stay accepted so /api/ip-lookup never 400s a valid address again.
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { notableBreaches, notableMeta } from "@/lib/data/breachCatalog";
 
-// ── Notable breaches reference — keyless, offline ─────────────────────────────
+// ── Notable breaches reference, keyless, offline ─────────────────────────────
 // Serves the vendored Wikipedia notable-breaches tier: the largest documented
 // government and institutional data breaches, by record count. Each row carries a
 // record count and year only, describes an incident the credential indexes never

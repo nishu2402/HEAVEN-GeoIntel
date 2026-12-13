@@ -5,7 +5,7 @@
 // get a login form, or a paywall. That is what a tier encodes.
 //
 // This lives in one module because the phone and email pivot panels had already
-// drifted apart — phone carried tiers and a filter, email carried neither, so
+// drifted apart, phone carried tiers and a filter, email carried neither, so
 // the same paid service (Dehashed) rendered as a plain link on one screen and a
 // PAID-badged link on the other. Both panels now read their tiers from here.
 //
@@ -18,13 +18,13 @@
 //
 // `captcha` means a challenge appears and then clears ("Just a moment...",
 // "Confirm you're human"). `blocked` means the site refuses a real browser
-// outright with a Cloudflare 1020-style "Sorry, you have been blocked" — no
+// outright with a Cloudflare 1020-style "Sorry, you have been blocked", no
 // challenge is offered, so there is nothing for the analyst to solve.
 // `login` and `paid` describe the service's own access model. `free` promises
 // that a click lands on results, so never apply it to a URL nobody has opened.
 //
 // `blocked` is the only tier that is not a property of the site. It is what one
-// address saw on one day, so it carries its vantage with it — read
+// address saw on one day, so it carries its vantage with it, read
 // BLOCK_VANTAGE below before trusting, copying, or re-measuring it.
 //
 // `npm run links:check` is a pointer, not a verdict: it reports Radaris and
@@ -38,7 +38,7 @@ export interface AccessTierMeta {
   label: string;
   color: string;
   bg: string;
-  /** Shown as the filter chip's tooltip — says what a click will actually do. */
+  /** Shown as the filter chip's tooltip, says what a click will actually do. */
   hint: string;
 }
 
@@ -61,7 +61,7 @@ export interface AccessTierMeta {
  * one. Nothing about hosting, VPN, or datacenter ranges is doing this.
  *
  * What stays untested: the visitor's country, which is the obvious remaining
- * variable for four US-only services. This host cannot close it — every free
+ * variable for four US-only services. This host cannot close it, every free
  * proxy that would move the request to the US is itself in a datacenter, which
  * is the other thing these sites refuse, so a failure through one proves
  * nothing. A US residential connection would settle it in a minute. Until
@@ -128,12 +128,12 @@ export const TIER_ORDER: Record<AccessTier, number> = {
  * Deleting the rows would tell the next analyst nothing and invite them to go
  * find the same four sites again. Hiding them records that the source was
  * checked and refused, while leaving it one chip away for the analyst whose
- * address is not this one — which, per BLOCK_VANTAGE, is the case the tool has
+ * address is not this one, which, per BLOCK_VANTAGE, is the case the tool has
  * no evidence about.
  */
 export const DEFAULT_TIERS: AccessTier[] = ["free", "captcha", "app"];
 
-/** Every tier, in display order — the filter chips iterate this. */
+/** Every tier, in display order, the filter chips iterate this. */
 export const ALL_TIERS: AccessTier[] = (Object.keys(ACCESS_META) as AccessTier[])
   .sort((a, b) => TIER_ORDER[a] - TIER_ORDER[b]);
 

@@ -14,7 +14,7 @@ export interface MccMncEntry {
   iso: string; // ISO 3166-1 alpha-2
 }
 
-// Keyed "MCC-MNC" (MNC may be 2 or 3 digits — both stored where they differ).
+// Keyed "MCC-MNC" (MNC may be 2 or 3 digits, both stored where they differ).
 export const MCC_MNC: Record<string, MccMncEntry> = {
   // ── United States (MCC 310/311/312/313/316) ──
   "310-260": { operator: "T-Mobile US", country: "United States", iso: "US" },
@@ -166,7 +166,7 @@ export const MCC_MNC: Record<string, MccMncEntry> = {
 
 /**
  * Resolve an MCC + MNC to a human carrier name, offline.
- * MNC may be 2 or 3 digits — we try both the raw and zero-padded forms.
+ * MNC may be 2 or 3 digits, we try both the raw and zero-padded forms.
  */
 export function lookupMccMnc(
   mcc: string | null | undefined,

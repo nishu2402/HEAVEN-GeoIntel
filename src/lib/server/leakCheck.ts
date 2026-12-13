@@ -1,7 +1,7 @@
 // ── LeakCheck public breach index (free, no API key) ─────────────────────────
 //
-// One keyless source that answers for THREE of the five lookup modes — email,
-// phone and username — which is why it lives here rather than inline in a
+// One keyless source that answers for THREE of the five lookup modes, email,
+// phone and username, which is why it lives here rather than inline in a
 // route. It reports how many indexed breach records mention an identifier,
 // which field types were exposed, and the named breaches.
 //
@@ -11,7 +11,7 @@
 //
 // Accuracy notes, in keeping with the project's no-false-positives rule:
 //   • `found: 0` is a real answer ("indexed, nothing matched") and is rendered
-//     as a clean result — not as an outage.
+//     as a clean result, not as an outage.
 //   • The endpoint auto-detects the search type, but a phone in +E.164 form is
 //     rejected with "Could not determine search type automatically". We send
 //     bare digits plus an explicit `type=phone`, which is verified to work.
@@ -29,7 +29,7 @@ import type { LeakCheckData, LeakCheckSource, SourceResult } from "../types";
 
 const ENDPOINT = "https://leakcheck.io/api/public";
 
-/** Which identifier is being checked — decides the `type` hint we send. */
+/** Which identifier is being checked, decides the `type` hint we send. */
 export type LeakCheckKind = "email" | "phone" | "username";
 
 const EMPTY: LeakCheckData = { found: 0, fields: [], sources: [], atLeast: false };
@@ -66,7 +66,7 @@ function parseSources(v: unknown): LeakCheckSource[] {
     if (!row || typeof row !== "object") continue;
     const r = row as { name?: unknown; date?: unknown };
     if (typeof r.name !== "string" || !r.name.trim()) continue;
-    // The index stores "" for breaches with no known date — carry that through
+    // The index stores "" for breaches with no known date, carry that through
     // as null rather than printing an empty cell.
     const date = typeof r.date === "string" && r.date.trim() ? r.date.trim() : null;
     out.push({ name: r.name.trim(), date });

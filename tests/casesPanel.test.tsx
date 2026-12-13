@@ -10,7 +10,7 @@ import type { InvestigationCase, CaseEntity, EntityKind } from "@/lib/types";
 // against a faithful in-memory stand-in for /api/cases (same verbs, same
 // payloads, same merge semantics as caseStore). That lets us assert the thing
 // that actually matters: the panel's view never drifts from the server's truth
-// — a rejected DELETE must not make a case disappear from the UI.
+// a rejected DELETE must not make a case disappear from the UI.
 
 // ── fake /api/cases ──────────────────────────────────────────────────────────
 let store: InvestigationCase[] = [];
@@ -153,13 +153,13 @@ const typeIn = (el: Element, value: string) => fireEvent.change(el, { target: { 
 
 // Import is the one handler the test cannot await: `onImportFile` is an async
 // change listener, and its chain (Blob.text() → crypto.subtle.digest() → POST)
-// resolves over several event-loop turns whose count is not fixed — digest runs
+// resolves over several event-loop turns whose count is not fixed, digest runs
 // on libuv's threadpool, so a loaded machine can need more turns than an idle
 // one. This used to spin a hardcoded three turns and then assert, which passed
 // on an idle laptop and failed on a busy CI runner (v3.1.0's release gate, on a
 // commit whose `main` CI had just gone green). So this only dispatches the
-// event; every caller waits for the OUTCOME it expects — `findByText` for a
-// flash, `waitFor` for the confirm prompt — which takes exactly as long as the
+// event; every caller waits for the OUTCOME it expects, `findByText` for a
+// flash, `waitFor` for the confirm prompt, which takes exactly as long as the
 // machine needs and no longer.
 const importFile = async (text: string) => {
   const input = document.querySelector('input[type="file"]')!;
@@ -474,7 +474,7 @@ describe("<CasesPanel> exports", () => {
     // Order matters for the flash, so make it deterministic instead of hoping.
     // JSON and Markdown hash the payload before writing, so they land a few
     // event-loop turns after their click; the other three are synchronous. Let
-    // the async pair finish FIRST — otherwise, on a machine slow enough for the
+    // the async pair finish FIRST, otherwise, on a machine slow enough for the
     // hash to outlast the remaining clicks, they ping their own message after
     // Maltego's and the last flash is whichever hash happened to win.
     for (const label of [/^json$/i, /^report$/i]) await click(btn(label));
@@ -594,7 +594,7 @@ describe("<CasesPanel> import", () => {
 
     confirmReply = true;
     await importFile(text);
-    // The regression: this used to announce "Imported — integrity verified" for a
+    // The regression: this used to announce "Imported, integrity verified" for a
     // report that carried no hash to verify against.
     expect(await screen.findByText(/imported: unverified \(no integrity hash\)/i)).toBeTruthy();
     expect(store).toHaveLength(1);
@@ -633,7 +633,7 @@ describe("<CasesPanel> import", () => {
     await importFile(text);
     expect(await screen.findByText("Request failed")).toBeTruthy();
     // The handler returns at `if (!j.case)`, so nothing can select a case after
-    // this point — the flash is the end of the chain, not a step in it.
+    // this point, the flash is the end of the chain, not a step in it.
     expect(screen.queryByText(/analyst notes/i)).toBeNull();
   });
 });

@@ -8,7 +8,7 @@ import { DEFAULT_MODEL, MODEL_CATALOG } from "@/lib/ai/analyst";
 // The panel does its own setup: on mount it asks /api/ai-analyst what this
 // machine can actually run, adopts a provider that works, and shows what is
 // missing for one that does not. These tests drive that through a routed fetch
-// stub — status GET, key POST/DELETE, and the run POST all go through it.
+// stub, status GET, key POST/DELETE, and the run POST all go through it.
 
 afterEach(() => {
   cleanup();

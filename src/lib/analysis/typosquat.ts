@@ -2,12 +2,12 @@
 //
 // Given a registrable domain, enumerate the look-alike domains an attacker would
 // register for phishing, credential harvesting, or brand abuse. This is pure
-// string derivation — the classic dnstwist technique set — so it runs client-
+// string derivation, the classic dnstwist technique set, so it runs client-
 // side over the domain the analyst already looked up, with no API and no key.
 //
 // It only GENERATES candidates. Whether any candidate is actually registered is
 // a separate DNS question the UI lets the analyst pursue (each variant is a one
-// click domain lookup), so this module never claims a squat exists — that would
+// click domain lookup), so this module never claims a squat exists, that would
 // be a false positive. It hands over a ranked list of what to check.
 
 import { toAsciiLabel } from "./idn";
@@ -30,7 +30,7 @@ const MULTI_SUFFIXES = new Set([
   "co.nz", "co.za", "com.br", "com.mx", "co.jp", "co.in", "co.kr", "com.sg",
 ]);
 
-// The TLDs a squatter most often swaps in — the visually or typographically
+// The TLDs a squatter most often swaps in, the visually or typographically
 // confusable neighbours of the common ones.
 const SWAP_TLDS = ["com", "net", "org", "co", "io", "info", "biz", "app", "online", "site", "cm", "co.uk"];
 
@@ -105,7 +105,7 @@ export function splitDomain(domain: string): { prefix: string; label: string; su
   return { prefix: labels.slice(0, -2).join("."), label: labels[labels.length - 2], suffix: labels[labels.length - 1] };
 }
 
-/** A domain label is 1–63 chars of letters/digits/hyphen, no leading/trailing hyphen. */
+/** A domain label is 1-63 chars of letters/digits/hyphen, no leading/trailing hyphen. */
 function validLabel(label: string): boolean {
   return /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label);
 }

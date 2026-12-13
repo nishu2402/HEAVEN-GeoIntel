@@ -169,7 +169,7 @@ describe("body-size cap", () => {
   // The cap used to be one flat number for every route, which quietly made a
   // documented feature impossible: the evidence locker stores an artifact of up
   // to 4 MB, and every capture over 512 KB came back 413 from here. Verified
-  // against the built server — a 900 KB capture was refused before this, and
+  // against the built server, a 900 KB capture was refused before this, and
   // stored after it.
   it("gives the document routes the room their own limits promise", async () => {
     const big = { "content-length": String(1024 * 1024) };

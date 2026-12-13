@@ -50,7 +50,7 @@ describe("<AddToCase> with derived edges and a snapshot", () => {
   it("sends only edges whose BOTH ends were actually pinned", async () => {
     const posts = stubApi((_u, o) => (o?.method === "POST" ? jsonRes({ case: CASE }) : jsonRes({ cases: [CASE] })));
     // Related entities are NOT included, so the edge points at an identifier the
-    // case does not contain — persisting it would put a phantom node in the graph.
+    // case does not contain, persisting it would put a phantom node in the graph.
     await openAndPin({ entities, edges });
     expect(posts.filter((p) => p.action === "addEdges")).toHaveLength(0);
   });

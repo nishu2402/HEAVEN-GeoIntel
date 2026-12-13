@@ -7,7 +7,7 @@ import { USERNAME_SITES } from "@/lib/data/usernameSites";
 import { posterStats, usernameCatalog } from "../scripts/poster-stats.mjs";
 
 // The committed poster and terminal banner are GENERATED artefacts that make
-// factual claims. "Remember to run `npm run brand`" is not a control — this is.
+// factual claims. "Remember to run `npm run brand`" is not a control, this is.
 // If the version changes, a source is added, or a username site is dropped, the
 // artwork is stale and these tests say so with the exact command to fix it.
 
@@ -21,7 +21,7 @@ describe("the stats the artwork is allowed to print", () => {
   it("counts the username catalog correctly by parsing it", () => {
     // poster-stats.mjs parses usernameSites.ts because importing it in plain
     // Node fails on the overlay module's extensionless specifier. This is the
-    // check that the parse still agrees with the real array — without it, a
+    // check that the parse still agrees with the real array, without it, a
     // refactor of that file would silently make the poster claim zero sites.
     const parsed = usernameCatalog(ROOT);
     expect(parsed.total).toBe(USERNAME_SITES.length);
@@ -98,7 +98,7 @@ describe("committed terminal banner is current", () => {
 
   it("is sourced by the launcher, the installer and the uninstaller", () => {
     // All three, so the mark is the same on the way in, in use, and on the way
-    // out — and all three tolerate it being absent on a fresh clone.
+    // out, and all three tolerate it being absent on a fresh clone.
     for (const script of ["scripts/start.sh", "scripts/install-global.sh", "scripts/uninstall-global.sh"]) {
       const src = read(script);
       expect(src, script).toContain('if [ -f "$SCRIPT_DIR/banner.sh" ]; then');

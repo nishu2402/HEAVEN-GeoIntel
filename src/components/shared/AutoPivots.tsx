@@ -8,7 +8,7 @@ import type { Mode } from "@/lib/client/modes";
 
 interface Props {
   pivots: PivotSuggestion[];
-  /** Switches mode and runs the value — the same runner the command palette uses. */
+  /** Switches mode and runs the value, the same runner the command palette uses. */
   onRun: (mode: Mode, value: string) => void;
 }
 
@@ -37,7 +37,7 @@ const KIND_LABEL: Record<EntityKind, string> = {
 /**
  * The identifiers this result handed us, each runnable in one click.
  *
- * Everything here came verbatim out of the result on screen — see
+ * Everything here came verbatim out of the result on screen, see
  * `lib/analysis/autoPivot.ts`, which refuses to synthesise or guess an
  * identifier. `confirmed` pivots (an upstream asserts the link) are separated
  * from `related` ones (a true association that still needs judgement) so the

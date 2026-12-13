@@ -11,8 +11,8 @@ import { parseAbuse, parseNetwork, parseAnnounced } from "@/lib/analysis/ripeSta
 import { fetchHostExposure, hasExposure } from "@/lib/server/hostExposure";
 import type { IpLookupResponse, IpLookupData, SourceProvenance } from "@/lib/types";
 
-// ── IP OSINT — free, no API key ──────────────────────────────────────────────
-// Sources (all free, no key, fixed hosts — no SSRF surface):
+// ── IP OSINT, free, no API key ──────────────────────────────────────────────
+// Sources (all free, no key, fixed hosts, no SSRF surface):
 //   • ip-api.com           geo · ASN · ISP · reverse DNS · proxy/hosting/mobile
 //   • ipwho.is             standby geo · ASN · ISP, when ip-api is out of budget
 //   • internetdb.shodan.io open ports · CVEs · hostnames · classifier tags
@@ -24,7 +24,7 @@ import type { IpLookupResponse, IpLookupData, SourceProvenance } from "@/lib/typ
 // provenance; only a total blackout is an error.
 //
 // Geo is the one thing with a fallback, because it is the one thing whose
-// absence makes the result feel broken. Exposure data has no second provider —
+// absence makes the result feel broken. Exposure data has no second provider
 // if Shodan is down, those fields are honestly empty and the strip says so.
 
 interface IpApiResponse {
@@ -52,7 +52,7 @@ interface IpApiResponse {
   query?: string;
 }
 
-/** ipwho.is — the fallback geo provider. HTTPS, keyless, different rate pool. */
+/** ipwho.is, the fallback geo provider. HTTPS, keyless, different rate pool. */
 interface IpWhoResponse {
   success?: boolean;
   message?: string;
@@ -75,7 +75,7 @@ interface IpWhoResponse {
  *
  * Every field is nullable and no field defaults to `false`. ipwho.is publishes
  * no proxy/hosting/mobile flags, and "we did not learn this" must never render
- * as "we checked and it is not a proxy" — that is a false negative in a risk
+ * as "we checked and it is not a proxy", that is a false negative in a risk
  * signal, which is worse than an empty cell.
  */
 type GeoFacts = Pick<
@@ -222,7 +222,7 @@ type GeoOutcome =
  * Through 2.0.1 this was ip-api alone, and any failure failed the whole
  * lookup. ip-api's free tier is 45 requests per minute per source IP, so a
  * short burst of IP lookups would leave every subsequent one showing "IP
- * LOOKUP FAILED" for a minute — and, because the natural response to a failing
+ * LOOKUP FAILED" for a minute, and, because the natural response to a failing
  * button is to press it again, the sustained over-limit traffic could earn a
  * one-hour ban from the provider.
  *
@@ -234,7 +234,7 @@ async function resolveGeo(target: string): Promise<GeoOutcome> {
   const sources: SourceProvenance[] = [];
   const enc = encodeURIComponent(target);
 
-  // 1. ip-api — richer (proxy/hosting/mobile flags, reverse DNS), so preferred.
+  // 1. ip-api, richer (proxy/hosting/mobile flags, reverse DNS), so preferred.
   //    fetchBudgeted skips the call outright once the provider has told us its
   //    45-per-minute window is spent.
   const res = await fetchBudgeted<IpApiResponse>(
@@ -250,7 +250,7 @@ async function resolveGeo(target: string): Promise<GeoOutcome> {
   });
   if (usable) return { facts: fromIpApi(res.data!, target), sources };
 
-  // 2. ipwho.is — HTTPS, keyless, a separate quota pool. Narrower (no risk
+  // 2. ipwho.is, HTTPS, keyless, a separate quota pool. Narrower (no risk
   //    flags), which is why it is the fallback rather than the primary.
   const who = await fetchBudgeted<IpWhoResponse>(`https://ipwho.is/${enc}`, {
     source: IPWHO, timeoutMs: 8000, allowNon2xx: true,
@@ -265,7 +265,7 @@ async function resolveGeo(target: string): Promise<GeoOutcome> {
   return { facts: null, sources, error: "both geolocation providers were unreachable" };
 }
 
-// ── RIPEstat — RIR routing + abuse enrichment (free, no key) ─────────────────
+// ── RIPEstat, RIR routing + abuse enrichment (free, no key) ─────────────────
 // Fixed host, no SSRF surface. Two concurrent data calls (abuse contact, network
 // info); a third for the ASN's prefix count only when an ASN is known. Parsing
 // is in ripeStat.ts so every payload shape is unit-tested there, not here.
@@ -343,7 +343,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json(cached, { headers: rlHeaders });
   }
 
-  // Shodan and GreyNoise run alongside the geo lookup — they answer about
+  // Shodan and GreyNoise run alongside the geo lookup, they answer about
   // exposure rather than location, so neither depends on the other. Both live in
   // hostExposure.ts, which domain mode now uses for the IPs it resolves.
   const exposureJob = fetchHostExposure(target);
@@ -378,7 +378,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     isTor: host.exposure.isTor,
     isVpn: host.exposure.isVpn ?? geo.facts?.isVpn ?? null,
     isProxy: host.exposure.isProxy ?? geo.facts?.isProxy ?? null,
-    // RIPEstat enrichment — independent of the geo provider, so present even when
+    // RIPEstat enrichment, independent of the geo provider, so present even when
     // ip-api is out of budget and ipwho.is answered.
     abuseContact: ripe.facts.abuseContact,
     prefix: ripe.facts.prefix,
@@ -390,7 +390,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   // Every other route in this app returns what it got and reports the rest as
   // unreachable; IP mode used to be the exception, discarding good exposure
   // data whenever the geo provider was busy. But "partial" has to mean we
-  // actually learned something — `ip` and `type` are echoes of what the caller
+  // actually learned something, `ip` and `type` are echoes of what the caller
   // typed, so a card containing only those is an empty result dressed up as a
   // success, which is worse than an error.
   // Written as `geo.facts === null` rather than via a combined boolean so the

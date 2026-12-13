@@ -1,14 +1,14 @@
 // ── Dangling-CNAME / subdomain-takeover classification (pure, no network) ────
 //
 // A subdomain that still points (CNAME) at a third-party service which no longer
-// hosts anything for it can be claimed by anyone — the classic subdomain
+// hosts anything for it can be claimed by anyone, the classic subdomain
 // takeover. This module classifies a CNAME target against the well-known
 // takeover-prone services (the can-i-take-over-xyz catalogue) and hands back the
 // service name plus the exact HTTP fingerprint that proves the resource is
 // unclaimed.
 //
 // It is deliberately conservative about the word "vulnerable". Matching a
-// service is necessary but NOT sufficient — the resource might still be claimed.
+// service is necessary but NOT sufficient, the resource might still be claimed.
 // So this returns a CANDIDATE with the fingerprint to check; it never asserts a
 // live takeover, because that would be a false positive. The verification step
 // (load the host, look for the fingerprint) is a human/HTTP action the UI points
@@ -19,7 +19,7 @@ export type TakeoverStatus = "vulnerable" | "edge-case";
 /**
  * What a live probe of the subdomain found.
  *
- *   unclaimed   the provider's "no resource here" body was served — the
+ *   unclaimed   the provider's "no resource here" body was served, the
  *               takeover condition is real and this is a finding.
  *   claimed     the host answered with something else, so a resource IS bound
  *               to it. Not a finding; these are dropped before display.
@@ -56,7 +56,7 @@ interface Rule {
 const REF = "https://github.com/EdOverflow/can-i-take-over-xyz";
 
 // Ordered; the first match wins. Kept to services that are genuinely takeover-
-// prone or a documented edge case — nothing marked "not vulnerable" upstream.
+// prone or a documented edge case, nothing marked "not vulnerable" upstream.
 const RULES: Rule[] = [
   { test: /\.s3[.-][a-z0-9-]*\.?amazonaws\.com$|(^|\.)s3\.amazonaws\.com$/, service: "AWS S3", status: "vulnerable", fingerprint: "The specified bucket does not exist / NoSuchBucket", markers: ["NoSuchBucket", "The specified bucket does not exist"], reference: REF },
   { test: /\.github\.io$/, service: "GitHub Pages", status: "edge-case", fingerprint: "There isn't a GitHub Pages site here.", markers: ["There isn't a GitHub Pages site here"], reference: REF },
@@ -81,7 +81,7 @@ const RULES: Rule[] = [
  * This is what separates a finding from noise. A CNAME into a takeover-prone
  * service is necessary but nowhere near sufficient: a live sweep of github.com
  * on 2026-09-12 produced twelve service matches, and all twelve served real
- * content — every one was a claimed resource. Only the marker proves otherwise.
+ * content, every one was a claimed resource. Only the marker proves otherwise.
  */
 export function bodyProvesUnclaimed(signal: TakeoverSignal, body: string): boolean {
   const hay = body.toLowerCase();

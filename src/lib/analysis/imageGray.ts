@@ -8,15 +8,15 @@
 // three hashes came back null, one surviving hash can never form a cluster, and
 // the panel silently rendered nothing. It had never worked off GitHub.
 //
-// Hashing on the server fixes it — CORS does not apply to a server fetch — but
+// Hashing on the server fixes it, CORS does not apply to a server fetch, but
 // the server has no canvas either. The options were a native image library
 // (sharp is only an OPTIONAL dependency of Next, so a feature built on it dies
 // quietly on any install that skipped it) or decoding the two formats avatars
 // actually use. This is the second option: ~250 lines, no binary dependency, and
 // unit-testable to the same standard as the rest of the analysis layer.
 //
-//   PNG  — zlib inflate via DecompressionStream, then unfilter.
-//   JPEG — baseline and progressive-DC: Huffman decode, dequantise, inverse
+//   PNG, zlib inflate via DecompressionStream, then unfilter.
+//   JPEG, baseline and progressive-DC: Huffman decode, dequantise, inverse
 //          DCT of the luminance plane only.
 //
 // Anything else (WebP, AVIF, SVG, a progressive JPEG whose first scan is not a
@@ -138,7 +138,7 @@ const LUMA = (r: number, g: number, b: number): number => 0.299 * r + 0.587 * g 
 
 /**
  * Decode a PNG to grayscale. Returns null for an interlaced image, a sub-byte
- * bit depth, or anything malformed — all of which are rare for an avatar and
+ * bit depth, or anything malformed, all of which are rare for an avatar and
  * none of which are worth guessing at.
  */
 export async function decodePngGray(bytes: Uint8Array): Promise<GrayImage | null> {
@@ -264,7 +264,7 @@ const ZIGZAG = [
  *
  * The inverse DCT is here rather than skipped because a DC-only decode is too
  * coarse for the job: a 64-pixel avatar has exactly 8x8 blocks, so its DC image
- * is 8x8 — smaller than the 9x8 grid a dHash needs. Measured on one GitHub
+ * is 8x8, smaller than the 9x8 grid a dHash needs. Measured on one GitHub
  * avatar served at 460px and at 64px, DC-only hashing put the same photo 19 bits
  * apart, which no sane cluster threshold would join. Decoding properly puts it
  * within a few bits.
@@ -388,7 +388,7 @@ function extend(v: number, n: number): number {
  * Decode a JPEG's luminance plane.
  *
  * Only the first (luma) component is reconstructed; the chroma components are
- * still entropy-decoded, because they cannot be skipped — the scan is one bit
+ * still entropy-decoded, because they cannot be skipped, the scan is one bit
  * sequence and the next luma block only begins once the interleaved chroma
  * blocks have been consumed.
  */

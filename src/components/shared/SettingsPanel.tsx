@@ -7,7 +7,7 @@ import {
 import { displayKeyLabel, providerForKey, sourceForKey, sourceKeyLabel, PROVIDER_KEYS } from "@/lib/client/keyNames";
 
 /**
- * SETTINGS — one place to put every API key the app can use.
+ * SETTINGS, one place to put every API key the app can use.
  *
  * The keys already had two homes and neither was a settings pane: an OSINT
  * source's key was entered in the sources dialog, and an AI provider's key only

@@ -43,7 +43,7 @@ const domain = (over: Partial<DomainLookupResponse> = {}): DomainLookupResponse 
 describe("auto-pivot refuses values that aren't usable identifiers", () => {
   it("drops Hudson Rock's masked IPs and logins", () => {
     // This is the exact shape the live free tier returns. A masked value is
-    // evidence that something was captured — it is not an identifier, and
+    // evidence that something was captured, it is not an identifier, and
     // offering it would send the analyst to a dead lookup.
     const p = pivotsFromPhone(phone({
       hudsonRock: { ok: true, data: { total: 1, stealers: [{

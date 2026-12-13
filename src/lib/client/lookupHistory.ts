@@ -38,7 +38,7 @@ export function pushLookup(kind: LookupKind, value: string): void {
     localStorage.setItem(KEY, JSON.stringify(next.slice(0, MAX)));
     window.dispatchEvent(new CustomEvent(LOOKUPS_EVENT));
   } catch {
-    /* private mode / quota — history is best-effort */
+    /* private mode / quota, history is best-effort */
   }
 }
 

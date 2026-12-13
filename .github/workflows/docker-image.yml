@@ -8,7 +8,7 @@ on:
   # GitHub raises no `push` event for that, so the `tags: ["v*"]` trigger above
   # never fires on a release. `latest`, `main` and `sha-…` kept updating because
   # those come from the branch push, but the versioned tags (3.4.0, 3.4) stopped
-  # the day tagging moved off a hand `git push` — the last semver image was
+  # the day tagging moved off a hand `git push`, the last semver image was
   # 2.0.1. release-tag.yml therefore dispatches this workflow with the tag to
   # build, the same documented way it dispatches release.yml. A tag still pushed
   # by hand triggers the `tags` path above and leaves `tag` blank.
@@ -26,7 +26,7 @@ env:
 # push, and again when release-tag.yml dispatches it with the tag (see above).
 # Both build a byte-identical image. Unserialised, the two runs fought over one
 # `type=gha` cache scope
-# and each made the other slower — on v2.1.0 the `main` run crossed the
+# and each made the other slower, on v2.1.0 the `main` run crossed the
 # 30-minute timeout mid-build and was killed. Keyed on the SHA, the second run
 # now waits for the first and then finishes off a warm cache.
 #
@@ -42,13 +42,13 @@ jobs:
   # OCI references must be lowercase and `github.repository` is not
   # (nishu2402/HEAVEN-GeoIntel). metadata-action lowercases the tags it
   # generates, but the bare `name=` of a push-by-digest output and the argument
-  # to `imagetools create` are ours to get right — so the rule lives in exactly
+  # to `imagetools create` are ours to get right, so the rule lives in exactly
   # one place instead of being re-derived in each job that needs it.
   prepare:
     name: Resolve the image name
     runs-on: ubuntu-latest
     permissions:
-      contents: read   # stated, not inherited — this job needs nothing else
+      contents: read   # stated, not inherited, this job needs nothing else
     timeout-minutes: 5
     outputs:
       image: ${{ steps.name.outputs.image }}
@@ -64,7 +64,7 @@ jobs:
   # QEMU. Emulated arm64 is not a little slower, it is 20-50x slower: in the
   # v2.1.0 run `npm ci` finished in 17 seconds on amd64 and was still running on
   # arm64 four minutes later, and total build time had drifted from 1m47s at
-  # v2.0.0 to over 30 minutes. The timeout was not the bug — emulating a Node
+  # v2.0.0 to over 30 minutes. The timeout was not the bug, emulating a Node
   # toolchain was.
   #
   # GitHub's arm64 runners are free for public repositories, so each
@@ -108,7 +108,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       # Labels and annotations only. Tags belong to the manifest list and are
-      # applied once, in the publish job — tagging both architectures here would
+      # applied once, in the publish job, tagging both architectures here would
       # have each overwrite the other under the same name.
       - name: Extract image metadata
         id: meta
@@ -143,7 +143,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/digests
-          # The filename IS the payload — the publish job globs the directory
+          # The filename IS the payload, the publish job globs the directory
           # and needs nothing but the digests.
           touch "/tmp/digests/${DIGEST#sha256:}"
 
@@ -304,7 +304,7 @@ jobs:
           output-file: sbom.spdx.json
           # This job holds `contents: read` deliberately. The action's default
           # is to ALSO attach the SBOM to the GitHub Release matching the tag,
-          # which needs `contents: write` — and the first time a release
+          # which needs `contents: write`, and the first time a release
           # actually existed for it to find (v2.1.0, once release.yml started
           # publishing them) that attach 403'd and failed the whole job, after
           # the image had already been built, pushed and signed.

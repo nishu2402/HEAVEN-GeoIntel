@@ -11,7 +11,7 @@ interface Props {
 /**
  * Password-exposure summary: how many breaches exposed a password for this
  * identifier, plus ProxyNova COMB's masked credential pairs, fused into a reuse
- * verdict. Renders nothing when there is no leaked-credential evidence — the
+ * verdict. Renders nothing when there is no leaked-credential evidence, the
  * breach panel already carries the clean case, so a second "nothing found" box
  * would only add noise (and risk reading as reassurance when a source failed).
  */

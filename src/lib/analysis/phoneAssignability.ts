@@ -4,7 +4,7 @@
 // type +1 999-999-9999 or the London drama number into signup forms, the form
 // accepts it, the database leaks, and the string ends up in LeakCheck and
 // Cavalier like any real subscriber line. Querying those indexes with such a
-// number returns hits — real hits, for a real leaked record — that belong to no
+// number returns hits, real hits, for a real leaked record, that belong to no
 // one.
 //
 // Reporting them as "this number is exposed" is a false positive, and a loud
@@ -82,7 +82,7 @@ const UK_DRAMA: ReservedBlock[] = [
  * documented 01XX line range counts.
  */
 function nanpFictional(national: string): ReservedBlock | null {
-  // Area code, the 555 exchange, then a line number in 0100-0199 — written as
+  // Area code, the 555 exchange, then a line number in 0100-0199, written as
   // one pattern so the length and the digit positions cannot disagree.
   const m = /^(\d{3})555(01\d{2})$/.exec(national);
   if (!m) return null;

@@ -181,7 +181,7 @@ describe("username sweep verdicts", () => {
     vi.stubGlobal("fetch", vi.fn(async () => resp(403, {})));
     json = await (await sweep("amb403")).json();
     expect(json.found).toBe(0);
-    // 403 is a bot-wall, not proof of absence — must stay unknown.
+    // 403 is a bot-wall, not proof of absence, must stay unknown.
     expect(json.hits.filter((h: { status: string }) => h.status === "notfound").length).toBe(0);
   });
 
@@ -453,7 +453,7 @@ describe("domain: Wayback probe", () => {
     expect(json.wayback).toEqual({ available: false, firstSnapshot: null, snapshotUrl: null });
   });
 
-  it("stays null — not 'never archived' — when the archive rate-limits us", async () => {
+  it("stays null, not 'never archived', when the archive rate-limits us", async () => {
     wayback(replay(429));
     const json = await (await post(domainPOST, "http://localhost/api/domain-lookup", { domain: "wb3.test" })).json();
     expect(json.wayback).toBeNull();
@@ -471,7 +471,7 @@ describe("domain: Wayback probe", () => {
     expect(json.wayback).toBeNull();
   });
 
-  // Nothing here reads the body — on a 404 it is a full HTML error page — so it
+  // Nothing here reads the body, on a 404 it is a full HTML error page, so it
   // is released explicitly, and a body that refuses to release must not take the
   // whole domain lookup down with it.
   it.each([

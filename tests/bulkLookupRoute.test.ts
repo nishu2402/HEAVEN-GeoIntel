@@ -154,8 +154,8 @@ describe("the job runner", () => {
     // A cell starting with = + - @ or a tab/CR is EXECUTED by Excel,
     // LibreOffice and Sheets. `summary` carries page titles and WHOIS org
     // names, so this text comes from the subject of the investigation. The
-    // other two CSV builders already guarded it; this one — the copy a script
-    // gets from ?format=csv — did not.
+    // other two CSV builders already guarded it; this one, the copy a script
+    // gets from ?format=csv, did not.
     const job = startJob({
       rows: [{ mode: "domain", value: "evil.test" }],
       runner: async () => ({

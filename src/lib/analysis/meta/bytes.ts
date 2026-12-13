@@ -4,7 +4,7 @@
 // deliberately hostile file must yield an empty result, never a throw and never
 // a fabricated value. A raw DataView throws on an out-of-range read, so instead
 // of scattering bounds checks through every parser, they all go through this
-// reader — each accessor returns null when the requested span falls outside the
+// reader, each accessor returns null when the requested span falls outside the
 // buffer, and callers treat null as "field absent". It mirrors the bounded
 // `Tiff` reader already proven in `exif.ts`.
 
@@ -54,8 +54,8 @@ export class Reader {
   /**
    * Latin-1 string of `len` bytes at `off`, truncated at the first NUL and
    * trimmed. null when the span is out of range or the result is empty. Latin-1
-   * (not UTF-8) because this reads fixed-width ASCII fields — magic strings,
-   * atom names, four-character codes — where every byte is one character.
+   * (not UTF-8) because this reads fixed-width ASCII fields, magic strings,
+   * atom names, four-character codes, where every byte is one character.
    */
   ascii(off: number, len: number): string | null {
     if (off < 0 || len < 0 || off + len > this.length) return null;

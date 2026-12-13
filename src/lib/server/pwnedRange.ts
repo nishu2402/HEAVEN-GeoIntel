@@ -10,7 +10,7 @@
 //
 // It is keyless. `Add-Padding: true` asks the endpoint to pad every response with
 // decoy suffixes at count 0, so the size of the reply reveals nothing about the
-// prefix — the parser on the client treats a padded zero exactly like an absence.
+// prefix, the parser on the client treats a padded zero exactly like an absence.
 //
 // Accuracy discipline: only a real suffix list is returned as ok. A 429 or any
 // other non-2xx is an explicit failure, never an empty list that would read as

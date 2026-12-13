@@ -34,8 +34,8 @@ const BODY_SNIFF_BYTES = 24_000;
  * domain check, and cloud metadata at 169.254.169.254 is the classic target.
  *
  * The addresses come from the DoH answers the route has already collected, so
- * this costs nothing extra. Requiring EVERY address to be globally routable —
- * rather than merely one — means a split-horizon name that answers with both a
+ * this costs nothing extra. Requiring EVERY address to be globally routable
+ * rather than merely one, means a split-horizon name that answers with both a
  * public and an internal address is refused rather than raced.
  *
  * This is not a complete defence: DNS can change between our resolution and the
@@ -55,7 +55,7 @@ export function isProbeTarget(addresses: string[]): boolean {
  * (the classic `http://169.254.169.254/…` metadata pivot, or a loopback/private
  * literal) is allowed only when globally routable, and a loopback hostname alias
  * is refused. A hostname that itself resolves to an internal address is the
- * residual DNS case the guard note above describes — egress filtering remains
+ * residual DNS case the guard note above describes, egress filtering remains
  * the backstop for an internet-exposed deployment.
  */
 export function hostAllowed(hostname: string): boolean {
@@ -163,7 +163,7 @@ export async function followRedirects(
       }));
     } catch {
       // Nothing usable came back. An earlier version returned a synthetic
-      // `new Response(null, { status: 0 })` here to preserve the chain — but the
+      // `new Response(null, { status: 0 })` here to preserve the chain, but the
       // Response constructor rejects any status outside 200-599, so that threw a
       // RangeError out of the probe and took the whole domain lookup with it.
       // The chain was discarded by the caller regardless.
@@ -237,7 +237,7 @@ function certDate(raw: string | undefined): { iso: string | null; ms: number | n
  * `rejectUnauthorized: false` looks alarming and is the whole point: a
  * self-signed or expired certificate is a FINDING, and refusing the connection
  * would report it as "unreachable" and lose it. Nothing from this socket is
- * trusted or executed — the certificate is read, `authorized` records whether
+ * trusted or executed, the certificate is read, `authorized` records whether
  * the chain actually validated, and the connection is closed.
  */
 export function probeTls(domain: string): Promise<TlsInfo | null> {
@@ -259,7 +259,7 @@ export function probeTls(domain: string): Promise<TlsInfo | null> {
           // verified, and an EV one adds its jurisdiction and company number.
           // That is the only CA-vetted identity in a domain lookup, and it is
           // what the legal-entity register can be queried with when WHOIS is
-          // redacted — which, for most gTLDs since GDPR, it always is.
+          // redacted, which, for most gTLDs since GDPR, it always is.
           subjectOrg: dn(cert?.subject?.O),
           subjectJurisdiction: dn(cert?.subject?.jurisdictionC),
           subjectRegistrationNumber: dn(cert?.subject?.serialNumber),
@@ -280,7 +280,7 @@ export function probeTls(domain: string): Promise<TlsInfo | null> {
 }
 
 /**
- * Probe the live site. Returns null when there is nothing to probe — the guard
+ * Probe the live site. Returns null when there is nothing to probe, the guard
  * refused the target, or 443 answered nothing. Both are ordinary outcomes for a
  * parked or mail-only domain, so neither is reported as a source failure.
  */
