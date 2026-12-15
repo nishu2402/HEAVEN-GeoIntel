@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-A readability and visual pass across the app: clearer dashboards, the decorative
-motion gathered under the effects toggle, and an accent colour for each lookup mode.
+## [3.6.0] — 2026-12-15
+
+A maintenance and polish release. It brings a readability pass to the result
+dashboards, gathers the decorative motion under the effects toggle, and gives each
+lookup mode its own accent colour. It also moves the dependency tree to its current
+releases, clears three development-toolchain advisories, makes the keyless container
+signing step resilient to a transient Sigstore outage, and draws the audit log's
+pseudonymisation salt from a CSPRNG.
 
 ### Added
 
@@ -43,8 +49,8 @@ motion gathered under the effects toggle, and an accent colour for each lookup m
 - Grouped the header controls into three clusters, divided by thin rules that
   collapse on a phone, so the icons read by purpose.
 - Refreshed the dependency tree to current releases: Next.js 16.5.1, ESLint
-  10.16.0, framer-motion 15, lucide-react 1.89, jsdom 31.0.1, Vitest 5.1.2,
-  puppeteer-core 26 and the supporting type and tooling packages. TypeScript
+  10.17.0, framer-motion 15, lucide-react 1.91, jsdom 31.2.0, Vitest 5.1.2,
+  puppeteer-core 26.1 and the supporting type and tooling packages. TypeScript
   stays on 6.0.3: the ESLint stack's typescript-eslint does not yet support the
   TypeScript 7.0 compiler API (typescript-eslint issue 10940).
 
@@ -55,6 +61,11 @@ motion gathered under the effects toggle, and an accent colour for each lookup m
   RuneScape and beta.cent.co for Cent). Both are recorded as `drop` overrides in
   `scripts/refresh-username-sites.mjs`, so a future catalog refresh keeps them out
   rather than silently restoring a dead link.
+- Made the keyless container-signing step tolerant of a transient signing-service
+  outage. The image publish job signs the pushed manifest with cosign over OIDC;
+  a brief Sigstore or Rekor blip was enough to fail the whole job even after the
+  multi-arch image had already been pushed, so the signing step now retries with
+  backoff before it gives up, and a short outage no longer reds a release.
 
 ### Security
 
@@ -66,6 +77,11 @@ motion gathered under the effects toggle, and an accent colour for each lookup m
   `11.0.4` to `11.0.12`, which clears the quadratic compile-time regression
   (CVE-2026-140008) and two companion advisories. None of the three is bundled
   into the published app.
+- Hardened the audit log's target pseudonymisation. Each lookup target is stored
+  as a salted SHA-256 by default rather than in the clear; the per-process salt is
+  now drawn from a CSPRNG (`randomBytes`) instead of a process-id and timestamp
+  value, so the salted hashes hold up against a rainbow-table guess over a
+  low-entropy target such as a phone number or a common email address.
 
 ## [3.5.0] — 2026-11-16
 
