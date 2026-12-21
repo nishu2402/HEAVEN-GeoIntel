@@ -25,7 +25,7 @@
   </p>
 
   <p>
-    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-3.6.0-00FF85?style=for-the-badge&logo=semanticrelease&logoColor=black" alt="Version"/></a>
+    <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-3.7.0-00FF85?style=for-the-badge&logo=semanticrelease&logoColor=black" alt="Version"/></a>
     <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-20.9+-FFAA00?style=for-the-badge&logo=nodedotjs&logoColor=black" alt="Node.js"/></a>
     <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Framework-Next.js_16-BF5FFF?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/></a>
     <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/Language-TypeScript-00D9D9?style=for-the-badge&logo=typescript&logoColor=black" alt="TypeScript"/></a>
@@ -96,7 +96,7 @@
   <br/><sub><b>One number in, the whole lookup out.</b> Click to open full size.</sub>
 </p>
 
-A full phone lookup, start to finish, on the fictional test number `+1 415 555 2671`. Every frame is a real capture from the app at v3.6.0. **Click any frame to open it full size.**
+A full phone lookup, start to finish, on the fictional test number `+1 415 555 2671`. Every frame is a real capture from the app at v3.7.0. **Click any frame to open it full size.**
 
 <table>
   <tr><td align="center" valign="top">
@@ -147,6 +147,7 @@ A full phone lookup, start to finish, on the fictional test number `+1 415 555 2
 - [🧭 The Workspace](#workspace)
 - [🚀 Quick Start](#quick-start)
 - [🐳 Docker Deployment](#docker-deployment)
+- [🔌 Offline / Air-Gapped](#offline-air-gapped)
 - [📞 Phone Intelligence](#phone-intelligence)
 - [📧 Email Intelligence](#email-intelligence)
 - [🧑‍💻 Username Intelligence](#username-intelligence)
@@ -438,12 +439,12 @@ docker compose up -d
 open http://localhost:3000          # macOS (Linux: xdg-open, Windows: start)
 
 # Plain Docker (no compose)
-docker build -t heaven-geointel:3.6.0 .
-docker run --rm -p 127.0.0.1:3000:3000 heaven-geointel:3.6.0
+docker build -t heaven-geointel:3.7.0 .
+docker run --rm -p 127.0.0.1:3000:3000 heaven-geointel:3.7.0
 
 # …with API keys (omit --env-file entirely if you have no .env.local;
 # docker run fails on a missing env file, it does not skip it)
-docker run --rm -p 127.0.0.1:3000:3000 --env-file .env.local heaven-geointel:3.6.0
+docker run --rm -p 127.0.0.1:3000:3000 --env-file .env.local heaven-geointel:3.7.0
 ```
 
 <div align="center">
@@ -457,6 +458,24 @@ docker run --rm -p 127.0.0.1:3000:3000 --env-file .env.local heaven-geointel:3.6
 </div>
 
 **Tips.** Update API keys: edit `.env.local` then `docker compose restart`. Custom host port: `GEOINTEL_PORT=8080 docker compose up -d`; do **not** set `PORT`, which moves the port the app listens on while the published mapping stays at 3000, leaving a container that starts cleanly and answers nothing (compose pins `PORT=3000` to prevent exactly that). Expose beyond localhost: `GEOINTEL_BIND=0.0.0.0 docker compose up -d`. Compose reads both variables from your shell or a `.env` file in the repo root, **not** from `.env.local`, which is only forwarded into the container. Cases, in-app API keys and the audit log live in the `geointel-data` volume, so they survive `docker compose up --build`; with plain `docker run`, add `-v geointel-data:/app/.data` to keep them. Logs: `docker compose logs -f geointel`. The image's own `HEALTHCHECK` polls [`/api/health`](#rest-api), a local-only endpoint that makes no third-party calls, and shows the container as `(healthy)` about 20 s after start. In production, terminate TLS in your nginx/Caddy/Traefik and proxy to `localhost:3000` (the default loopback binding is what you want there).
+
+---
+
+<a id="offline-air-gapped"></a>
+## 🔌 Offline / Air-Gapped
+
+<p align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:00D9D9,50:BF5FFF,100:FFAA00"/>
+</p>
+
+Run the whole tool on a machine with **no internet**. Build a self-contained bundle once on an online machine, copy the archive that matches the target OS and CPU, extract it, and run `run.sh` (Linux/macOS) or `run.cmd` (Windows). Each bundle carries the app, every runtime dependency, and an official Node runtime, so the offline machine needs nothing installed: no Node, no `npm`, no network.
+
+```bash
+npm run pack:offline                 # bundles for Linux, macOS and Windows
+npm run pack:offline -- --current    # only this machine's OS and CPU
+```
+
+The AI analyst still works offline through a local [Ollama](https://ollama.com) server, and `npm run pack:ollama-model -- llama3.2` moves a model to the air-gapped box. Live recon (DNS, breach APIs, the username sweep, IP intelligence) needs the internet by nature, so on an offline machine it reports as unreachable instead of guessing. The full walkthrough, per OS, with checksums and Ollama setup, is in **[`OFFLINE.md`](OFFLINE.md)**.
 
 ---
 
@@ -1524,7 +1543,7 @@ the same numbers as this page:
 │            Search It.  Enrich It.  Pivot It.  Report It.             │
 │                                                                      │
 │         7 identifiers · 11 modes · 25/34 sources need no key         │
-│            v3.6.0  ·  Lookup -> Enrich -> Pivot -> Report            │
+│            v3.7.0  ·  Lookup -> Enrich -> Pivot -> Report            │
 │                                                                      │
 │           Owned & Developed by  Nisarg Chasmawala (Shroff)           │
 ╰──────────────────────────────────────────────────────────────────────╯

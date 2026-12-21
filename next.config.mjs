@@ -94,7 +94,36 @@ const PRIVATE_API_ROUTES = [
 ];
 
 const nextConfig = {
-  ...(standalone ? { output: "standalone" } : {}),
+  ...(standalone
+    ? {
+        output: "standalone",
+        // Next traces the platform-specific sharp binary (node_modules/@img/*)
+        // into the standalone bundle defensively, even though the image
+        // optimizer is turned off above (images.unoptimized), so sharp is never
+        // require()d at runtime. Left in, that one native .node file pins the
+        // bundle to the OS and CPU it was built on. Dropping it from the trace
+        // keeps the standalone output pure JavaScript, which is what lets a
+        // single build run unchanged on Linux, macOS and Windows. Gated on the
+        // same standalone flag so the normal build and the Dockerfile (which
+        // copies a full node_modules) stay byte for byte what they were.
+        outputFileTracingExcludes: {
+          "*": [
+            "node_modules/@img/**",
+            "node_modules/sharp/**",
+            // The tracer follows the .data references in the datasets and
+            // evidence routes and drags local runtime state into the bundle:
+            // the developer's own .data/keys.json and .data/cases.json, plus
+            // loose source and coverage HTML. None of it is read at runtime
+            // (the app runs the compiled .next output and recreates .data on
+            // demand), and shipping saved keys or cases would be a leak, so
+            // these are kept out of the standalone output.
+            ".data/**",
+            "coverage/**",
+            "src/**",
+          ],
+        },
+      }
+    : {}),
   // Next 16's `next dev` blocks cross-origin requests to dev internals (HMR,
   // /_next/*). This ONLY affects DEV mode AND only when the browser's Origin
   // differs from the host you loaded, i.e. it never bites when you open the

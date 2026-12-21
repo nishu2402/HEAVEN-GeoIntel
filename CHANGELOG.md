@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.7.0] — 2026-12-21
+
+This release adds an offline, air-gapped distribution and refreshes the
+dependency tree. The app can be packaged with its dependencies and its own Node
+runtime into a self-contained bundle that installs and runs on a machine with no
+internet, where a local Ollama server keeps the AI analyst working.
+
+### Added
+
+- An offline, air-gapped distribution. `npm run pack:offline` builds a
+  self-contained bundle for each operating system (Linux, macOS and Windows)
+  that carries the app, its dependencies and an official Node runtime, verified
+  against its published checksum. A machine with no internet and nothing
+  installed can unpack the matching archive and run `run.sh` (Linux and macOS)
+  or `run.cmd` (Windows). The AI analyst keeps working through a local Ollama
+  server, and `npm run pack:ollama-model` carries a model across to the
+  air-gapped box. Live recon (DNS, breach lookups, the username sweep, IP
+  intelligence) needs the internet and reports as unreachable without it, so
+  everything that runs without a connection still does. The full per-OS
+  walkthrough, with checksums and Ollama setup, is in `OFFLINE.md`.
+
+### Changed
+
+- Refreshed the dependency tree to its current releases: Next.js 16.5.3,
+  framer-motion 15.0.3, lucide-react 1.94, Radix Tabs 1.2.6, jsdom 31.3.0,
+  puppeteer-core 26.3, Playwright 1.66.1 and the supporting type and tooling
+  packages. TypeScript stays on 6.0.3: the ESLint stack's typescript-eslint
+  still does not support TypeScript 7, which otherwise typechecks the project
+  cleanly.
+
 ## [3.6.0] — 2026-12-15
 
 A maintenance and polish release. It brings a readability pass to the result

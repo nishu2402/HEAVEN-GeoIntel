@@ -16,6 +16,11 @@
 # production
 /build
 
+# Offline bundles (scripts/pack-offline.mjs) and release artifacts. Generated,
+# large, and they carry per-OS Node binaries, so they must never be committed.
+/dist-offline/
+/dist/
+
 # persistent case store (runtime data)
 /.data/
 

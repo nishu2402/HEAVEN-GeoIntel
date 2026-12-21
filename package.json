@@ -1,6 +1,6 @@
 {
   "name": "heaven-geointel",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -24,6 +24,8 @@
     "audit": "node scripts/audit-gate.mjs",
     "audit:floors": "node scripts/floor-audit.mjs",
     "release:verify": "node scripts/release-verify.mjs",
+    "pack:offline": "node scripts/pack-offline.mjs",
+    "pack:ollama-model": "node scripts/pack-ollama-model.mjs",
     "screenshots": "node scripts/capture-screenshots.mjs",
     "demo": "node scripts/capture-demo.mjs",
     "brand": "npm run brand:poster && node scripts/generate-brand-assets.mjs && npm run brand:release",
@@ -35,14 +37,14 @@
     "sites:refresh": "node scripts/refresh-username-sites.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-tabs": "^1.2.4",
+    "@radix-ui/react-tabs": "^1.2.6",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "country-data-list": "^1.7.0",
-    "framer-motion": "^15.0.2",
-    "libphonenumber-js": "^1.13.18",
-    "lucide-react": "^1.91.0",
-    "next": "^16.5.1",
+    "framer-motion": "^15.0.3",
+    "libphonenumber-js": "^1.13.19",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -50,20 +52,20 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.1",
-    "jsdom": "^31.2.0",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
-    "puppeteer-core": "^26.1.0",
+    "puppeteer-core": "^26.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3",
     "vitest": "^5.1.2"
@@ -73,7 +75,10 @@
     "cross-spawn": "^7.1.2",
     "ws": "^8.23.1",
     "postcss": "$postcss",
-    "sharp": "^0.35.5",
+    "sharp": {
+      ".": "^0.35.5",
+      "semver": "^7.8.6"
+    },
     "source-map-js": "^1.2.2"
   }
 }

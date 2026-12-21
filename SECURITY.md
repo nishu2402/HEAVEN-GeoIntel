@@ -4,6 +4,7 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 3.7.x   | :white_check_mark: |
 | 3.6.x   | :white_check_mark: |
 | 3.5.x   | :white_check_mark: |
 | 3.4.x   | :white_check_mark: |
@@ -162,7 +163,9 @@ Out of scope (please report these to the upstream maintainers):
 ## Known dependency advisories
 
 We track `npm audit` and keep the framework on the latest stable (Next.js 16).
-**Current status: `npm audit` reports 0 vulnerabilities.**
+**Current status: the shipped tree is clean (`npm audit --omit=dev` reports 0).
+One advisory (`semver`, below) is left in the lint and build toolchain only; it
+is never bundled into the app.**
 
 `npm audit` resolves the **lockfile**, so it answers "what is in the artifact we
 ship" and cannot answer "what could a fresh install of this manifest produce".
@@ -227,6 +230,25 @@ The dependency advisories resolved to date are documented here for the record:
   local headless browser. Pinned forward with an `overrides` entry
   (`"ws": "^8.23.1"`), which resolves to `8.23.1`. Dev tooling only; never bundled
   into the app, and never exposed to a remote WebSocket client.
+- **`source-map-js` event-loop denial of service**
+  ([GHSA-68fv-2mgg-jv7q](https://github.com/advisories/GHSA-68fv-2mgg-jv7q),
+  crafted indexed source-map section offsets stall the event loop; high severity,
+  affects `>=1.0.0 <1.2.2`). Reached through the CSS pipeline (`postcss`) and the
+  Tailwind and Vitest build tooling, whose ranges admit the vulnerable `1.2.1`. It
+  is pinned forward to the patched release with an `overrides` entry
+  (`"source-map-js": "^1.2.2"`), which resolves to `1.2.2`. Runs at build time
+  only; never part of the served runtime.
+- **`semver` regular expression denial of service in range parsing**
+  ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6);
+  affects `>=7.0.0 <7.8.6`, and the `6.x` line below `6.3.2`). The only copy in
+  the production tree is the one nested under `sharp` (Next's optional image
+  dependency, which this app never calls because image optimization is off). It
+  is pinned forward to `7.8.6` with a scoped `overrides` entry
+  (`"sharp": { ".": "^0.35.5", "semver": "^7.8.6" }`), so `npm audit --omit=dev`
+  resolves clean. Two other copies are reached only by the lint and build
+  toolchain (`eslint-config-next`'s TypeScript resolver and the Babel chain);
+  they are never bundled into the app, and are left as reported rather than
+  forcing a major `semver` bump onto dev tooling.
 
 Run `npm audit` (or `npm audit --omit=dev` for the production-only picture) to
 confirm what is installed, and `npm run audit:floors` to confirm what the
